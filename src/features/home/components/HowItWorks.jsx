@@ -2,6 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { LogIn, MapPin, Handshake } from "lucide-react";
 import LottieLoop from "./LottieLoop";
 import { BrandInk, Eyebrow, RISE } from "./brandKit";
 import { BRAND, STEPS } from "../homeData";
@@ -14,7 +15,36 @@ const REST = { signin: 100, pin: 90, meet: 100 };
  * How a share happens, in three stops. A path in UniShare blue draws
  * itself between them as you scroll: across on wide screens, down on phones.
  */
-export default function HowItWorks({ dark }) {
+export default function HowItWorks({ dark, compact }) {
+  if (!compact) return <AnimatedSteps dark={dark} />;
+  const icons = [LogIn, MapPin, Handshake];
+  return (
+    <section aria-labelledby="hm-how" className="mx-auto w-full max-w-[1050px] px-5 text-[var(--h-text)] sm:px-7">
+      <Eyebrow className="justify-center">How it works</Eyebrow>
+      <h2 id="hm-how" className="mx-auto mt-3 max-w-[19ch] text-center text-[clamp(28px,5vw,42px)] font-extrabold leading-[1.06] tracking-[-0.04em]">
+        Three steps from <BrandInk dark={dark} tone="magenta">need to sorted.</BrandInk>
+      </h2>
+      <ol className="mx-auto mt-7 grid max-w-[480px] gap-6 md:max-w-none md:grid-cols-3">
+        {STEPS.map(({ title, body, tint }, i) => {
+          const Icon = icons[i];
+          return (
+            <li key={title} className="flex gap-4 md:flex-col md:items-center md:text-center">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl" style={{ background: tint, color: i === 1 ? BRAND.navy : "white" }}>
+                <Icon aria-hidden size={24} />
+              </span>
+              <div>
+                <h3 className="text-lg font-extrabold">{title}</h3>
+                <p className="mt-1 text-[15px] leading-relaxed text-[var(--h-muted)]">{body}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+function AnimatedSteps({ dark }) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 55%"] });

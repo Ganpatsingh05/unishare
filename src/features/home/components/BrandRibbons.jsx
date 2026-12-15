@@ -60,6 +60,26 @@ export default function BrandRibbons() {
       <style>{`
         @keyframes hmRibbon { from { transform: translateX(0); } to { transform: translateX(-100%); } }
         .hm-ribbon-row { animation-name: hmRibbon; animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
+        @media (max-width: 1099px) {
+          section[aria-labelledby="hm-ribbons"] { padding-block: 19px; margin-block: -20px; }
+          .hm-ribbons { transform: rotate(-1.25deg); }
+          .hm-ribbons > div {
+            padding-block: 9px;
+            margin-inline: -2%;
+            width: 104%;
+            transform: none !important;
+            overflow-x: auto;
+            scrollbar-width: none;
+            overscroll-behavior-x: contain;
+            padding-inline: 3%;
+          }
+          .hm-ribbons > div + div { margin-top: 0; }
+          .hm-ribbons > div > [aria-hidden="true"] { display: none; }
+          .hm-ribbon-row { animation: none; will-change: auto; }
+          .hm-ribbon-row li > span:first-child { font-size: 13px; padding-inline: 12px; }
+          .hm-ribbon-row li > span:nth-child(2) { font-size: 10px; }
+          .hm-ribbon-row img { margin-inline: 10px; }
+        }
         @media (prefers-reduced-motion: reduce) { .hm-ribbon-row { animation: none; } }
       `}</style>
     </section>

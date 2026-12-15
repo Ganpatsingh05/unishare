@@ -50,21 +50,21 @@ function Handshake({ reduce }) {
  * Closing band in solid UniShare yellow with navy type. Signed in: one tap to
  * each thing you can post. Signed out: sign in or keep looking around.
  */
-export default function ShareBand({ signedIn }) {
+export default function ShareBand({ signedIn, compact }) {
   const reduce = useReducedMotion();
   return (
     <section aria-labelledby="hm-join" className="mx-auto w-full max-w-[1320px] px-3 sm:px-6">
-      <div className="relative overflow-hidden rounded-[32px] px-6 py-10 sm:px-10 lg:rounded-[40px] lg:px-14 lg:py-14" style={{ backgroundColor: BRAND.yellow, color: BRAND.navy }}>
+      <div className="relative overflow-hidden rounded-[32px] px-5 py-7 sm:px-10 min-[1100px]:rounded-[40px] min-[1100px]:px-14 min-[1100px]:py-14" style={{ backgroundColor: BRAND.yellow, color: BRAND.navy }}>
         {/* Two flat circles for shape, as before: no blur, no blend. */}
         <span aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-[260px] w-[260px] rounded-full" style={{ backgroundColor: BRAND.yellowDeep, opacity: 0.3 }} />
         <span aria-hidden className="pointer-events-none absolute -bottom-28 left-[38%] h-[200px] w-[200px] rounded-full border-[16px]" style={{ borderColor: BRAND.navy, opacity: 0.07 }} />
 
-        <div className="relative grid items-center gap-10 lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
-          <Handshake reduce={reduce} />
+        <div className="relative grid items-center gap-5 min-[1100px]:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.1fr)] min-[1100px]:gap-12">
+          {!compact && <Handshake reduce={reduce} />}
 
-          <div className="text-center lg:text-left">
+          <div className="text-center min-[1100px]:text-left">
             <h2 id="hm-join" className="text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.035em]">Got something to share?</h2>
-            <p className="mx-auto mt-3 max-w-[30rem] text-[16.5px] font-medium leading-relaxed lg:mx-0">
+            <p className="mx-auto mt-3 max-w-[30rem] text-[16.5px] font-medium leading-relaxed min-[1100px]:mx-0">
               {signedIn ? "Pick what you want to post. It takes about a minute." : "Sign in and post your first ride, room or item. It's free."}
             </p>
           </div>
@@ -82,12 +82,12 @@ export default function ShareBand({ signedIn }) {
               ))}
             </ul>
           ) : (
-            <div className="flex flex-wrap justify-center gap-3 lg:justify-end">
-              <Link href="/login" className={`group inline-flex h-14 items-center gap-2 rounded-full px-7 text-[16px] font-extrabold text-white transition-transform hover:-translate-y-0.5 ${RING}`} style={{ backgroundColor: BRAND.navy }}>
-                Sign in, it's free
+            <div className="flex flex-wrap justify-center gap-3 min-[1100px]:justify-end">
+              <Link href="/login" className={`group inline-flex h-12 min-[1100px]:h-14 items-center gap-2 rounded-full px-4 text-sm sm:px-7 sm:text-[16px] font-extrabold text-white transition-transform hover:-translate-y-0.5 ${RING}`} style={{ backgroundColor: BRAND.navy }}>
+                Sign in, it&apos;s free
                 <ArrowRight size={18} weight="bold" aria-hidden className="transition-transform group-hover:translate-x-0.5" />
               </Link>
-              <Link href="#features" className={`inline-flex h-14 items-center rounded-full border-2 px-7 text-[16px] font-bold transition-colors hover:bg-white/40 ${RING}`} style={{ borderColor: BRAND.navy, color: BRAND.navy }}>
+              <Link href="#features" className={`inline-flex h-12 min-[1100px]:h-14 items-center rounded-full border-2 px-4 text-sm sm:px-7 sm:text-[16px] font-bold transition-colors hover:bg-white/40 ${RING}`} style={{ borderColor: BRAND.navy, color: BRAND.navy }}>
                 Look around first
               </Link>
             </div>

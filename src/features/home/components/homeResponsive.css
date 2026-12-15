@@ -1,0 +1,40 @@
+/* Homepage-only adjustments for the shared footer and fixed controls. */
+@media (max-width: 1099px) {
+  [data-unishare-home] + div footer { z-index: auto; }
+  [data-unishare-home] + div footer > div:first-child svg { height: 26px; }
+  [data-unishare-home] + div footer > div:last-child > div { gap: 22px; padding-block: 24px; }
+  [data-unishare-home] + div footer > div:last-child > div:first-child { padding-top: 0; }
+  [data-unishare-home] + div footer > div:last-child > div:last-child { padding-bottom: 0; }
+  [data-unishare-home] + div footer form input { min-width: 0; font-size: 16px; }
+  [data-unishare-home] + div footer .animate-pulse { animation: none; }
+  body:has([data-unishare-home]) [aria-label="Cookie consent"] > div { padding: 14px 16px !important; }
+  body:has([data-unishare-home]) [aria-label="Cookie consent"] > div > div:first-child { display: none; }
+  body:has([data-unishare-home]) [aria-label="Cookie consent"] > div > div:last-child { margin-top: 8px !important; }
+}
+@media (max-width: 767px) {
+  body:has([data-unishare-home]) { --home-bar: #fcfdff; }
+  body:has([data-unishare-home="dark"]) { --home-bar: #141e30; }
+  body:has([data-unishare-home]) :is(nav[aria-label="Quick navigation"] > div, header div:has(> a[aria-label="UniShare home"])) {
+    background: var(--home-bar) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  body:has([data-unishare-home]) header a[aria-label="UniShare home"] {
+    left: 46px;
+    translate: 0 -50%;
+    padding-inline: 0;
+  }
+  body:has([data-unishare-home]) [aria-label="Cookie consent"] {
+    bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+    left: 12px !important;
+    width: calc(100vw - 24px) !important;
+  }
+  [data-unishare-home] + div footer > div:last-child > div { column-gap: 14px; }
+  [data-unishare-home] + div footer a { overflow-wrap: anywhere; }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  [data-unishare-home] + div footer > div:last-child > div:first-child {
+    grid-template-columns: 1fr 1.2fr;
+  }
+  [data-unishare-home] + div footer form { flex-direction: column; }
+}
