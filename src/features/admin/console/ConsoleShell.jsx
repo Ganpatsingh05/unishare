@@ -1,10 +1,12 @@
 "use client";
 
+import { ControlArrowLeft } from "@components/ui/interfaceIcons";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Moon, Search, Sun } from "lucide-react";
+import { DarkModeIcon, LightModeIcon } from "@components/ui/actionIcons";
+import { SearchIcon } from "@components/ui/navigationIcons";
 import { useAuth, useUI } from "@contexts/UniShareContext";
 import { ConsoleProvider, consoleVars, useConsole } from "./consoleData";
 import { CONSOLE_CSS } from "./ui";
@@ -104,11 +106,11 @@ function Identity() {
           <div className="truncate text-[12.5px] text-[var(--c-muted)]">{user?.email}</div>
         </div>
         <button type="button" onClick={toggleDarkMode} aria-label={darkMode ? "Switch to light" : "Switch to dark"} className={`grid h-8 w-8 shrink-0 place-items-center rounded-[8px] text-[var(--c-muted)] hover:bg-[var(--c-panel-2)] hover:text-[var(--c-text)] ${RING}`}>
-          {darkMode ? <Sun size={15} aria-hidden /> : <Moon size={15} aria-hidden />}
+          {darkMode ? <LightModeIcon size={16} aria-hidden /> : <DarkModeIcon size={16} aria-hidden />}
         </button>
       </div>
       <Link href="/" className={`mt-2 flex h-8 items-center rounded-[8px] px-2 text-[13px] text-[var(--c-muted)] hover:bg-[var(--c-panel-2)] hover:text-[var(--c-text)] ${RING}`}>
-        ← Back to UniShare
+        <ControlArrowLeft aria-hidden className="inline" /> Back to UniShare
       </Link>
     </div>
   );
@@ -156,7 +158,7 @@ function Jump({ open, onClose }) {
             transition={{ duration: 0.14 }}
           >
             <div className="flex items-center gap-2.5 border-b border-[var(--c-line)] px-3.5">
-              <Search size={16} className="text-[var(--c-faint)]" aria-hidden />
+              <SearchIcon size={16} className="text-[var(--c-faint)]" aria-hidden />
               <input
                 ref={input}
                 value={q}

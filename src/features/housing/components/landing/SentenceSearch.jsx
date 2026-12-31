@@ -19,7 +19,15 @@ import Popover from "@mui/material/Popover";
 import SwipeableDrawer from "@mui/material/SwipeableDrawer";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { AnimatePresence, m } from "framer-motion";
-import { ArrowCounterClockwise, Bed, CalendarBlank, CaretDown, Check, CurrencyInr, MagnifyingGlass } from "@phosphor-icons/react";
+import {
+  ArtBed,
+  ArtIndianRupee,
+  ControlCalendar,
+  ControlCheck,
+  ControlChevronDown,
+  ControlReset,
+} from "@components/ui/interfaceIcons";
+import { SearchIcon } from "@components/ui/navigationIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { formatRupee } from "@features/rides/utils/rideFormat";
 import { HOUSING_STRINGS } from "../../constants/housingStrings";
@@ -70,7 +78,7 @@ function Token({ value, set, label, onOpen, open, controls }) {
           {value}
         </m.span>
       </AnimatePresence>
-      <CaretDown size="0.5em" weight="bold" aria-hidden style={{ alignSelf: "center" }} />
+      <ControlChevronDown size={16} aria-hidden style={{ alignSelf: "center" }} />
     </ButtonBase>
   );
 }
@@ -108,7 +116,7 @@ function Entry({ icon: Icon, label, type = "text", inputMode, initial = "", clea
         disabled={!text.trim()}
         sx={{ width: 36, height: 36, borderRadius: `${t.radius.sm}px`, backgroundColor: text.trim() ? t.brand.yellow : "transparent", color: t.brand.inkNavy, "&.Mui-disabled": { color: t.color.textMuted } }}
       >
-        <Check size={16} weight="bold" aria-hidden />
+        <ControlCheck size={16} aria-hidden />
       </ButtonBase>
     </Box>
   );
@@ -143,7 +151,7 @@ function Options({ options, value, onPick }) {
             >
               <span>{option.label}</span>
               {option.hint ? <Box component="span" sx={{ fontSize: 13, color: c.textMuted, fontWeight: 600 }}>{option.hint}</Box> : null}
-              {selected ? <Check size={16} weight="bold" aria-hidden /> : null}
+              {selected ? <ControlCheck size={16} aria-hidden /> : null}
             </ButtonBase>
           </Box>
         );
@@ -188,7 +196,7 @@ function AreaInput({ text, setText }) {
   const inputRef = useQuietFocus();
   return (
     <Box sx={{ display: "flex", alignItems: "center", gap: 1, mx: 1, mt: 0.5, mb: 0.5, px: 1.25, minHeight: 46, borderRadius: `${t.radius.sm}px`, backgroundColor: t.color.surfaceInteractive, "&:focus-within": { boxShadow: `0 0 0 2px ${t.color.focus}` } }}>
-      <MagnifyingGlass size={18} aria-hidden />
+      <SearchIcon size={18} aria-hidden />
       <InputBase inputRef={inputRef} value={text} onChange={(event) => setText(event.target.value.slice(0, 60))} placeholder={s.areaSearch} inputProps={{ "aria-label": s.areaSearch }} sx={{ flex: 1, fontSize: 15, fontWeight: 650 }} />
     </Box>
   );
@@ -252,20 +260,20 @@ export default function SentenceSearch({ filters, onChange, areas, budgets, matc
   const panels = {
     beds: (
       <>
-        <Entry icon={Bed} label={s.typeBeds} inputMode="numeric" clean={digits(2)} initial={filters.beds && filters.beds !== "4+" ? String(filters.beds) : ""} onApply={(v) => pick({ beds: v ? Number(v) : null })} />
+        <Entry icon={ArtBed} label={s.typeBeds} inputMode="numeric" clean={digits(2)} initial={filters.beds && filters.beds !== "4+" ? String(filters.beds) : ""} onApply={(v) => pick({ beds: v ? Number(v) : null })} />
         <Options value={filters.beds} onPick={(beds) => pick({ beds })} options={[{ value: null, label: s.bedsAny }, ...[1, 2, 3].map((n) => ({ value: n, label: s.beds(n) })), { value: "4+", label: s.beds("4+") }]} />
       </>
     ),
     area: <AreaPicker value={filters.area} areas={areas} onPick={(area) => pick({ area })} />,
     budget: (
       <>
-        <Entry icon={CurrencyInr} label={s.typeBudget} inputMode="numeric" clean={digits(7)} initial={filters.maxRent ? String(filters.maxRent) : ""} onApply={(v) => pick({ maxRent: v ? Number(v) : null })} />
+        <Entry icon={ArtIndianRupee} label={s.typeBudget} inputMode="numeric" clean={digits(7)} initial={filters.maxRent ? String(filters.maxRent) : ""} onApply={(v) => pick({ maxRent: v ? Number(v) : null })} />
         <Options value={filters.maxRent} onPick={(maxRent) => pick({ maxRent })} options={[{ value: null, label: s.budgetAny }, ...budgets.map((b) => ({ value: b, label: formatRupee(b) }))]} />
       </>
     ),
     moveIn: (
       <>
-        <Entry icon={CalendarBlank} label={s.typeDate} type="date" min={today} initial={isDate(filters.moveIn) ? filters.moveIn : ""} onApply={(v) => pick({ moveIn: v || null })} />
+        <Entry icon={ControlCalendar} label={s.typeDate} type="date" min={today} initial={isDate(filters.moveIn) ? filters.moveIn : ""} onApply={(v) => pick({ moveIn: v || null })} />
         <Options value={filters.moveIn} onPick={(next) => pick({ moveIn: next })} options={[{ value: null, label: s.moveInAny }, ...moveIn.map((o) => ({ value: o.key, label: o.key === "now" ? s.moveInNow : monthFmt.format(o.date) }))]} />
       </>
     ),
@@ -290,7 +298,7 @@ export default function SentenceSearch({ filters, onChange, areas, budgets, matc
           {ready ? s.match(matchCount) : " "}
         </Box>
         {filtersActive(filters) ? (
-          <Button size="small" onClick={() => onChange(INITIAL_FILTERS)} startIcon={<ArrowCounterClockwise size={15} aria-hidden />} sx={{ minHeight: 36 }}>
+          <Button size="small" onClick={() => onChange(INITIAL_FILTERS)} startIcon={<ControlReset size={16} aria-hidden />} sx={{ minHeight: 36 }}>
             {s.reset}
           </Button>
         ) : null}

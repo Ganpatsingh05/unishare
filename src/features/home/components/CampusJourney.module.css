@@ -1,0 +1,115 @@
+.track {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.traveler, .trail { position: absolute; top: 0; left: 0; }
+
+.traveler {
+  display: grid;
+  width: clamp(44px, 7vw, 88px);
+  aspect-ratio: 1;
+  place-items: center;
+  offset-path: var(--route);
+  offset-anchor: center;
+  offset-rotate: 0deg;
+}
+
+.trail path {
+  fill: none;
+  stroke: #4383d2;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 7 108;
+  stroke-dashoffset: 7;
+}
+
+.shape, .logo { grid-area: 1 / 1; }
+.shape { width: 100%; height: auto; rotate: 36deg; }
+.shape path {
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.outline { fill: #9ae0ff; stroke: #1358bf; }
+.crease { stroke: #1358bf; }
+.windows, .tape { opacity: 0; }
+.windows { fill: #fff3fa; stroke: #74254b; }
+.tape { fill: #fff3b5; stroke: #614509; }
+.logo { width: 55%; opacity: 0; }
+.logo img { width: 100%; height: auto; }
+
+@supports (animation-timeline: view()) and (d: path("M0 0 L1 1")) {
+  @media (prefers-reduced-motion: no-preference) {
+    .track[data-ready] {
+      visibility: visible;
+      view-timeline: --campus-journey block;
+      view-timeline-inset: 58% 42%;
+    }
+
+    .traveler { animation: journey linear both; }
+    .trail path { animation: follow linear both; }
+    .shape { animation: straighten ease-in-out both, fold-away linear forwards; }
+    .outline { animation: to-car ease-in-out both, to-parcel ease-in-out forwards; }
+    .crease { animation: vanish linear both; }
+    .windows { animation: appear linear both, vanish linear forwards; }
+    .tape { animation: appear linear both; }
+    .logo { animation: appear linear both; }
+
+    .traveler, .trail path, .crease, .tape, .logo { animation-timeline: --campus-journey; }
+    .shape, .outline, .windows { animation-timeline: --campus-journey, --campus-journey; }
+    .shape { animation-range: cover var(--car-start) cover var(--car-end), cover 90% cover 98%; }
+    .outline, .windows { animation-range: cover var(--car-start) cover var(--car-end), cover var(--parcel-start) cover var(--parcel-end); }
+    .crease { animation-range: cover var(--car-start) cover var(--car-end); }
+    .tape { animation-range: cover var(--parcel-start) cover var(--parcel-end); }
+    .logo { animation-range: cover 92% cover 99%; }
+  }
+}
+
+@keyframes journey {
+  0% { offset-distance: 0%; transform: scale(.48); opacity: 0; }
+  3% { opacity: 1; }
+  42% { transform: scale(1.2); }
+  82% { transform: scale(1.65); }
+  98% { opacity: 1; }
+  100% { offset-distance: 100%; transform: scale(.85); opacity: 0; }
+}
+
+@keyframes follow {
+  0% { stroke-dashoffset: 7; opacity: 0; }
+  4%, 93% { opacity: .8; }
+  100% { stroke-dashoffset: -93; opacity: 0; }
+}
+
+@keyframes straighten { to { rotate: 0deg; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vanish { from { opacity: 1; } to { opacity: 0; } }
+@keyframes fold-away {
+  from { opacity: 1; scale: 1; }
+  to { opacity: 0; scale: .48; }
+}
+
+/* The outlines use matching vertices so the same path reshapes continuously. */
+@keyframes to-car {
+  to {
+    d: path("M 9 48 L 10 41 L 19 37 L 27 25 L 37 22 L 49 24 L 60 36 L 69 39 L 74 44 L 74 54 L 66 56 L 64 63 L 57 67 L 50 64 L 48 56 L 33 56 L 31 63 L 24 67 L 17 64 L 15 56 Z");
+    fill: #ffbfda;
+    stroke: #74254b;
+  }
+}
+@keyframes to-parcel {
+  from {
+    d: path("M 9 48 L 10 41 L 19 37 L 27 25 L 37 22 L 49 24 L 60 36 L 69 39 L 74 44 L 74 54 L 66 56 L 64 63 L 57 67 L 50 64 L 48 56 L 33 56 L 31 63 L 24 67 L 17 64 L 15 56 Z");
+    fill: #ffbfda;
+    stroke: #74254b;
+  }
+  to {
+    d: path("M 15 36 L 15 26 L 17 19 L 24 17 L 34 17 L 44 17 L 54 17 L 63 19 L 65 26 L 65 39 L 65 48 L 65 58 L 63 64 L 57 66 L 48 66 L 38 66 L 28 66 L 21 66 L 16 63 L 15 53 Z");
+    fill: #ffd24c;
+    stroke: #614509;
+  }
+}

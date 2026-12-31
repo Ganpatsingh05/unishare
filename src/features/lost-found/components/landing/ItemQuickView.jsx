@@ -7,16 +7,18 @@ import Button from "@mui/material/Button";
 import ButtonBase from "@mui/material/ButtonBase";
 import Dialog from "@mui/material/Dialog";
 import IconButton from "@mui/material/IconButton";
-import { CloseIcon as Close } from "@solar-icons/react/linear/close";
-import InstagramLogo from "@components/ui/icons/InstagramIcon";
-import { CalendarIcon as Calendar } from "@solar-icons/react/bold-duotone/calendar";
-import { LetterIcon as Letter } from "@solar-icons/react/bold-duotone/letter";
-import { MapPointIcon as MapPoint } from "@solar-icons/react/bold-duotone/map-point";
-import { PhoneIcon as Phone } from "@solar-icons/react/bold-duotone/phone";
-import { VerifiedCheckIcon as VerifiedCheck } from "@solar-icons/react/bold-duotone/verified-check";
-import { ShieldCheckIcon as ShieldCheck } from "@solar-icons/react/bold-duotone/shield-check";
-import { Login2Icon as Login2 } from "@solar-icons/react/bold-duotone/login-2";
-import { DangerCircleIcon as DangerCircle } from "@solar-icons/react/bold-duotone/danger-circle";
+import {
+  ActionInstagram,
+  ActionMail,
+  ActionPhone,
+  ActionSignIn,
+  ArtBadgeCheck,
+  ArtCalendar,
+  ArtMapPin,
+  ArtShieldCheck,
+  ControlClose,
+  ControlWarningCircle,
+} from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { useAuth } from "@contexts/UniShareContext";
 import { LOST_FOUND_STRINGS } from "../../constants/lostFoundStrings";
@@ -30,11 +32,11 @@ const dateFmt = new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numer
 function contactLinks(contact) {
   const list = [];
   const phone = contact.mobile || contact.phone;
-  if (phone) list.push({ icon: Phone, text: phone, href: `tel:${String(phone).replace(/\s/g, "")}` });
-  if (contact.email) list.push({ icon: Letter, text: contact.email, href: `mailto:${contact.email}` });
+  if (phone) list.push({ icon: ActionPhone, text: phone, href: `tel:${String(phone).replace(/\s/g, "")}` });
+  if (contact.email) list.push({ icon: ActionMail, text: contact.email, href: `mailto:${contact.email}` });
   if (contact.instagram) {
     const handle = String(contact.instagram).replace(/^@/, "");
-    list.push({ icon: InstagramLogo, text: `@${handle}`, href: `https://instagram.com/${handle}` });
+    list.push({ icon: ActionInstagram, text: `@${handle}`, href: `https://instagram.com/${handle}` });
   }
   return list;
 }
@@ -57,7 +59,7 @@ export default function ItemQuickView({ item, open, onClose }) {
   const fact = (FactIcon, label, value) => (
     <Box sx={{ display: "flex", gap: 1.25, alignItems: "flex-start" }}>
       <Box aria-hidden sx={{ flexShrink: 0, display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: `${t.radius.sm}px`, backgroundColor: c.surfaceInteractive, color: c.textOnInset }}>
-        <FactIcon size={19} />
+        <FactIcon size={20} />
       </Box>
       <Box sx={{ minWidth: 0 }}>
         <Box sx={{ fontSize: 12.5, fontWeight: 700, color: c.textMuted }}>{label}</Box>
@@ -85,7 +87,7 @@ export default function ItemQuickView({ item, open, onClose }) {
           )}
         </Box>
         <IconButton onClick={onClose} aria-label={s.close} sx={{ position: "absolute", top: 12, right: 12, width: 44, height: 44, backgroundColor: "rgba(8,18,32,0.6)", color: "#fff", "&:hover": { backgroundColor: "rgba(8,18,32,0.8)" } }}>
-          <Close size={22} aria-hidden />
+          <ControlClose size={22} aria-hidden />
         </IconButton>
         {item.images.length > 1 ? (
           <Box sx={{ position: "absolute", left: 12, bottom: 12, display: "flex", gap: 0.75 }}>
@@ -101,7 +103,7 @@ export default function ItemQuickView({ item, open, onClose }) {
       <Box sx={{ p: { xs: 2.25, sm: 3 }, display: "flex", flexDirection: "column", gap: 2.25, maxHeight: "60vh", overflowY: "auto" }}>
         <Box>
           <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.6, px: 1.1, py: 0.4, borderRadius: `${t.radius.pill}px`, fontSize: 12, fontWeight: 850, letterSpacing: "0.12em", textTransform: "uppercase", background: `linear-gradient(${soft}, ${soft}), ${c.surface}`, color: accent }}>
-            {lost ? <DangerCircle size={16} aria-hidden /> : <VerifiedCheck size={16} aria-hidden />}
+            {lost ? <ControlWarningCircle size={16} aria-hidden /> : <ArtBadgeCheck size={16} aria-hidden />}
             {lost ? LOST_FOUND_STRINGS.card.lost : LOST_FOUND_STRINGS.card.found}
           </Box>
           <Box component="h2" id="lf-view-title" sx={{ m: 0, mt: 1, fontSize: { xs: 22, sm: 26 }, fontWeight: 800, lineHeight: 1.15, letterSpacing: "-0.02em", overflowWrap: "anywhere" }}>{item.name}</Box>
@@ -109,8 +111,8 @@ export default function ItemQuickView({ item, open, onClose }) {
         </Box>
 
         <Box sx={{ display: "grid", gap: 1.5, gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" } }}>
-          {fact(MapPoint, s.where[item.mode], item.place || LOST_FOUND_STRINGS.card.noPlace)}
-          {fact(Calendar, s.when[item.mode], item.date ? `${dateFmt.format(item.date)}${item.time ? `, ${item.time}` : ""}` : LOST_FOUND_STRINGS.when.unknown)}
+          {fact(ArtMapPin, s.where[item.mode], item.place || LOST_FOUND_STRINGS.card.noPlace)}
+          {fact(ArtCalendar, s.when[item.mode], item.date ? `${dateFmt.format(item.date)}${item.time ? `, ${item.time}` : ""}` : LOST_FOUND_STRINGS.when.unknown)}
         </Box>
 
         <Box>
@@ -124,19 +126,19 @@ export default function ItemQuickView({ item, open, onClose }) {
             {isAuthenticated ? (
               <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
                 {links.map(({ icon: LinkIcon, text, href }) => (
-                  <Button key={href} component="a" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" variant="outlined" startIcon={<LinkIcon size={19} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px`, textTransform: "none" }}>
+                  <Button key={href} component="a" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" variant="outlined" startIcon={<LinkIcon size={20} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px`, textTransform: "none" }}>
                     {text}
                   </Button>
                 ))}
               </Box>
             ) : (
-              <Button component={Link} href={loginHref} variant="outlined" startIcon={<Login2 size={19} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>{s.contactSignIn}</Button>
+              <Button component={Link} href={loginHref} variant="outlined" startIcon={<ActionSignIn size={20} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>{s.contactSignIn}</Button>
             )}
           </Box>
         ) : null}
 
         <Box sx={{ display: "flex", gap: 1.25, alignItems: "flex-start", p: 1.5, borderRadius: `${t.radius.md}px`, backgroundColor: c.surfaceInteractive, fontSize: 13.5, lineHeight: 1.5, color: c.textSecondary }}>
-          <ShieldCheck size={22} color={c.accentText} aria-hidden style={{ flexShrink: 0 }} />
+          <ArtShieldCheck size={22} color={c.accentText} aria-hidden style={{ flexShrink: 0 }} />
           {s.proof}
         </Box>
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import { m } from "framer-motion";
-import { Bed, Heart, ImageSquare, MapPin } from "@phosphor-icons/react";
+import { ActionHeart, ArtBed, ArtImage, ArtMapPin } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { formatRupee } from "@features/rides/utils/rideFormat";
 import { HOUSING_STRINGS } from "../../constants/housingStrings";
@@ -51,7 +51,7 @@ export default function RoomTagCard({ room, headingId, saved, onToggleSave, prev
           {room.photos[0] ? (
             <Box component={m.img} src={room.photos[0]} alt="" loading="lazy" variants={{ rest: { scale: 1 }, hover: { scale: 1.05 } }} transition={{ duration: 0.5 }} sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
           ) : (
-            <ImageSquare size={36} weight="duotone" aria-hidden />
+            <ArtImage size={36} aria-hidden />
           )}
 
           {/* The tag on its string. */}
@@ -88,7 +88,7 @@ export default function RoomTagCard({ room, headingId, saved, onToggleSave, prev
               onClick={onToggleSave}
               sx={{ position: "absolute", top: 10, right: 10, zIndex: 2, width: 40, height: 40, backgroundColor: saved ? t.brand.yellow : "rgba(8,18,32,0.55)", color: saved ? t.brand.inkNavy : "#fff", "&:hover": { backgroundColor: saved ? t.brand.yellow : "rgba(8,18,32,0.75)" } }}
             >
-              <Heart size={19} weight={saved ? "fill" : "bold"} aria-hidden />
+              <ActionHeart size={20} aria-hidden />
             </IconButton>
           ) : null}
         </Box>
@@ -107,7 +107,7 @@ export default function RoomTagCard({ room, headingId, saved, onToggleSave, prev
           </Box>
           {room.location ? (
             <Box sx={{ mt: 0.5, display: "flex", alignItems: "center", gap: 0.5, fontSize: 13.5, color: c.textSecondary, minWidth: 0 }}>
-              <MapPin size={15} weight="duotone" aria-hidden style={{ flexShrink: 0 }} />
+              <ArtMapPin size={16} aria-hidden style={{ flexShrink: 0 }} />
               <Box component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{room.location}</Box>
             </Box>
           ) : null}
@@ -116,7 +116,7 @@ export default function RoomTagCard({ room, headingId, saved, onToggleSave, prev
         <Box sx={{ mt: "auto", display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)", alignItems: "center", gap: 1.5 }}>
           {/* Beds as marks. */}
           <Box aria-label={s.beds(room.beds)} role="img" sx={{ display: "flex", alignItems: "center", gap: 0.25, color: dark ? t.brand.skyBright : t.brand.actionBlue }}>
-            {Array.from({ length: beds }, (_, i) => <Bed key={i} size={18} weight="fill" aria-hidden />)}
+            {Array.from({ length: beds }, (_, i) => <ArtBed key={i} size={18} aria-hidden />)}
             {room.beds > 4 ? <Box component="span" sx={{ ml: 0.5, fontSize: 12.5, fontWeight: 760 }}>+{room.beds - 4}</Box> : null}
           </Box>
           {/* Move-in countdown. */}

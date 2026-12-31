@@ -4,7 +4,7 @@ import { useState } from "react";
 import Box from "@mui/material/Box";
 import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { QRCodeSVG } from "qrcode.react";
-import { MapPin as MapPoint } from "lucide-react";
+import { ArtMapPin } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { PROFILE_STRINGS } from "../constants/profileStrings";
 import { initialsOf, passUrl } from "../utils/profileModel";
@@ -220,7 +220,7 @@ export default function PassCard({ profile, width = 290 }) {
                 <Box sx={{ mt: 0.5, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 14, fontWeight: 700, color: p.accent, minHeight: 20 }}>{profile.handle ? `@${profile.handle}` : ""}</Box>
                 {profile.campus ? (
                   <Box sx={{ mt: 1.25, display: "inline-flex", alignItems: "center", gap: 0.6, maxWidth: "100%", px: 1.25, py: 0.5, borderRadius: 999, backgroundColor: p.chip, fontSize: 12.5, fontWeight: 700, color: p.ink }}>
-                    <MapPoint size={15} color={p.accent} aria-hidden style={{ flexShrink: 0 }} />
+                    <ArtMapPin size={16} color={p.accent} aria-hidden style={{ flexShrink: 0 }} />
                     <Box component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{profile.campus}</Box>
                   </Box>
                 ) : null}

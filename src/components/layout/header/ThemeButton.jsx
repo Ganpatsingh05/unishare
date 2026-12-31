@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Moon, Sun } from "lucide-react";
+import { DarkModeIcon, LightModeIcon } from "@components/ui/actionIcons";
 import { useUI } from "@contexts/UniShareContext";
 import { RING } from "./headerKit";
 
@@ -9,7 +9,7 @@ import { RING } from "./headerKit";
 export default function ThemeButton({ size = 40 }) {
   const { darkMode, toggleDarkMode } = useUI();
   const reduce = useReducedMotion();
-  const Icon = darkMode ? Moon : Sun;
+  const Icon = darkMode ? DarkModeIcon : LightModeIcon;
   return (
     <button
       type="button"
@@ -27,7 +27,7 @@ export default function ThemeButton({ size = 40 }) {
           exit={reduce ? { opacity: 0 } : { rotate: 90, scale: 0.4, opacity: 0 }}
           transition={{ duration: reduce ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Icon size={19} strokeWidth={2} aria-hidden />
+          <Icon size={22} aria-hidden />
         </motion.span>
       </AnimatePresence>
     </button>

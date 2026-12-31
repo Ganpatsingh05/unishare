@@ -10,7 +10,9 @@ export const metadata = {
 export default function ContactsPage() {
   return (
     <div className="flex flex-col">
-      <ContactsLanding />
+      <div className="feature-page-body feature-page-content">
+        <ContactsLanding />
+      </div>
       <SmallFooter />
     </div>
   );

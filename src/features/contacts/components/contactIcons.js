@@ -1,19 +1,20 @@
-// Solar "Bold Duotone" icons (@solar-icons/react) for contact categories.
-import { Buildings2Icon } from "@solar-icons/react/bold-duotone/buildings-2";
-import { HomeSmileIcon } from "@solar-icons/react/bold-duotone/home-smile";
-import { SirenRoundedIcon } from "@solar-icons/react/bold-duotone/siren-rounded";
-import { SquareAcademicCapIcon } from "@solar-icons/react/bold-duotone/square-academic-cap";
-import { UserRoundedIcon } from "@solar-icons/react/bold-duotone/user-rounded";
-import { UsersGroupRoundedIcon } from "@solar-icons/react/bold-duotone/users-group-rounded";
-import { WidgetIcon } from "@solar-icons/react/bold-duotone/widget";
+import {
+  ArtBuildings,
+  ArtGraduationCap,
+  ArtHostel,
+  ArtSiren,
+  ArtUser,
+  ArtUsersThree,
+} from "@components/ui/interfaceIcons";
+import { ContactsIcon } from "@components/ui/featureIcons";
 
 const ICONS = {
-  all: WidgetIcon,
-  emergency: SirenRoundedIcon,
-  administration: Buildings2Icon,
-  academics: SquareAcademicCapIcon,
-  hostel: HomeSmileIcon,
-  student: UsersGroupRoundedIcon,
+  all: ContactsIcon,
+  emergency: ArtSiren,
+  administration: ArtBuildings,
+  academics: ArtGraduationCap,
+  hostel: ArtHostel,
+  student: ArtUsersThree,
 };
 
-export const categoryIcon = (key) => ICONS[key] || UserRoundedIcon;
+export const categoryIcon = (key) => ICONS[key] || ArtUser;

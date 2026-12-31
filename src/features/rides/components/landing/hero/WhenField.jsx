@@ -6,7 +6,7 @@ import DatePicker from "antd/es/date-picker";
 import TimePicker from "antd/es/time-picker";
 import Box from "@mui/material/Box";
 import { AnimatePresence, m } from "framer-motion";
-import { CalendarBlank, Clock, XCircle } from "@phosphor-icons/react";
+import { ControlCalendar, ControlClock, ControlXCircle } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../../constants/rideStrings";
 import { formatRideDay } from "../../../utils/rideFormat";
@@ -48,7 +48,7 @@ function pickerSx(t) {
   };
 }
 
-const clearIcon = (label) => ({ clearIcon: <XCircle size={18} weight="fill" aria-label={label} /> });
+const clearIcon = (label) => ({ clearIcon: <ControlXCircle size={18} aria-label={label} /> });
 
 const cellMotion = {
   initial: { opacity: 0, scale: 0.96 },
@@ -85,7 +85,7 @@ function InlineWhen({ mode, date, time, onChange, error, ids }) {
             placeholder={post ? RIDE_STRINGS.hero.datePlaceholder : s.whenPlaceholder}
             variant="borderless"
             allowClear={clearIcon(s.clear)}
-            suffixIcon={<CalendarBlank size={18} weight="regular" aria-hidden />}
+            suffixIcon={<ControlCalendar size={18} aria-hidden />}
             aria-invalid={dateInvalid || undefined}
             aria-describedby={dateInvalid ? errorId : undefined}
             styles={{ root: { width: "100%", height: 36, paddingInline: 0 } }}
@@ -114,7 +114,7 @@ function InlineWhen({ mode, date, time, onChange, error, ids }) {
                 placeholder={RIDE_STRINGS.hero.timePickPlaceholder}
                 variant="borderless"
                 allowClear={clearIcon(s.clear)}
-                suffixIcon={<Clock size={18} weight="regular" aria-hidden />}
+                suffixIcon={<ControlClock size={18} aria-hidden />}
                 aria-invalid={timeInvalid || undefined}
                 aria-describedby={timeInvalid ? errorId : undefined}
                 styles={{ root: { width: "100%", height: 36, paddingInline: 0 } }}
@@ -233,7 +233,7 @@ function SheetWhen({ mode, date, time, onChange, error, ids }) {
           placeholder={post ? RIDE_STRINGS.hero.datePlaceholder : s.whenPlaceholder}
           size="large"
           allowClear={clearIcon(s.clear)}
-          suffixIcon={<CalendarBlank size={18} weight="regular" aria-hidden />}
+          suffixIcon={<ControlCalendar size={18} aria-hidden />}
           inputReadOnly
           placement="bottomLeft"
           aria-invalid={(Boolean(error) && !date) || undefined}
@@ -259,7 +259,7 @@ function SheetWhen({ mode, date, time, onChange, error, ids }) {
             placeholder={RIDE_STRINGS.hero.timePickPlaceholder}
             size="large"
             allowClear={clearIcon(s.clear)}
-            suffixIcon={<Clock size={18} weight="regular" aria-hidden />}
+            suffixIcon={<ControlClock size={18} aria-hidden />}
             inputReadOnly
             placement="bottomLeft"
             aria-invalid={(Boolean(error) && !time) || undefined}

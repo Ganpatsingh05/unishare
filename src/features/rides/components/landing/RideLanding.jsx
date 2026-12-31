@@ -1,14 +1,17 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import dayjs from "dayjs";
+import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Box from "@mui/material/Box";
-import { m, useInView } from "framer-motion";
+import { useInView } from "framer-motion";
 import RideThemeBridge, { useRideTokens } from "../../theme/RideThemeBridge";
+import { ridePageFrameSx } from "../../theme/rideTokens";
 import useRideFeedback, { RideFeedbackProvider } from "../../hooks/useRideFeedback";
 import useRideFeed from "../../hooks/useRideFeed";
 import { RIDE_STRINGS } from "../../constants/rideStrings";
-import { buildPostHref } from "../../utils/rideLinks";
+import { clampSeats } from "./hero/SeatsField";
+import { LANDING_DRAFT_KEY, postHrefForForm } from "../../utils/rideLinks";
 import CommandHero from "./hero/CommandHero";
 import LiveStrip from "./rides/LiveStrip";
 import PostRideFab from "./PostRideFab";
@@ -25,6 +28,27 @@ const RecentRides = dynamic(() => import("./rides/RecentRides"), {
 });
 
 const INITIAL_FORM = { mode: "find", from: "", to: "", date: null, time: null, seats: 1 };
+
+function readLandingDraft() {
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(LANDING_DRAFT_KEY));
+    if (!draft || typeof draft.from !== "string" || typeof draft.to !== "string") return INITIAL_FORM;
+    const mode = draft.mode === "post" ? "post" : "find";
+    const date = draft.date && dayjs(draft.date);
+    const time = draft.time && dayjs(`2000-01-01T${draft.time}`);
+    return {
+      mode,
+      from: draft.from,
+      to: draft.to,
+      date: date?.isValid() ? date : null,
+      time: time?.isValid() ? time : null,
+      seats: clampSeats(draft.seats, mode),
+    };
+  } catch {
+    return INITIAL_FORM;
+  }
+}
+
 /**
  * Page-width column. Pass `labelledBy` only when the child does not render
  * its own labelled <section>, so no landmark is duplicated.
@@ -36,10 +60,7 @@ function Section({ children, labelledBy, sx }) {
       component={labelledBy ? "section" : "div"}
       aria-labelledby={labelledBy}
       sx={{
-        width: "100%",
-        maxWidth: t.layout.maxWidth + 2 * t.layout.gutterDesktop,
-        mx: "auto",
-        px: { xs: `${t.layout.gutterMobile}px`, sm: `${t.layout.gutterTablet}px`, lg: `${t.layout.gutterDesktop}px` },
+        ...ridePageFrameSx(t.layout),
         ...sx,
       }}
     >
@@ -48,18 +69,24 @@ function Section({ children, labelledBy, sx }) {
   );
 }
 
-const pageVariants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08, delayChildren: 0.02 } },
-};
-const blockVariants = {
-  hidden: { opacity: 0, y: 12 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] } },
-};
-
 function LandingContent() {
   const { notify } = useRideFeedback();
-  const [form, setForm] = useState(INITIAL_FORM);
+  const [form, setForm] = useState(readLandingDraft);
+
+  // The landing form has no URL parameters. Keep it in this tab through sign-in.
+  useEffect(() => {
+    if (form === INITIAL_FORM) return;
+    try {
+      sessionStorage.setItem(LANDING_DRAFT_KEY, JSON.stringify({
+        ...form,
+        date: form.date?.format("YYYY-MM-DD"),
+        time: form.time?.format("HH:mm"),
+      }));
+    } catch {
+      // Posting still carries the trip through the URL when storage is disabled.
+    }
+  }, [form]);
+
   const onFormChange = useCallback((patch) => setForm((prev) => ({ ...prev, ...patch })), []);
 
   const onRequestResult = useCallback(
@@ -78,39 +105,35 @@ function LandingContent() {
   const endRef = useRef(null);
   const heroInView = useInView(heroRef, { amount: 0.25 });
   const endInView = useInView(endRef, { amount: 0 });
-  const postHref = buildPostHref({ from: form.from, to: form.to });
+  const postHref = postHrefForForm(form);
 
   return (
-    <m.div variants={pageVariants} initial="hidden" animate="show">
-      <m.div variants={blockVariants} ref={heroRef}>
-        <Section sx={{ pt: { xs: 3, md: 5 } }}>
+    <Box component="main">
+      <Box ref={heroRef}>
+        <Section sx={{ pt: { xs: 1, md: 2 } }}>
           <CommandHero form={form} onFormChange={onFormChange} rides={feed.rides} />
         </Section>
-      </m.div>
+      </Box>
 
       {feed.stats ? (
-        <m.div variants={blockVariants}>
+        <Box>
           <Section labelledBy="rs-live-title" sx={{ mt: { xs: 3, md: 4 } }}>
             <LiveStrip stats={feed.stats} />
           </Section>
-        </m.div>
+        </Box>
       ) : null}
 
-      <m.div variants={blockVariants}>
-        <Section sx={{ mt: { xs: 7, md: 11 } }}>
-          <ManageHub />
-        </Section>
-      </m.div>
+      <Section labelledBy="rs-recent-title" sx={{ mt: { xs: 5, md: 8 } }}>
+        <RecentRides feed={feed} postHref={postHref} />
+      </Section>
 
-      <m.div variants={blockVariants}>
-        <Section labelledBy="rs-recent-title" sx={{ mt: { xs: 7, md: 11 }, mb: { xs: 6, md: 9 } }}>
-          <RecentRides feed={feed} />
-        </Section>
-      </m.div>
+      <Section sx={{ mt: { xs: 5, md: 8 }, mb: { xs: 5, md: 8 } }}>
+        <ManageHub />
+      </Section>
 
       <Box ref={endRef} aria-hidden sx={{ height: "1px" }} />
       <PostRideFab href={postHref} suppressed={heroInView || endInView} />
-    </m.div>
+    </Box>
   );
 }
 

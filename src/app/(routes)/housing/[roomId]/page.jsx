@@ -10,7 +10,9 @@ export default async function RoomDetailPage({ params }) {
   const { roomId } = await params;
   return (
     <div className="flex flex-col">
-      <RoomDetail roomId={roomId} />
+      <div className="feature-page-body feature-page-content">
+        <RoomDetail roomId={roomId} />
+      </div>
       <SmallFooter />
     </div>
   );

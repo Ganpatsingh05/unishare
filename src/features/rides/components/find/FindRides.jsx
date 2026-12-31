@@ -1,5 +1,6 @@
 "use client";
 
+import RideHeader from "../RideHeader";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -11,16 +12,16 @@ import ButtonBase from "@mui/material/ButtonBase";
 import Collapse from "@mui/material/Collapse";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { PlusIcon } from "@components/ui/actionIcons";
 import {
-  ArrowLeft,
-  CaretDown,
-  ListBullets,
-  MapTrifold,
-  MagnifyingGlass,
-  SlidersHorizontal,
-  Plus,
-} from "@phosphor-icons/react";
+  ControlChevronDown,
+  ControlFilters,
+  ControlList,
+  ControlMap,
+} from "@components/ui/interfaceIcons";
+import { SearchIcon } from "@components/ui/navigationIcons";
 import RideThemeBridge, { useRideTokens } from "../../theme/RideThemeBridge";
+import { ridePageFrameSx } from "../../theme/rideTokens";
 import useRideFeedback, { RideFeedbackProvider } from "../../hooks/useRideFeedback";
 import useRideSearch from "../../hooks/useRideSearch";
 import useRideRoute from "../../hooks/useRideRoute";
@@ -28,7 +29,7 @@ import useResolvedRoute from "../../hooks/useResolvedRoute";
 import { RIDE_STRINGS } from "../../constants/rideStrings";
 import { SEAT_LIMITS } from "../../constants/ridePlaces";
 import { formatRideDay, formatRupee } from "../../utils/rideFormat";
-import { buildFindHref, buildPostHref, readRidePrefill, RIDE_ROUTES } from "../../utils/rideLinks";
+import { buildFindHref, buildPostHref, readRidePrefill } from "../../utils/rideLinks";
 import { routeTier, sortRides, timeWindow } from "../../utils/rideMatch";
 import Panel from "../landing/primitives/Panel";
 import StateBlock from "../landing/primitives/StateBlock";
@@ -179,14 +180,14 @@ function TripPill({ form, expanded, onToggle, controlsId }) {
       }}
     >
       <Box sx={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: "50%", backgroundColor: t.color.actionSoft, color: t.color.accentText, flexShrink: 0 }}>
-        <MagnifyingGlass size={18} weight="bold" aria-hidden />
+        <SearchIcon size={18} aria-hidden />
       </Box>
       <Box sx={{ minWidth: 0, flex: 1 }}>
         <Box sx={{ fontSize: 15, fontWeight: 700, color: t.color.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{route}</Box>
         <Box sx={{ fontSize: 13, color: t.color.textMuted }}>{meta}</Box>
       </Box>
       <Box component="span" sx={{ display: "inline-flex", color: t.color.textMuted, transform: expanded ? "rotate(180deg)" : "none", transition: "transform 200ms ease" }}>
-        <CaretDown size={18} aria-hidden />
+        <ControlChevronDown size={18} aria-hidden />
       </Box>
       <Box component="span" sx={srOnly}>
         {s.tripEdit}
@@ -198,8 +199,8 @@ function TripPill({ form, expanded, onToggle, controlsId }) {
 function ViewToggle({ view, onChange }) {
   const t = useRideTokens();
   const options = [
-    { key: "list", label: s.view.list, icon: ListBullets },
-    { key: "map", label: s.view.map, icon: MapTrifold },
+    { key: "list", label: s.view.list, icon: ControlList },
+    { key: "map", label: s.view.map, icon: ControlMap },
   ];
   return (
     <Box role="radiogroup" aria-label={s.view.label} sx={{ display: "inline-flex", p: 0.5, gap: 0.5, borderRadius: `${t.radius.pill}px`, backgroundColor: t.color.surfaceInteractive }}>
@@ -228,7 +229,7 @@ function ViewToggle({ view, onChange }) {
               <Box component={m.span} layoutId="rs-view-pill" transition={t.motion.spring} aria-hidden sx={{ position: "absolute", inset: 0, borderRadius: "inherit", backgroundColor: t.color.surface, boxShadow: t.elevation[1] }} />
             ) : null}
             <Box component="span" sx={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 0.75 }}>
-              <Icon size={17} weight={selected ? "fill" : "regular"} aria-hidden />
+              <Icon size={18} aria-hidden />
               {option.label}
             </Box>
           </ButtonBase>
@@ -271,7 +272,7 @@ function EmptyResults({ form, filters, onAnyDay, onResetFilters, dayTotal, onDay
           {s.empty.anyDay}
         </Button>
       ) : null}
-      <Button component={Link} href={postHref} variant="contained" startIcon={<Plus size={16} weight="bold" aria-hidden />} sx={{ minHeight: 44 }}>
+      <Button component={Link} href={postHref} variant="contained" startIcon={<PlusIcon size={16} aria-hidden />} sx={{ minHeight: 44 }}>
         {s.empty.post}
       </Button>
     </Box>
@@ -431,54 +432,19 @@ function FindContent() {
   return (
     <Box
       sx={{
-        width: "100%",
-        maxWidth: t.layout.maxWidth + 2 * t.layout.gutterDesktop + 200,
-        mx: "auto",
-        px: { xs: `${t.layout.gutterMobile}px`, sm: `${t.layout.gutterTablet}px`, lg: `${t.layout.gutterDesktop}px` },
-        pt: { xs: 2, md: 4 },
+        ...ridePageFrameSx(t.layout),
+        pt: { xs: 1, md: 2 },
         pb: { xs: 12, md: 9 },
       }}
     >
-      <Box component="header" sx={{ mb: { xs: 2.5, md: 3.5 } }}>
-        <Button component={Link} href={RIDE_ROUTES.home} variant="text" startIcon={<ArrowLeft size={16} aria-hidden />} sx={{ minHeight: 40, px: 1, ml: -1, mb: 1, color: t.color.textSecondary }}>
-          {s.back}
-        </Button>
-        <Box sx={{ display: "flex", alignItems: { xs: "flex-start", md: "flex-end" }, justifyContent: "space-between", flexDirection: { xs: "column", md: "row" }, gap: 2 }}>
-          <Box sx={{ minWidth: 0 }}>
-            <Box
-              component="h1"
-              sx={{
-                m: 0,
-                fontFamily: t.typography.family,
-                fontSize: { xs: 28, sm: 36, md: 42 },
-                lineHeight: 1.08,
-                fontWeight: t.typography.displayWeight,
-                letterSpacing: t.typography.displayTracking,
-                color: t.color.text,
-                overflowWrap: "anywhere",
-              }}
-            >
-              {s.titleFor(form.from.trim(), form.to.trim())}
-            </Box>
-            <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 560, fontSize: 15.5, lineHeight: 1.5, color: t.color.textSecondary }}>
-              {s.lead}
-            </Box>
-          </Box>
-          <Box sx={{ display: "flex", flexDirection: "column", alignItems: { xs: "flex-start", md: "flex-end" }, gap: 1.5 }}>
-            {/* Going the same way with seats to spare? Straight to posting, with the trip carried over. */}
-            <Button
-              component={Link}
-              href={buildPostHref({ from: form.from, to: form.to, date: form.date ? form.date.format("YYYY-MM-DD") : "" })}
-              variant="outlined"
-              startIcon={<Plus size={17} weight="bold" aria-hidden />}
-              sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px`, borderColor: t.color.driverEdge, color: t.color.text, "&:hover": { borderColor: t.color.driverEdge, backgroundColor: t.color.driverSoft } }}
-            >
-              {s.postRide}
-            </Button>
-            {search.status === "ready" ? <SummaryChips summary={results.summary} /> : null}
-          </Box>
-        </Box>
-      </Box>
+      <RideHeader
+        page="find"
+        title={s.titleFor(form.from.trim(), form.to.trim())}
+        lead={s.lead}
+        postHref={buildPostHref({ from: form.from, to: form.to, date: form.date?.format("YYYY-MM-DD") })}
+      >
+        {search.status === "ready" && <SummaryChips summary={results.summary} />}
+      </RideHeader>
 
       <Box
         sx={{
@@ -500,7 +466,7 @@ function FindContent() {
               </Panel>
               <Panel radius="xl" sx={{ p: 2 }}>
                 <Box component="h2" sx={{ m: 0, mb: 1.75, fontSize: 15, fontWeight: 750, display: "flex", alignItems: "center", gap: 1 }}>
-                  <SlidersHorizontal size={18} weight="duotone" aria-hidden />
+                  <ControlFilters size={18} aria-hidden />
                   {s.filters.title}
                 </Box>
                 {filterPanel}
@@ -539,7 +505,7 @@ function FindContent() {
                   onClick={() => setFiltersOpen((open) => !open)}
                   aria-expanded={filtersOpen}
                   aria-controls="rs-find-filters"
-                  startIcon={<SlidersHorizontal size={17} aria-hidden />}
+                  startIcon={<ControlFilters size={18} aria-hidden />}
                   sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}
                 >
                   {s.filters.open}

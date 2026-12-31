@@ -30,11 +30,9 @@ export function createFold(leaf, width, height, forward, index, bands) {
     } else {
       piece.classList.add(styles.lining);
       // At a full turn reflection across the spine puts this print upright.
-      if (underside) {
-        const reverse = back.cloneNode(true);
-        reverse.hidden = false;
-        piece.append(reverse);
-      }
+      const reverse = back.cloneNode(true);
+      reverse.hidden = false;
+      piece.append(reverse);
     }
     const shade = document.createElement("div");
     shade.className = styles.tint;
@@ -91,5 +89,11 @@ export function createFold(leaf, width, height, forward, index, bands) {
     return clamp(Math.max(Math.abs(x) / width, Math.abs(y) / height) / 2);
   }
 
-  return { draw, destroy: () => surface.remove() };
+  return {
+    draw,
+    destroy() {
+      surface.remove();
+      service.hidden = false;
+    },
+  };
 }

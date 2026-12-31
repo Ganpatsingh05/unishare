@@ -10,7 +10,9 @@ export const metadata = {
 export default function FindRidePage() {
   return (
     <div className="flex flex-col">
-      <FindRides />
+      <div className="feature-page-body feature-page-content">
+        <FindRides />
+      </div>
       <SmallFooter />
     </div>
   );

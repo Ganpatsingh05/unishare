@@ -1,12 +1,24 @@
 "use client";
 
+import SignInPrompt from "@components/ui/SignInPrompt";
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { EditIcon, ShareIcon, DeleteIcon } from "@components/ui/actionIcons";
 import {
-  Search, Edit3, Share2, Trash2, QrCode, Ticket, MapPin, 
-  IndianRupee, Calendar, Clock, Loader, AlertCircle, 
-  BadgeCheck, FolderOpen, Printer, X, Plane, Mic, Sparkles, Bus
-} from "lucide-react";
+  ActionPrinter,
+  ArtBadgeCheck,
+  ArtCalendar,
+  ArtFolderOpen,
+  ArtIndianRupee,
+  ArtMapPin,
+  ArtMic,
+  ArtPlane,
+  ArtQrCode,
+  ArtSparkle,
+  ControlClose,
+  ControlLoader,
+} from "@components/ui/interfaceIcons";
+import { TicketsIcon as Ticket } from "@components/ui/featureIcons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { fetchMyTickets, deleteTicket } from '@lib/api/api';
@@ -129,9 +141,9 @@ const TicketCard = ({ ticket, index, darkMode, onShred, onEdit }) => {
 
   const getCategoryIcon = (category) => {
     switch (category?.toLowerCase()) {
-      case 'travel': return <Plane className="w-8 h-8 sm:w-12 sm:h-12 opacity-60" style={{ color: style.textLight }} />;
-      case 'event': return <Mic className="w-8 h-8 sm:w-12 sm:h-12 opacity-60" style={{ color: style.textLight }} />;
-      case 'club': return <Sparkles className="w-8 h-8 sm:w-12 sm:h-12 opacity-60" style={{ color: style.textLight }} />;
+      case 'travel': return <ArtPlane className="w-8 h-8 sm:w-12 sm:h-12 opacity-60" style={{ color: style.textLight }} />;
+      case 'event': return <ArtMic className="w-8 h-8 sm:w-12 sm:h-12 opacity-60" style={{ color: style.textLight }} />;
+      case 'club': return <ArtSparkle className="w-8 h-8 sm:w-12 sm:h-12 opacity-60" style={{ color: style.textLight }} />;
       default: return <Ticket className="w-8 h-8 sm:w-12 sm:h-12 opacity-60" style={{ color: style.textLight }} />;
     }
   };
@@ -187,13 +199,13 @@ const TicketCard = ({ ticket, index, darkMode, onShred, onEdit }) => {
                 </div>
                 
                 <div className="flex items-center gap-1.5 mb-2" style={{ color: style.accent }}>
-                  <IndianRupee className="w-3.5 h-3.5" />
+                  <ArtIndianRupee className="w-3.5 h-3.5" />
                   <span className="text-lg font-black">{ticket.price}</span>
                 </div>
 
                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-[10px] sm:text-xs font-semibold" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
-                  {ticket.venue && <span className="flex items-center gap-1"><MapPin className="w-3 h-3" /> <span className="truncate max-w-[100px]">{ticket.venue}</span></span>}
-                  {ticket.event_date && <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {new Date(ticket.event_date).toLocaleDateString('en-IN', {month:'short', day:'numeric'})}</span>}
+                  {ticket.venue && <span className="flex items-center gap-1"><ArtMapPin className="w-3.5 h-3.5" /> <span className="truncate max-w-[100px]">{ticket.venue}</span></span>}
+                  {ticket.event_date && <span className="flex items-center gap-1"><ArtCalendar className="w-3.5 h-3.5" /> {new Date(ticket.event_date).toLocaleDateString('en-IN', {month:'short', day:'numeric'})}</span>}
                   <span className="flex items-center gap-1"><Ticket className="w-3 h-3" /> {ticket.quantity_available} Available</span>
                 </div>
               </div>
@@ -201,14 +213,14 @@ const TicketCard = ({ ticket, index, darkMode, onShred, onEdit }) => {
               {/* Action Buttons (visible on hover or mobile) */}
               <div className="flex items-center gap-2 pt-2 border-t mt-2 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity" style={{ borderColor: darkMode ? '#334155' : '#f1f5f9' }}>
                 <button onClick={handleEdit} className="flex items-center gap-1 px-2 py-1 rounded text-[9px] font-bold" style={{ backgroundColor: darkMode?'#1e293b':'#f1f5f9', color: darkMode?'#94a3b8':'#64748b' }}>
-                  <Edit3 className="w-3 h-3" /> Edit
+                  <EditIcon className="w-3 h-3" /> Edit
                 </button>
                 <button onClick={handleShare} className="flex items-center gap-1 px-2 py-1 rounded text-[9px] font-bold" style={{ backgroundColor: darkMode?'#1e293b':'#f1f5f9', color: darkMode?'#94a3b8':'#64748b' }}>
-                  <Share2 className="w-3 h-3" /> Share
+                  <ShareIcon className="w-3 h-3" /> Share
                 </button>
                 <div className="flex-1" />
                 <button onClick={handleShred} className="flex items-center gap-1 px-2 py-1 rounded text-[9px] font-bold" style={{ backgroundColor: '#fee2e2', color: '#ef4444' }}>
-                  <Trash2 className="w-3 h-3" /> Shred Ticket
+                  <DeleteIcon className="w-4 h-4" /> Shred Ticket
                 </button>
               </div>
 
@@ -244,7 +256,7 @@ const TicketCard = ({ ticket, index, darkMode, onShred, onEdit }) => {
             </div>
             
             <div className="flex-1 flex items-center justify-center my-2">
-              <QrCode className="w-16 h-16 sm:w-20 sm:h-20" style={{ color: style.textLight }} />
+              <ArtQrCode className="w-16 h-16 sm:w-20 sm:h-20" style={{ color: style.textLight }} />
             </div>
 
             <div className="flex items-center justify-between border-t pt-2" style={{ borderColor: `${style.textLight}30` }}>
@@ -253,7 +265,7 @@ const TicketCard = ({ ticket, index, darkMode, onShred, onEdit }) => {
                   <div key={i} className="h-4 sm:h-6 rounded-sm" style={{ width: i%3===0 ? 3 : 1.5, backgroundColor: style.textLight }} />
                 ))}
               </div>
-              <BadgeCheck className="w-5 h-5 sm:w-6 sm:h-6" style={{ color: style.textLight }} />
+              <ArtBadgeCheck className="w-5 h-5 sm:w-6 sm:h-6" style={{ color: style.textLight }} />
             </div>
           </div>
         </motion.div>
@@ -273,12 +285,12 @@ const TicketCard = ({ ticket, index, darkMode, onShred, onEdit }) => {
               onClick={e => e.stopPropagation()}
             >
               <button onClick={() => setShowQR(false)} className="absolute top-4 right-4 p-2 rounded-full hover:opacity-70 transition-opacity">
-                <X className="w-5 h-5" style={{ color: darkMode ? '#94a3b8' : '#64748b' }} />
+                <ControlClose className="w-5 h-5" style={{ color: darkMode ? '#94a3b8' : '#64748b' }} />
               </button>
               <h3 className="text-xl font-black mb-2" style={{ color: darkMode ? '#f1f5f9' : '#0f172a' }}>{ticket.title}</h3>
               <p className="text-sm font-bold mb-6" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>Scan to view listing</p>
               <div className="p-6 rounded-2xl border-2 flex items-center justify-center mb-6" style={{ backgroundColor: darkMode ? '#0f172a' : '#f8fafc', borderColor: darkMode ? '#334155' : '#f1f5f9' }}>
-                <QrCode className="w-40 h-40" style={{ color: darkMode ? '#f1f5f9' : '#0f172a' }} />
+                <ArtQrCode className="w-40 h-40" style={{ color: darkMode ? '#f1f5f9' : '#0f172a' }} />
               </div>
               <p className="text-xs font-mono font-bold" style={{ color: darkMode ? '#475569' : '#94a3b8' }}>{serial}</p>
             </motion.div>
@@ -353,11 +365,14 @@ export default function MyTicketsCabinet() {
 
   if (!isAuthenticated && !loading) {
     return (
-      <main className="max-w-lg mx-auto px-4 py-20 text-center">
-        <FolderOpen className="w-16 h-16 mx-auto mb-5 text-blue-500" />
-        <h2 className="text-xl font-black mb-3 text-slate-900 dark:text-slate-100">Ticket Cabinet Locked</h2>
-        <p className="text-sm text-slate-500 mb-6">Log in to view your printed tickets.</p>
-        <Link href="/login" className="px-6 py-3 bg-blue-600 text-white rounded-xl font-bold">Login</Link>
+      <main className="feature-page-content px-4 py-8 md:py-16">
+        <SignInPrompt
+          heading="h1"
+          title="Sign in to see your tickets"
+          body="Check your listings and keep track of your ticket requests."
+        >
+          <Link href="/ticket/buy">Browse tickets</Link>
+        </SignInPrompt>
       </main>
     );
   }
@@ -366,12 +381,12 @@ export default function MyTicketsCabinet() {
     <>
       <CabinetBackground darkMode={darkMode} />
       
-      <main className={`relative z-10 ${isMobile ? 'px-4 py-6' : 'max-w-4xl mx-auto px-6 py-10'}`}>
+      <main className={`feature-page-content relative z-10 ${isMobile ? 'px-4 py-6' : 'max-w-4xl mx-auto px-6 py-10'}`}>
         {/* HERO */}
         <div className="flex flex-col sm:flex-row items-center gap-6 mb-10 pb-10 border-b border-dashed" style={{ borderColor: darkMode ? '#334155' : '#cbd5e1' }}>
           <div className="w-32 h-32 shrink-0 rounded-2xl overflow-hidden bg-slate-100 flex items-center justify-center" style={{ border: `4px solid ${darkMode ? '#1e293b' : '#fff'}`, boxShadow: darkMode ? '0 10px 25px rgba(0,0,0,0.5)' : '0 10px 25px rgba(0,0,0,0.1)' }}>
             <img src="/images/tickets/cabinet.jpg" alt="Cabinet" className="w-full h-full object-cover" onError={(e) => e.target.style.display='none'} />
-            <FolderOpen className="w-12 h-12 text-slate-300 absolute -z-10" />
+            <ArtFolderOpen className="w-12 h-12 text-slate-300 absolute -z-10" />
           </div>
           <div className="text-center sm:text-left flex-1">
             <h1 className="text-3xl sm:text-4xl font-black mb-2" style={{ ...FONT, letterSpacing: '-0.03em', color: darkMode ? '#f1f5f9' : '#0f172a' }}>
@@ -383,7 +398,7 @@ export default function MyTicketsCabinet() {
           </div>
           <div className="shrink-0">
             <Link href="/ticket/sell" className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl" style={{ background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)' }}>
-              <Printer className="w-4 h-4" /> Print Ticket
+              <ActionPrinter className="w-4 h-4" /> Print Ticket
             </Link>
           </div>
         </div>
@@ -423,13 +438,13 @@ export default function MyTicketsCabinet() {
           
           {loading ? (
             <div className="flex flex-col items-center justify-center h-64 opacity-50">
-              <Loader className="w-8 h-8 animate-spin mb-4" style={{ color: darkMode ? '#475569' : '#94a3b8' }} />
+              <ControlLoader className="w-8 h-8 animate-spin mb-4" style={{ color: darkMode ? '#475569' : '#94a3b8' }} />
               <p className="text-sm font-bold" style={{ color: darkMode ? '#475569' : '#94a3b8' }}>Opening Drawer...</p>
             </div>
           ) : filteredTickets.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-64">
               <div className="relative mb-6">
-                <FolderOpen className="w-16 h-16" style={{ color: darkMode ? '#334155' : '#cbd5e1' }} />
+                <ArtFolderOpen className="w-16 h-16" style={{ color: darkMode ? '#334155' : '#cbd5e1' }} />
                 <div className="absolute -bottom-2 -right-2 px-3 py-2 bg-yellow-100 border border-yellow-200 rotate-12 shadow-sm rounded-sm">
                   <p className="text-[10px] font-black text-yellow-800" style={FONT}>Nothing here</p>
                 </div>

@@ -3,9 +3,12 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRideLoginHref } from "@features/rides/hooks/useRideLoginHref";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Bell, ChevronDown, LogOut, Plus, Search } from "lucide-react";
+import { LogoutIcon, PlusIcon } from "@components/ui/actionIcons";
+import { ActionArrowRight, ControlChevronDown } from "@components/ui/interfaceIcons";
+import { SearchIcon, NotificationsIcon } from "@components/ui/navigationIcons";
 import { useNotifications } from "@contexts/UniShareContext";
 import { ACCOUNT_LINKS, FEATURES, HELP_LINKS, QUICK_ACTIONS, featureByKey, isCurrent, sectionFor } from "./navConfig";
 import { GLASS, HeaderAvatar, RING, Wordmark } from "./headerKit";
@@ -95,7 +98,7 @@ function ExploreMenu({ dark, pathname, pill, reduce, active }) {
       >
         {pill.render}
         <span className="relative">Explore</span>
-        <ChevronDown size={16} aria-hidden className="relative transition-transform duration-200" style={{ transform: open ? "rotate(180deg)" : "none" }} />
+        <ControlChevronDown size={16} aria-hidden className="relative transition-transform duration-200" style={{ transform: open ? "rotate(180deg)" : "none" }} />
       </button>
 
       <div className="absolute left-1/2 top-0 h-full w-0">
@@ -114,7 +117,7 @@ function ExploreMenu({ dark, pathname, pill, reduce, active }) {
                       className={`group flex items-center gap-3 rounded-[16px] p-2.5 transition-colors hover:bg-[var(--hd-hover)] ${here ? "bg-[var(--hd-hover)]" : ""} ${RING}`}
                     >
                       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[13px] transition-transform duration-200 group-hover:scale-[1.06]" style={{ color: ink, backgroundColor: `${ink}${dark ? "26" : "1A"}` }}>
-                        <Icon size={21} aria-hidden />
+                        <Icon size={22} aria-hidden />
                       </span>
                       <span className="min-w-0">
                         <span className="block text-[14.5px] font-bold leading-tight">{f.label}</span>
@@ -134,7 +137,7 @@ function ExploreMenu({ dark, pathname, pill, reduce, active }) {
                     <li key={a.href}>
                       <Link href={a.href} className={`flex items-center gap-2.5 rounded-[12px] px-2 py-2 text-[14px] font-semibold transition-colors hover:bg-[var(--hd-panel)] ${RING}`}>
                         <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full" style={{ color: ink, backgroundColor: `${ink}${dark ? "2E" : "1F"}` }}>
-                          <Plus size={14} strokeWidth={2.5} aria-hidden />
+                          <PlusIcon size={16} aria-hidden />
                         </span>
                         {a.label}
                       </Link>
@@ -144,7 +147,7 @@ function ExploreMenu({ dark, pathname, pill, reduce, active }) {
               </ul>
               <Link href="/#how-it-works" className={`group mt-auto flex items-center justify-between rounded-[12px] px-2 pt-3 text-[13.5px] font-semibold text-[var(--hd-accent)] ${RING}`}>
                 How UniShare works
-                <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+                <ActionArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
           </div>
@@ -201,7 +204,7 @@ function AccountMenu({ me, onSignOut, pathname, reduce }) {
           })}
           <li role="none" className="mt-1 border-t border-[var(--hd-border)] pt-1">
             <button role="menuitem" type="button" onClick={onSignOut} className={`flex w-full items-center gap-3 rounded-[12px] px-3 py-2.5 text-left text-[14.5px] font-semibold text-[var(--hd-danger)] transition-colors hover:bg-[var(--hd-hover)] ${RING}`}>
-              <LogOut size={18} aria-hidden />
+              <LogoutIcon size={18} aria-hidden />
               Sign out
             </button>
           </li>
@@ -217,6 +220,7 @@ function AccountMenu({ me, onSignOut, pathname, reduce }) {
  */
 export default function DesktopBar({ dark, me, onSearch, bellRef, onBell, onSignOut, shortcut }) {
   const pathname = usePathname();
+  const loginHref = useRideLoginHref(pathname);
   const reduce = useReducedMotion();
   const { hasUnread } = useNotifications();
   const section = sectionFor(pathname);
@@ -264,7 +268,7 @@ export default function DesktopBar({ dark, me, onSearch, bellRef, onBell, onSign
                 <span aria-hidden className="text-[20px] font-light text-[var(--hd-border)]" style={{ color: "var(--hd-muted)", opacity: 0.5 }}>/</span>
                 <Link href={section.href} className={`flex min-w-0 items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-[14.5px] font-bold transition-colors hover:bg-[var(--hd-hover)] ${RING}`}>
                   <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full" style={{ color: section.ink[dark ? 1 : 0], backgroundColor: `${section.ink[dark ? 1 : 0]}${dark ? "26" : "1A"}` }}>
-                    <section.icon size={15} aria-hidden />
+                    <section.icon size={16} aria-hidden />
                   </span>
                   <span className="truncate">{section.label}</span>
                 </Link>
@@ -307,7 +311,7 @@ export default function DesktopBar({ dark, me, onSearch, bellRef, onBell, onSign
             aria-keyshortcuts={shortcut === "⌘" ? "Meta+K" : "Control+K"}
             className={`flex h-10 items-center gap-2 rounded-full text-[var(--hd-muted)] transition-colors hover:bg-[var(--hd-hover)] hover:text-[var(--hd-text)] whitespace-nowrap lg:mr-1 lg:w-[236px] lg:border lg:border-[var(--hd-border)] lg:pl-3.5 lg:pr-1.5 ${RING} w-10 justify-center lg:justify-start`}
           >
-            <Search size={18} aria-hidden className="shrink-0" />
+            <SearchIcon size={20} aria-hidden className="shrink-0" />
             <span className="hidden flex-1 text-left text-[14px] font-medium lg:inline">Search UniShare…</span>
             <span className="hidden items-center gap-0.5 lg:inline-flex" aria-hidden>
               <Kbd>{shortcut === "⌘" ? "⌘" : "Ctrl"}</Kbd>
@@ -324,7 +328,7 @@ export default function DesktopBar({ dark, me, onSearch, bellRef, onBell, onSign
                 aria-label={hasUnread ? "Notifications, you have unread ones" : "Notifications"}
                 className={`relative grid h-10 w-10 place-items-center rounded-full text-[var(--hd-text)] transition-colors hover:bg-[var(--hd-hover)] ${RING}`}
               >
-                <Bell size={19} aria-hidden />
+                <NotificationsIcon size={20} aria-hidden />
                 {hasUnread ? <span aria-hidden className="absolute right-[9px] top-[9px] h-2.5 w-2.5 rounded-full border-2 border-[var(--hd-panel)] bg-[#EF4444]" /> : null}
               </button>
               <AccountMenu me={me} onSignOut={onSignOut} pathname={pathname} reduce={reduce} />
@@ -332,9 +336,9 @@ export default function DesktopBar({ dark, me, onSearch, bellRef, onBell, onSign
           ) : me.loading ? (
             <span aria-hidden className="ml-1 h-10 w-24 animate-pulse rounded-full bg-[var(--hd-hover)]" />
           ) : (
-            <Link href="/login" className={`group ml-1 flex h-10 items-center gap-1.5 rounded-full bg-[var(--hd-accent)] px-4 text-[14.5px] font-bold text-[var(--hd-on-accent)] transition-transform hover:-translate-y-px ${RING}`}>
+            <Link href={loginHref} className={`group ml-1 flex h-10 items-center gap-1.5 rounded-full bg-[var(--hd-accent)] px-4 text-[14.5px] font-bold text-[var(--hd-on-accent)] transition-transform hover:-translate-y-px ${RING}`}>
               Sign in
-              <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+              <ActionArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
             </Link>
           )}
         </div>

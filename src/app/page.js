@@ -8,9 +8,7 @@ export default function Page() {
   return (
     <>
       <HomePage />
-      <div className="pb-24 md:pb-0">
-        <Footer />
-      </div>
+      <Footer reserveMobileNav />
     </>
   );
 }

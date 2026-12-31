@@ -9,21 +9,21 @@ import SwipeableDrawer from "@mui/material/SwipeableDrawer";
 import TextField from "@mui/material/TextField";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { PlusIcon } from "@components/ui/actionIcons";
 import {
-  CarProfile,
-  CheckCircle,
-  Clock,
-  CurrencyInr,
-  EnvelopeSimple,
-  HourglassMedium,
-  InstagramLogo,
-  Info,
-  Minus,
-  Phone,
-  Plus,
-  Seat,
-  X,
-} from "@phosphor-icons/react";
+  ArtClock,
+  ArtHourglass,
+  ArtIndianRupee,
+  ArtInfo,
+  ArtSeat,
+  ControlCheckCircle,
+  ControlClose,
+  ControlInstagram,
+  ControlMail,
+  ControlMinus,
+  ControlPhone,
+} from "@components/ui/interfaceIcons";
+import { RidesIcon as CarProfile } from "@components/ui/featureIcons";
 import { useRideTokens } from "../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../constants/rideStrings";
 import { SEAT_LIMITS } from "../../constants/ridePlaces";
@@ -36,14 +36,14 @@ import { rideAction } from "./ResultCard";
 
 const s = RIDE_STRINGS.find.details;
 const MESSAGE_MAX = 300;
-const CONTACT_ICONS = { mobile: Phone, phone: Phone, email: EnvelopeSimple, instagram: InstagramLogo };
+const CONTACT_ICONS = { mobile: ControlPhone, phone: ControlPhone, email: ControlMail, instagram: ControlInstagram };
 
 function Fact({ icon: Icon, label, children }) {
   const t = useRideTokens();
   return (
     <Box sx={{ p: 1.5, borderRadius: `${t.radius.md}px`, backgroundColor: t.color.surfaceInteractive, minWidth: 0 }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, fontSize: 12.5, fontWeight: 650, color: t.color.textOnInset }}>
-        <Icon size={15} weight="duotone" aria-hidden />
+        <Icon size={16} aria-hidden />
         {label}
       </Box>
       <Box sx={{ mt: 0.5, fontSize: 15.5, fontWeight: 700, color: t.color.text, overflowWrap: "anywhere" }}>{children}</Box>
@@ -51,7 +51,7 @@ function Fact({ icon: Icon, label, children }) {
   );
 }
 
-function Note({ tone = "info", icon: Icon = Info, children }) {
+function Note({ tone = "info", icon: Icon = ArtInfo, children }) {
   const t = useRideTokens();
   const c = t.color;
   const tones = {
@@ -61,7 +61,7 @@ function Note({ tone = "info", icon: Icon = Info, children }) {
   };
   return (
     <Box role="status" sx={{ display: "flex", gap: 1, alignItems: "flex-start", p: 1.5, borderRadius: `${t.radius.md}px`, backgroundColor: tones[tone].bg, color: tones[tone].fg, fontSize: 14, fontWeight: 600, lineHeight: 1.45 }}>
-      <Icon size={18} weight="fill" aria-hidden style={{ flexShrink: 0, marginTop: 1 }} />
+      <Icon size={18} aria-hidden style={{ flexShrink: 0, marginTop: 1 }} />
       <span>{children}</span>
     </Box>
   );
@@ -74,13 +74,13 @@ function SeatStepper({ value, max, onChange, labelId }) {
   return (
     <Box role="group" aria-labelledby={labelId} sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
       <IconButton aria-label={RIDE_STRINGS.hero.seatFewer} disabled={value <= 1} onClick={() => onChange(value - 1)} sx={btn}>
-        <Minus size={18} aria-hidden />
+        <ControlMinus size={18} aria-hidden />
       </IconButton>
       <Box aria-live="polite" sx={{ minWidth: 28, textAlign: "center", fontSize: 20, fontWeight: 760, fontVariantNumeric: "tabular-nums" }}>
         {value}
       </Box>
       <IconButton aria-label={RIDE_STRINGS.hero.seatMore} disabled={value >= max} onClick={() => onChange(value + 1)} sx={btn}>
-        <Plus size={18} aria-hidden />
+        <PlusIcon size={18} aria-hidden />
       </IconButton>
     </Box>
   );
@@ -111,11 +111,11 @@ function ContactList({ contactInfo }) {
       <Box sx={{ fontSize: 13, color: t.color.textMuted, mb: 1 }}>{s.contactHint}</Box>
       <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 0.75 }}>
         {entries.map(([type, value]) => {
-          const Icon = CONTACT_ICONS[type] || Info;
+          const Icon = CONTACT_ICONS[type] || ArtInfo;
           const href = type === "email" ? `mailto:${value}` : type === "mobile" || type === "phone" ? `tel:${value}` : undefined;
           return (
             <Box component="li" key={type} sx={{ display: "flex", alignItems: "center", gap: 1, minHeight: 44, fontSize: 15, fontWeight: 600 }}>
-              <Icon size={18} weight="duotone" aria-hidden />
+              <Icon size={18} aria-hidden />
               {href ? (
                 <Box component="a" href={href} sx={{ color: t.color.accentText, textDecoration: "underline", textUnderlineOffset: 3 }}>
                   {value}
@@ -171,8 +171,8 @@ export default function RideDetails({ ride, open, onClose, requestStatus, sendin
   };
 
   const statusNote = {
-    pending: <Note tone="warn" icon={HourglassMedium}>{s.statusPending}</Note>,
-    confirmed: <Note tone="success" icon={CheckCircle}>{s.statusConfirmed}</Note>,
+    pending: <Note tone="warn" icon={ArtHourglass}>{s.statusPending}</Note>,
+    confirmed: <Note tone="success" icon={ControlCheckCircle}>{s.statusConfirmed}</Note>,
     own: <Note>{s.own}</Note>,
     full: <Note>{s.full}</Note>,
   }[action.kind];
@@ -212,7 +212,7 @@ export default function RideDetails({ ride, open, onClose, requestStatus, sendin
           {sent ? s.sentTitle : s.title}
         </Box>
         <IconButton aria-label={s.close} onClick={onClose} sx={{ width: 44, height: 44 }}>
-          <X size={20} aria-hidden />
+          <ControlClose size={20} aria-hidden />
         </IconButton>
       </Box>
 
@@ -245,13 +245,13 @@ export default function RideDetails({ ride, open, onClose, requestStatus, sendin
               </Box>
 
               <Box sx={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 1 }}>
-                <Fact icon={Clock} label={s.departs}>
+                <Fact icon={ArtClock} label={s.departs}>
                   {formatRideDay(ride.date)}, {formatRideTime(ride.date, ride.time)}
                 </Fact>
-                <Fact icon={CurrencyInr} label={s.price}>
+                <Fact icon={ArtIndianRupee} label={s.price}>
                   {price}
                 </Fact>
-                <Fact icon={Seat} label={s.seats}>
+                <Fact icon={ArtSeat} label={s.seats}>
                   <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
                     <SeatMeter left={ride.seatsLeft} total={ride.seatsTotal} size="sm" showLabel={false} />
                     {`${ride.seatsLeft} / ${ride.seatsTotal}`}

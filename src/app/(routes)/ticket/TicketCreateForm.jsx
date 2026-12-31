@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { PlusIcon, DeleteIcon } from "@components/ui/actionIcons";
 import { 
   Calendar, 
   ImageIcon, 
@@ -11,8 +12,6 @@ import {
   Instagram, 
   Mail, 
   Link2, 
-  Plus, 
-  Trash2, 
   IndianRupee, 
   AlertCircle, 
   CheckCircle, 
@@ -22,10 +21,10 @@ import {
   Loader,
   Clock,
   Users,
-  Ticket,
   CalendarDays,
   Music
 } from "lucide-react";
+import { TicketsIcon as Ticket } from "@components/ui/featureIcons";
 import { createTicket, formatContactInfo } from '@lib/api/api';
 import { 
   useAuth, 
@@ -522,7 +521,7 @@ export default function TicketCreateForm({ onClose, onTicketCreated }) {
                 onClick={addContact}
                 className="inline-flex items-center gap-2 px-3 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
               >
-                <Plus className="w-4 h-4" /> Add Contact
+                <PlusIcon className="w-4 h-4" /> Add Contact
               </button>
             </div>
             <div className="space-y-4">
@@ -556,7 +555,7 @@ export default function TicketCreateForm({ onClose, onTicketCreated }) {
                             className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg hover:bg-red-500/10 text-red-600 transition-colors" 
                             title="Remove contact"
                           >
-                            <Trash2 className="w-4 h-4" />
+                            <DeleteIcon className="w-4 h-4" />
                           </button>
                         )}
                       </div>

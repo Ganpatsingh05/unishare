@@ -55,6 +55,8 @@ export default function buildMuiTheme(t, { portalContainer = null } = {}) {
             fontSize: 15,
             transition: "background-color 160ms, color 160ms, border-color 160ms, transform 160ms",
           },
+          startIcon: { alignItems: "center", flexShrink: 0, marginRight: 8 },
+          endIcon: { alignItems: "center", flexShrink: 0, marginLeft: 8 },
           sizeLarge: { minHeight: t.layout.controlHeightLg, paddingInline: t.space(7), fontSize: 16 },
           sizeSmall: { minHeight: 36, paddingInline: t.space(3.5), fontSize: 13.5 },
           containedPrimary: {
@@ -78,6 +80,7 @@ export default function buildMuiTheme(t, { portalContainer = null } = {}) {
       MuiIconButton: {
         styleOverrides: {
           root: {
+            flexShrink: 0,
             width: t.layout.touch,
             height: t.layout.touch,
             borderRadius: t.radius.sm,

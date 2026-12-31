@@ -10,7 +10,9 @@ export const metadata = {
 export default function HousingHubPage() {
   return (
     <div className="flex flex-col">
-      <HousingLanding />
+      <div className="feature-page-body feature-page-content">
+        <HousingLanding />
+      </div>
       <SmallFooter />
     </div>
   );

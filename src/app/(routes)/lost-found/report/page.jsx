@@ -10,7 +10,9 @@ export const metadata = {
 export default function ReportPage() {
   return (
     <div className="flex flex-col">
-      <ReportItem />
+      <div className="feature-page-body feature-page-content">
+        <ReportItem />
+      </div>
       <SmallFooter />
     </div>
   );

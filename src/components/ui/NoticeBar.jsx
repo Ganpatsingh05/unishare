@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Megaphone, X } from "lucide-react";
+import { X } from "lucide-react";
+import { AnnouncementsIcon as Megaphone } from "@components/ui/featureIcons";
 import { useUI } from '@contexts/UniShareContext';
 
 const AnnouncementBar = React.memo(function AnnouncementBar() {

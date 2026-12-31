@@ -3,6 +3,14 @@
 /* ✅ PERFORMANCE: Import mobile optimization styles */
 @import '../components/ui/mobile-optimizations.css';
 
+/* Keep library icons square in tight rows. Utilities can still set the size. */
+@layer base {
+  :where(svg[stroke="currentColor"][viewBox], svg[fill="currentColor"][viewBox]) {
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+}
+
 :root {
   --background: transparent;
   --foreground: #171717;
@@ -159,6 +167,23 @@ a {
 
 .animate-shimmer {
   animation: shimmer 1.5s infinite;
+}
+
+.feature-page-body {
+  display: contents;
+}
+
+/* Scale feature content independently of the shared header and footer. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .feature-page-body {
+    display: block;
+  }
+
+  .feature-page-content {
+    zoom: 0.9;
+    width: 90%;
+    margin-inline: auto;
+  }
 }
 
 html {
@@ -663,8 +688,8 @@ body {
    🌟 Mobile Bottom Navigation
    ========================= */
 /* Add bottom padding for mobile navigation */
-@media (max-width: 768px) {
-  body {
+@media (width < 768px) {
+  body:not(:has(footer[data-reserve-nav])) {
     padding-bottom: 80px; /* Space for mobile bottom nav */
   }
 }

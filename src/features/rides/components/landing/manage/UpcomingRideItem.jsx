@@ -6,7 +6,7 @@ import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import Popconfirm from "antd/es/popconfirm";
 import Tag from "antd/es/tag";
-import { PencilSimple, Trash } from "@phosphor-icons/react";
+import { EditIcon, DeleteIcon } from "@components/ui/actionIcons";
 import { DiamondGlyph, RingGlyph } from "./RequestRow";
 import SeatMeter from "../primitives/SeatMeter";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
@@ -180,7 +180,7 @@ function CancelAction({ ride, onCancel, t }) {
         onCancel={close}
         placement="topRight"
         destroyOnHidden
-        icon={<Trash size={18} weight="regular" aria-hidden color={t.color.danger} style={{ marginTop: 2 }} />}
+        icon={<DeleteIcon size={18} aria-hidden color={t.color.danger} style={{ marginTop: 2 }} />}
       >
         <Tooltip title={open ? "" : S.cancel}>
           <IconButton
@@ -190,7 +190,7 @@ function CancelAction({ ride, onCancel, t }) {
             aria-expanded={open}
             sx={{ "&:hover": { backgroundColor: t.color.dangerSoft, color: t.color.danger } }}
           >
-            <Trash size={20} weight="regular" aria-hidden />
+            <DeleteIcon size={20} aria-hidden />
           </IconButton>
         </Tooltip>
       </Popconfirm>
@@ -276,7 +276,7 @@ export default function UpcomingRideItem({ ride, pending = 0, onCancel, onEdit }
           <Box sx={{ display: "inline-flex", flexShrink: 0, mr: -1.25 }}>
             <Tooltip title={S.edit}>
               <IconButton aria-label={RIDE_STRINGS.manage.editLabel(ride.from, ride.to)} onClick={() => onEdit(ride)}>
-                <PencilSimple size={20} weight="regular" aria-hidden />
+                <EditIcon size={20} aria-hidden />
               </IconButton>
             </Tooltip>
             <CancelAction ride={ride} onCancel={onCancel} t={t} />

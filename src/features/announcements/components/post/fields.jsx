@@ -2,9 +2,7 @@
 
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
-import { SirenRoundedIcon as SirenRounded } from "@solar-icons/react/bold-duotone/siren-rounded";
-import { HourglassIcon as Hourglass } from "@solar-icons/react/bold-duotone/hourglass";
-import { ShieldCheckIcon as ShieldCheck } from "@solar-icons/react/bold-duotone/shield-check";
+import { ArtHourglass, ArtShieldCheck, ArtSiren } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { ANNOUNCEMENT_STRINGS } from "../../constants/announcementStrings";
 import { LIMITS, POST_TOPICS, PRIORITIES } from "../../utils/postAnnouncement";
@@ -41,7 +39,7 @@ export function TopicPicker({ value, onChange, error }) {
               onClick={() => onChange(on ? value.filter((x) => x !== key) : [...value, key])}
               sx={{ minHeight: 44, px: 1.75, gap: 0.75, borderRadius: `${t.radius.pill}px`, fontSize: 14, fontWeight: 720, border: `1px solid ${on ? "transparent" : c.border}`, backgroundColor: on ? t.brand.yellow : c.surface, color: on ? t.brand.inkNavy : c.textSecondary, opacity: disabled ? 0.45 : 1, transition: "background-color 160ms ease", "&.Mui-focusVisible": { outline: `2px solid ${c.focus}`, outlineOffset: 2 } }}
             >
-              <Icon size={19} aria-hidden />
+              <Icon size={20} aria-hidden />
               {S.tags[key]}
             </ButtonBase>
           );
@@ -79,7 +77,7 @@ export function PriorityPicker({ value, onChange }) {
             sx={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 0.25, p: 1.75, pl: 2.25, textAlign: "left", borderRadius: `${t.radius.md}px`, border: `2px solid ${on ? accent : c.border}`, backgroundColor: c.surface, overflow: "hidden", "&::before": { content: '""', position: "absolute", left: 0, top: 0, bottom: 0, width: 5, backgroundColor: accent, opacity: on ? 1 : 0.35 }, "&.Mui-focusVisible": { outline: `3px solid ${c.focus}`, outlineOffset: 2 } }}
           >
             <Box sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, fontSize: 15.5, fontWeight: 780, color: on ? c.text : c.textSecondary }}>
-              {key === "high" ? <SirenRounded size={18} color={c.danger} aria-hidden /> : null}
+              {key === "high" ? <ArtSiren size={18} color={c.danger} aria-hidden /> : null}
               {s.priority[key].title}
             </Box>
             <Box sx={{ fontSize: 13, color: c.textMuted }}>{s.priority[key].body}</Box>
@@ -94,7 +92,7 @@ export function InReviewStamp() {
   const t = useRideTokens();
   return (
     <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1, py: 0.35, borderRadius: `${t.radius.pill}px`, fontSize: 12, fontWeight: 850, letterSpacing: "0.1em", textTransform: "uppercase", backgroundColor: t.brand.yellow, color: t.brand.inkNavy }}>
-      <Hourglass size={14} aria-hidden />
+      <ArtHourglass size={14} aria-hidden />
       {s.mine.inReview}
     </Box>
   );
@@ -106,7 +104,7 @@ export function LiveStamp() {
   const c = t.color;
   return (
     <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1, py: 0.35, borderRadius: `${t.radius.pill}px`, fontSize: 12, fontWeight: 850, letterSpacing: "0.1em", textTransform: "uppercase", background: `linear-gradient(${c.successSoft}, ${c.successSoft}), ${c.surface}`, color: c.success }}>
-      <ShieldCheck size={14} aria-hidden />
+      <ArtShieldCheck size={14} aria-hidden />
       {s.mine.live}
     </Box>
   );

@@ -4,7 +4,13 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUp, CornerDownLeft, Search, X } from "lucide-react";
+import {
+  ControlArrowDown,
+  ControlArrowUp,
+  ControlClose,
+  ControlCornerDownLeft,
+} from "@components/ui/interfaceIcons";
+import { SearchIcon } from "@components/ui/navigationIcons";
 import { useUI } from "@contexts/UniShareContext";
 import { FEATURES, QUICK_ACTIONS, SEARCH_INDEX, searchIndex } from "./navConfig";
 import { RING, headerVars, useScrollLock } from "./headerKit";
@@ -111,7 +117,7 @@ export default function SearchPalette({ open, onClose }) {
             transition={{ duration: reduce ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center gap-3 border-b border-[var(--hd-border)] px-4">
-              <Search size={20} className="shrink-0 text-[var(--hd-muted)]" aria-hidden />
+              <SearchIcon size={20} className="shrink-0 text-[var(--hd-muted)]" aria-hidden />
               <input
                 ref={inputRef}
                 value={query}
@@ -128,7 +134,7 @@ export default function SearchPalette({ open, onClose }) {
                 className="h-14 min-w-0 flex-1 bg-transparent text-[16px] font-medium text-[var(--hd-text)] outline-none placeholder:text-[var(--hd-muted)]"
               />
               <button type="button" onClick={onClose} aria-label="Close search" className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-[var(--hd-muted)] hover:bg-[var(--hd-hover)] ${RING}`}>
-                <X size={18} aria-hidden />
+                <ControlClose size={18} aria-hidden />
               </button>
             </div>
 
@@ -161,7 +167,7 @@ export default function SearchPalette({ open, onClose }) {
                           <span className="block truncate text-[15px] font-semibold">{item.label}</span>
                           {item.hint ? <span className="block truncate text-[13px] text-[var(--hd-muted)]">{item.hint}</span> : null}
                         </span>
-                        {selected ? <CornerDownLeft size={16} className="shrink-0 text-[var(--hd-muted)]" aria-hidden /> : null}
+                        {selected ? <ControlCornerDownLeft size={16} className="shrink-0 text-[var(--hd-muted)]" aria-hidden /> : null}
                       </div>
                     </li>
                   );
@@ -170,8 +176,8 @@ export default function SearchPalette({ open, onClose }) {
             </ul>
 
             <div className="hidden items-center gap-4 border-t border-[var(--hd-border)] px-4 py-2.5 text-[12.5px] text-[var(--hd-muted)] md:flex">
-              <span className="inline-flex items-center gap-1.5"><Kbd><ArrowUp size={12} aria-hidden /></Kbd><Kbd><ArrowDown size={12} aria-hidden /></Kbd> to move</span>
-              <span className="inline-flex items-center gap-1.5"><Kbd><CornerDownLeft size={12} aria-hidden /></Kbd> to open</span>
+              <span className="inline-flex items-center gap-1.5"><Kbd><ControlArrowUp size={12} aria-hidden /></Kbd><Kbd><ControlArrowDown size={12} aria-hidden /></Kbd> to move</span>
+              <span className="inline-flex items-center gap-1.5"><Kbd><ControlCornerDownLeft size={12} aria-hidden /></Kbd> to open</span>
               <span className="inline-flex items-center gap-1.5"><Kbd>Esc</Kbd> to close</span>
             </div>
           </motion.div>

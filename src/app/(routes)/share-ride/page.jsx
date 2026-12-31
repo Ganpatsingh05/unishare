@@ -10,7 +10,9 @@ export const metadata = {
 export default function ShareRideHubPage() {
   return (
     <div className="flex flex-col">
-      <RideLanding />
+      <div className="feature-page-body feature-page-content">
+        <RideLanding />
+      </div>
       <SmallFooter />
     </div>
   );

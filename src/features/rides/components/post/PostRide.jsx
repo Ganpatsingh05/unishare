@@ -1,5 +1,7 @@
 "use client";
 
+import SignInPrompt from "@components/ui/SignInPrompt";
+import RideHeader from "../RideHeader";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -10,8 +12,16 @@ import ButtonBase from "@mui/material/ButtonBase";
 import Skeleton from "@mui/material/Skeleton";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, CheckCircle, Info, PaperPlaneTilt, SignIn } from "@phosphor-icons/react";
+import {
+  ActionArrowRight,
+  ActionSend,
+  ArtCheckCircle,
+  ControlArrowLeft,
+  ControlCheck,
+  ControlInfo,
+} from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "../../theme/RideThemeBridge";
+import { ridePageFrameSx } from "../../theme/rideTokens";
 import useRideFeedback, { RideFeedbackProvider } from "../../hooks/useRideFeedback";
 import useResolvedRoute from "../../hooks/useResolvedRoute";
 import { useAuth } from "@contexts/UniShareContext";
@@ -20,7 +30,7 @@ import { SEAT_LIMITS } from "../../constants/ridePlaces";
 import { createRide, fetchRides } from "../../services/rides.service";
 import { normalizeRide } from "../../utils/rideModel";
 import { routeTier } from "../../utils/rideMatch";
-import { buildFindHref, buildLoginHref, readRidePrefill, RIDE_ROUTES } from "../../utils/rideLinks";
+import { buildFindHref, LANDING_DRAFT_KEY, readRidePrefill, RIDE_ROUTES } from "../../utils/rideLinks";
 import { INITIAL_POST, clearDraft, departure, loadDraft, saveDraft, toCreatePayload, validateStep } from "../../utils/postRide";
 import Panel from "../landing/primitives/Panel";
 import { CompactFields, InlineFields, VerifyNotes, validatePost } from "../landing/hero/CommandHero";
@@ -125,7 +135,7 @@ function StepRail({ step, maxReached, onJump }) {
                       color: done ? c.onAction : current ? c.onHighlight : c.textOnInset,
                     }}
                   >
-                    {done ? <Check size={13} weight="bold" /> : i + 1}
+                    {done ? <ControlCheck size={13} /> : i + 1}
                   </Box>
                   <Box
                     component="span"
@@ -224,26 +234,6 @@ function TicketPreview({ form, driverName, live = false }) {
   );
 }
 
-function SignInGate() {
-  const t = useRideTokens();
-  const href = buildLoginHref(typeof window === "undefined" ? RIDE_ROUTES.post : window.location.pathname + window.location.search);
-  return (
-    <Panel radius="xl" sx={{ p: { xs: 3, md: 5 }, textAlign: "center", maxWidth: 560, mx: "auto" }}>
-      <Box sx={{ display: "grid", placeItems: "center", width: 64, height: 64, mx: "auto", borderRadius: "50%", backgroundColor: t.color.actionSoft, color: t.color.accentText, mb: 2 }}>
-        <SignIn size={30} weight="duotone" aria-hidden />
-      </Box>
-      <Box component="h2" sx={{ m: 0, fontSize: 22, fontWeight: 760 }}>
-        {s.signIn.title}
-      </Box>
-      <Box component="p" sx={{ mt: 1, mb: 3, color: t.color.textSecondary, fontSize: 15.5, lineHeight: 1.5 }}>
-        {s.signIn.body}
-      </Box>
-      <Button component={Link} href={href} variant="contained" size="large" sx={{ minHeight: 52, px: 4, borderRadius: `${t.radius.pill}px` }}>
-        {s.signIn.cta}
-      </Button>
-    </Panel>
-  );
-}
 
 function Published({ form, onAnother, driverName }) {
   const t = useRideTokens();
@@ -252,7 +242,7 @@ function Published({ form, onAnother, driverName }) {
     <Box sx={{ maxWidth: 640, mx: "auto", display: "flex", flexDirection: "column", gap: 3, alignItems: "stretch", textAlign: "center" }}>
       <Box>
         <Box sx={{ display: "inline-flex", color: t.color.success, mb: 1 }}>
-          <CheckCircle size={44} weight="fill" aria-hidden />
+          <ArtCheckCircle size={44} aria-hidden />
         </Box>
         <Box component="h2" sx={{ m: 0, fontSize: { xs: 24, md: 30 }, fontWeight: 760, letterSpacing: "-0.02em" }}>
           {s.done.title}
@@ -302,7 +292,7 @@ function PostContent() {
   // Landing-page prefill wins; otherwise restore an unfinished draft.
   useEffect(() => {
     const prefill = readRidePrefill();
-    if (prefill.from || prefill.to || prefill.date) {
+    if (Object.keys(prefill).length) {
       const date = prefill.date ? dayjs(prefill.date) : null;
       const time = prefill.time ? dayjs(`2000-01-01T${prefill.time}`) : null;
       setForm({
@@ -323,10 +313,10 @@ function PostContent() {
   }, []);
 
   useEffect(() => {
-    if (status !== "editing") return undefined;
+    if (!isAuthenticated || status !== "editing") return undefined;
     const timer = setTimeout(() => saveDraft(form), DRAFT_SAVE_MS);
     return () => clearTimeout(timer);
-  }, [form, status]);
+  }, [form, status, isAuthenticated]);
 
   const resolved = useResolvedRoute(form.from, form.to);
   const typicalFare = useTypicalFare(form.from, form.to);
@@ -386,6 +376,11 @@ function PostContent() {
     const result = await createRide(toCreatePayload(form, user?.name || RIDE_STRINGS.recent.driverFallback));
     if (result.success) {
       clearDraft();
+      try {
+        sessionStorage.removeItem(LANDING_DRAFT_KEY);
+      } catch {
+        // The ride was published even if browser storage is unavailable.
+      }
       notify({ message: s.done.title, tone: "success" });
       setPublished(form);
       setStatus("done");
@@ -445,7 +440,7 @@ function PostContent() {
   if (authLoading) {
     body = <Skeleton variant="rounded" height={420} sx={{ borderRadius: `${t.radius.xl}px` }} />;
   } else if (!isAuthenticated) {
-    body = <SignInGate />;
+    body = <SignInPrompt {...s.signIn} />;
   } else if (status === "done" && published) {
     body = <Published form={published} onAnother={startOver} driverName={user?.name} />;
   } else {
@@ -462,7 +457,7 @@ function PostContent() {
           <StepRail step={step} maxReached={maxReached} onJump={goTo} />
           {restored ? (
             <Box role="status" sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap", p: 1.25, borderRadius: `${t.radius.md}px`, backgroundColor: c.actionSoft, color: c.accentText, fontSize: 14, fontWeight: 600 }}>
-              <Info size={18} weight="fill" aria-hidden />
+              <ControlInfo size={18} aria-hidden />
               <Box sx={{ flex: 1, minWidth: 160 }}>{s.draftRestored}</Box>
               <Button size="small" variant="text" onClick={startOver} sx={{ minHeight: 36 }}>
                 {s.draftDiscard}
@@ -506,7 +501,7 @@ function PostContent() {
 
           <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1.5, pt: 1, borderTop: `1px solid ${c.border}` }}>
             {index > 0 ? (
-              <Button variant="text" onClick={() => goTo(STEPS[index - 1])} startIcon={<ArrowLeft size={17} aria-hidden />} sx={{ minHeight: 48 }}>
+              <Button variant="text" onClick={() => goTo(STEPS[index - 1])} startIcon={<ControlArrowLeft size={18} aria-hidden />} sx={{ minHeight: 48 }}>
                 {s.backStep}
               </Button>
             ) : (
@@ -517,7 +512,7 @@ function PostContent() {
               variant="contained"
               size="large"
               disabled={busy}
-              endIcon={last ? <PaperPlaneTilt size={18} weight="fill" aria-hidden /> : <ArrowRight size={18} aria-hidden />}
+              endIcon={last ? <ActionSend size={18} aria-hidden /> : <ActionArrowRight size={18} aria-hidden />}
               sx={{ minHeight: 52, px: 3.5, borderRadius: `${t.radius.pill}px`, fontSize: 16 }}
             >
               {last ? (busy ? s.publishing : s.publish) : s.next}
@@ -543,25 +538,12 @@ function PostContent() {
   return (
     <Box
       sx={{
-        width: "100%",
-        maxWidth: t.layout.maxWidth + 2 * t.layout.gutterDesktop,
-        mx: "auto",
-        px: { xs: `${t.layout.gutterMobile}px`, sm: `${t.layout.gutterTablet}px`, lg: `${t.layout.gutterDesktop}px` },
-        pt: { xs: 2, md: 4 },
+        ...ridePageFrameSx(t.layout),
+        pt: { xs: 1, md: 2 },
         pb: { xs: 12, md: 9 },
       }}
     >
-      <Box component="header" sx={{ mb: { xs: 2.5, md: 3.5 } }}>
-        <Button component={Link} href={RIDE_ROUTES.home} variant="text" startIcon={<ArrowLeft size={16} aria-hidden />} sx={{ minHeight: 40, px: 1, ml: -1, mb: 1, color: c.textSecondary }}>
-          {s.back}
-        </Button>
-        <Box component="h1" sx={{ m: 0, fontFamily: t.typography.family, fontSize: { xs: 28, sm: 36, md: 42 }, lineHeight: 1.08, fontWeight: t.typography.displayWeight, letterSpacing: t.typography.displayTracking }}>
-          {s.title}
-        </Box>
-        <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 560, fontSize: 15.5, lineHeight: 1.5, color: c.textSecondary }}>
-          {s.lead}
-        </Box>
-      </Box>
+      <RideHeader page="post" title={s.title} lead={s.lead} />
       {body}
     </Box>
   );

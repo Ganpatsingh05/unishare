@@ -1,5 +1,6 @@
 "use client";
 
+import SignInPrompt from "@components/ui/SignInPrompt";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -8,7 +9,8 @@ import Button from "@mui/material/Button";
 import ButtonBase from "@mui/material/ButtonBase";
 import Skeleton from "@mui/material/Skeleton";
 import { m, useReducedMotion } from "framer-motion";
-import { Check, LogOut, Trash2 } from "lucide-react";
+import { LogoutIcon, DeleteIcon } from "@components/ui/actionIcons";
+import { ControlCheck } from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import useRideFeedback, { RideFeedbackProvider } from "@features/rides/hooks/useRideFeedback";
 import Panel from "@features/rides/components/landing/primitives/Panel";
@@ -111,7 +113,7 @@ function ThemePicker({ mode, onChoose, t }) {
               {S.appearance.modes[key]}
               {on ? (
                 <Box component={m.span} initial={reduce ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} aria-hidden sx={{ display: "grid", placeItems: "center", width: 20, height: 20, borderRadius: "50%", backgroundColor: c.action, color: c.onAction }}>
-                  <Check size={13} strokeWidth={3} />
+                  <ControlCheck size={13} />
                 </Box>
               ) : null}
             </Box>
@@ -239,15 +241,7 @@ function SettingsContent() {
         </Box>
 
         <Box sx={{ display: "grid", gap: 2, minWidth: 0 }}>
-          {signedOut ? (
-            <Panel radius="xl" sx={{ p: { xs: 2.5, sm: 3 }, display: "flex", flexWrap: "wrap", gap: 2, alignItems: "center", justifyContent: "space-between" }}>
-              <Box>
-                <Box component="h2" sx={{ m: 0, fontSize: 19, fontWeight: 850, color: c.text }}>{S.signedOut.title}</Box>
-                <Box sx={{ mt: 0.25, fontSize: 14.5, color: c.textSecondary }}>{S.signedOut.body}</Box>
-              </Box>
-              <Button component={Link} href={`/login?redirect=${encodeURIComponent("/settings")}`} variant="contained" sx={pill(t)}>{S.signedOut.cta}</Button>
-            </Panel>
-          ) : null}
+          {signedOut && <SignInPrompt {...S.signedOut} />}
 
           {authLoading ? <Panel radius="xl" sx={{ p: 3 }}>{[0, 1, 2].map((i) => <Skeleton key={i} height={40} />)}</Panel> : null}
 
@@ -307,7 +301,7 @@ function SettingsContent() {
                       [S.signin.password, account.has_password],
                     ].map(([label, on]) => (
                       <Box key={label} sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, minHeight: 32, px: 1.25, borderRadius: 99, fontSize: 13.5, fontWeight: 750, border: `1px solid ${on ? "transparent" : c.border}`, backgroundColor: on ? c.successSoft : "transparent", color: on ? c.success : c.textSecondary }}>
-                        {on ? <Check size={14} strokeWidth={3} aria-hidden /> : null}
+                        {on ? <ControlCheck size={14} aria-hidden /> : null}
                         {label}
                         <Box component="span" sx={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>: {on ? S.signin.on : S.signin.off}</Box>
                       </Box>
@@ -318,7 +312,7 @@ function SettingsContent() {
                 <Button variant="outlined" onClick={() => setDialog("password")} disabled={!account} sx={outlined}>{account?.has_password ? S.signin.change : S.signin.set}</Button>
               </SettingRow>
               <SettingRow label={S.signin.device} hint={S.signin.deviceHint} t={t}>
-                <Button variant="outlined" onClick={signOut} startIcon={<LogOut size={17} aria-hidden />} sx={outlined}>{S.signin.signOut}</Button>
+                <Button variant="outlined" onClick={signOut} startIcon={<LogoutIcon size={18} aria-hidden />} sx={outlined}>{S.signin.signOut}</Button>
               </SettingRow>
             </Section>
           ) : null}
@@ -348,7 +342,7 @@ function SettingsContent() {
             <Section id="danger" title={S.danger.title} tone="danger" t={t}>
               <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, alignItems: { xs: "stretch", sm: "center" }, gap: 2 }}>
                 <Box sx={{ flex: 1, fontSize: 14.5, lineHeight: 1.55, color: c.text }}>{S.danger.body}</Box>
-                <Button onClick={() => setDialog("delete")} variant="contained" color="error" startIcon={<Trash2 size={17} aria-hidden />} sx={{ ...pill(t), flexShrink: 0 }}>{S.danger.cta}</Button>
+                <Button onClick={() => setDialog("delete")} variant="contained" color="error" startIcon={<DeleteIcon size={18} aria-hidden />} sx={{ ...pill(t), flexShrink: 0 }}>{S.danger.cta}</Button>
               </Box>
             </Section>
           ) : null}

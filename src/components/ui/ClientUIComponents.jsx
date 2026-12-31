@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 
 // ✅ PERFORMANCE: Dynamic imports for heavy client components
 // These components are lazy-loaded only when needed, reducing initial JS bundle
@@ -29,11 +30,12 @@ const MessageNotification = dynamic(() => import("./MessageNotification"), {
  * Keeps layout.js as a Server Component while allowing dynamic imports
  */
 export default function ClientUIComponents() {
+  const pathname = usePathname();
   return (
     <>
       <ScrollToTop />
       <NavigationLoader />
-      <CookieConsent />
+      {pathname !== "/login" && <CookieConsent />}
       <MessageNotification />
       <RouteChangeOverlay />
     </>

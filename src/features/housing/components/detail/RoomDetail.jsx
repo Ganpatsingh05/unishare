@@ -9,25 +9,24 @@ import IconButton from "@mui/material/IconButton";
 import Skeleton from "@mui/material/Skeleton";
 import TextField from "@mui/material/TextField";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { PlusIcon, ShareIcon } from "@components/ui/actionIcons";
 import {
-  Bed,
-  CalendarCheck,
-  CaretLeft,
-  CaretRight,
-  Check,
-  Clock,
-  EnvelopeSimple,
-  Heart,
-  ImageSquare,
-  InstagramLogo,
-  MapPin,
-  Minus,
-  PaperPlaneTilt,
-  Phone,
-  Plus,
-  ShareNetwork,
-  SignIn,
-} from "@phosphor-icons/react";
+  ActionHeart,
+  ActionInstagram,
+  ActionMail,
+  ActionPhone,
+  ActionSend,
+  ActionSignIn,
+  ArtBed,
+  ArtCalendarCheck,
+  ArtClock,
+  ArtImage,
+  ArtMapPin,
+  ControlCheck,
+  ControlChevronLeft,
+  ControlChevronRight,
+  ControlMinus,
+} from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import useRideFeedback, { RideFeedbackProvider } from "@features/rides/hooks/useRideFeedback";
 import { formatRupee } from "@features/rides/utils/rideFormat";
@@ -69,7 +68,7 @@ function Gallery({ photos, title }) {
     return (
       <Box sx={{ aspectRatio: "16 / 10", borderRadius: `${t.radius.xl}px`, backgroundColor: c.surfaceInteractive, display: "grid", placeItems: "center", color: c.textOnInset }}>
         <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1, fontWeight: 650 }}>
-          <ImageSquare size={44} weight="duotone" aria-hidden />
+          <ArtImage size={44} aria-hidden />
           {s.noPhotos}
         </Box>
       </Box>
@@ -81,7 +80,7 @@ function Gallery({ photos, title }) {
       onClick={() => go(index + (side === "left" ? -1 : 1))}
       sx={{ position: "absolute", top: "50%", [side]: 12, mt: "-22px", width: 44, height: 44, backgroundColor: "rgba(255,255,255,0.9)", color: t.brand.inkNavy, boxShadow: t.elevation[2], "&:hover": { backgroundColor: "#fff" } }}
     >
-      {side === "left" ? <CaretLeft size={20} weight="bold" aria-hidden /> : <CaretRight size={20} weight="bold" aria-hidden />}
+      {side === "left" ? <ControlChevronLeft size={20} aria-hidden /> : <ControlChevronRight size={20} aria-hidden />}
     </IconButton>
   );
   return (
@@ -151,7 +150,7 @@ function Fact({ icon: Icon, label, value }) {
   return (
     <Box sx={{ p: 1.75, borderRadius: `${t.radius.lg}px`, backgroundColor: t.color.surfaceInteractive, minWidth: 0 }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, fontSize: 12.5, fontWeight: 700, color: t.color.textOnInset }}>
-        <Icon size={16} weight="duotone" aria-hidden />
+        <Icon size={16} aria-hidden />
         {label}
       </Box>
       <Box sx={{ mt: 0.5, fontSize: 16, fontWeight: 760, color: t.color.text }}>{value}</Box>
@@ -163,9 +162,9 @@ function ContactCard({ contact, isAuthenticated }) {
   const t = useRideTokens();
   const c = t.color;
   const items = [
-    contact.mobile ? { icon: Phone, text: contact.mobile, href: `tel:${contact.mobile.replace(/\s/g, "")}` } : null,
-    contact.email ? { icon: EnvelopeSimple, text: contact.email, href: `mailto:${contact.email}` } : null,
-    contact.instagram ? { icon: InstagramLogo, text: contact.instagram.startsWith("@") ? contact.instagram : `@${contact.instagram}`, href: `https://instagram.com/${contact.instagram.replace(/^@/, "")}` } : null,
+    contact.mobile ? { icon: ActionPhone, text: contact.mobile, href: `tel:${contact.mobile.replace(/\s/g, "")}` } : null,
+    contact.email ? { icon: ActionMail, text: contact.email, href: `mailto:${contact.email}` } : null,
+    contact.instagram ? { icon: ActionInstagram, text: contact.instagram.startsWith("@") ? contact.instagram : `@${contact.instagram}`, href: `https://instagram.com/${contact.instagram.replace(/^@/, "")}` } : null,
   ].filter(Boolean);
   if (!items.length) return null;
   return (
@@ -175,14 +174,14 @@ function ContactCard({ contact, isAuthenticated }) {
         <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "flex", flexWrap: "wrap", gap: 1 }}>
           {items.map(({ icon: Icon, text, href }) => (
             <Box component="li" key={href}>
-              <Button component="a" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" variant="outlined" startIcon={<Icon size={18} weight="duotone" aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px`, textTransform: "none" }}>
+              <Button component="a" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" variant="outlined" startIcon={<Icon size={18} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px`, textTransform: "none" }}>
                 {text}
               </Button>
             </Box>
           ))}
         </Box>
       ) : (
-        <Button component={Link} href={`/login?redirect=${encodeURIComponent(typeof window === "undefined" ? "/housing" : window.location.pathname)}`} variant="outlined" startIcon={<SignIn size={18} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px`, color: c.textSecondary }}>
+        <Button component={Link} href={`/login?redirect=${encodeURIComponent(typeof window === "undefined" ? "/housing" : window.location.pathname)}`} variant="outlined" startIcon={<ActionSignIn size={18} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px`, color: c.textSecondary }}>
           {s.contactSignIn}
         </Button>
       )}
@@ -241,7 +240,7 @@ function RequestPanel({ room, data }) {
     );
   else if (!data.isAuthenticated) {
     content = (
-      <Button component={Link} href={`/login?redirect=${encodeURIComponent(typeof window === "undefined" ? "/housing" : window.location.pathname)}`} variant="contained" fullWidth size="large" startIcon={<SignIn size={18} aria-hidden />} sx={{ minHeight: 52, borderRadius: `${t.radius.pill}px` }}>
+      <Button component={Link} href={`/login?redirect=${encodeURIComponent(typeof window === "undefined" ? "/housing" : window.location.pathname)}`} variant="contained" fullWidth size="large" startIcon={<ActionSignIn size={18} aria-hidden />} sx={{ minHeight: 52, borderRadius: `${t.radius.pill}px` }}>
         {q.signIn}
       </Button>
     );
@@ -249,7 +248,7 @@ function RequestPanel({ room, data }) {
     content = (
       <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 1.25, py: 1 }}>
         <Box component={m.div} initial={reduce ? false : { scale: 0.5, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 180, damping: 12 }} sx={{ display: "grid", placeItems: "center", width: 56, height: 56, borderRadius: "50%", backgroundColor: t.brand.yellow, color: t.brand.inkNavy }}>
-          <Check size={28} weight="bold" aria-hidden />
+          <ControlCheck size={28} aria-hidden />
         </Box>
         <Box sx={{ fontSize: 17, fontWeight: 760 }}>{sent ? q.sent : q.already}</Box>
         {sent ? <Box sx={{ fontSize: 14, color: c.textSecondary }}>{q.sentBody}</Box> : null}
@@ -263,9 +262,9 @@ function RequestPanel({ room, data }) {
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <Box id="rd-people" sx={{ fontSize: 14, fontWeight: 700 }}>{q.occupants}</Box>
           <Box role="group" aria-labelledby="rd-people" sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
-            <IconButton aria-label={q.fewer} disabled={people <= 1} onClick={() => setPeople(people - 1)} sx={{ width: 40, height: 40, border: `1px solid ${c.border}` }}><Minus size={16} aria-hidden /></IconButton>
+            <IconButton aria-label={q.fewer} disabled={people <= 1} onClick={() => setPeople(people - 1)} sx={{ width: 40, height: 40, border: `1px solid ${c.border}` }}><ControlMinus size={16} aria-hidden /></IconButton>
             <Box aria-live="polite" sx={{ minWidth: 20, textAlign: "center", fontSize: 18, fontWeight: 760 }}>{people}</Box>
-            <IconButton aria-label={q.more} disabled={people >= 20} onClick={() => setPeople(people + 1)} sx={{ width: 40, height: 40, border: `1px solid ${c.border}` }}><Plus size={16} aria-hidden /></IconButton>
+            <IconButton aria-label={q.more} disabled={people >= 20} onClick={() => setPeople(people + 1)} sx={{ width: 40, height: 40, border: `1px solid ${c.border}` }}><PlusIcon size={16} aria-hidden /></IconButton>
           </Box>
         </Box>
         <Box>
@@ -282,7 +281,7 @@ function RequestPanel({ room, data }) {
           </Box>
         </Box>
         <TextField label={q.message} value={message} onChange={(e) => setMessage(e.target.value.slice(0, 900))} error={Boolean(errors.message)} helperText={errors.message || q.messageHint(message.length)} multiline minRows={3} sx={{ "& .MuiOutlinedInput-root": { borderRadius: `${t.radius.md}px` } }} />
-        <Button type="submit" variant="contained" size="large" disabled={busy} endIcon={<PaperPlaneTilt size={18} weight="fill" aria-hidden />} sx={{ minHeight: 52, borderRadius: `${t.radius.pill}px`, fontSize: 16 }}>
+        <Button type="submit" variant="contained" size="large" disabled={busy} endIcon={<ActionSend size={18} aria-hidden />} sx={{ minHeight: 52, borderRadius: `${t.radius.pill}px`, fontSize: 16 }}>
           {busy ? q.sending : q.send}
         </Button>
       </Box>
@@ -347,22 +346,22 @@ function DetailContent({ roomId }) {
                 <Box component="h1" sx={{ m: 0, fontFamily: t.typography.family, fontSize: { xs: 26, md: 34 }, lineHeight: 1.12, fontWeight: t.typography.displayWeight, letterSpacing: "-0.02em" }}>{room.title}</Box>
                 {room.location ? (
                   <Box sx={{ mt: 1, display: "flex", alignItems: "center", gap: 0.75, fontSize: 15.5, color: c.textSecondary }}>
-                    <MapPin size={18} weight="duotone" aria-hidden />
+                    <ArtMapPin size={18} aria-hidden />
                     {room.location}
                   </Box>
                 ) : null}
               </Box>
               <Box sx={{ display: "flex", gap: 1 }}>
-                <Button variant="outlined" onClick={() => (saved ? shortlist.remove(room.id) : shortlist.add(room.id))} aria-pressed={saved} startIcon={<Heart size={18} weight={saved ? "fill" : "regular"} color={saved ? t.brand.yellowDeep : undefined} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>
+                <Button variant="outlined" onClick={() => (saved ? shortlist.remove(room.id) : shortlist.add(room.id))} aria-pressed={saved} startIcon={<ActionHeart size={18} color={saved ? t.brand.yellowDeep : undefined} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>
                   {saved ? s.saved : s.save}
                 </Button>
-                <Button variant="outlined" onClick={share} startIcon={<ShareNetwork size={18} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>{s.share}</Button>
+                <Button variant="outlined" onClick={share} startIcon={<ShareIcon size={18} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>{s.share}</Button>
               </Box>
             </Box>
             <Box sx={{ mt: 2.5, display: "grid", gap: 1.25, gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
-              <Fact icon={Bed} label={s.facts.beds} value={room.beds} />
-              <Fact icon={CalendarCheck} label={s.facts.moveIn} value={available} />
-              <Fact icon={Clock} label={s.facts.listed} value={ago(room.createdAt)} />
+              <Fact icon={ArtBed} label={s.facts.beds} value={room.beds} />
+              <Fact icon={ArtCalendarCheck} label={s.facts.moveIn} value={available} />
+              <Fact icon={ArtClock} label={s.facts.listed} value={ago(room.createdAt)} />
             </Box>
           </Box>
           <Box>

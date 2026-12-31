@@ -8,14 +8,17 @@ import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import InputBase from "@mui/material/InputBase";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowRightIcon as ArrowRight } from "@solar-icons/react/linear/arrow-right";
-import { AddCircleIcon as AddCircle } from "@solar-icons/react/bold-duotone/add-circle";
-import { CloseIcon as Close } from "@solar-icons/react/linear/close";
-import { MagnifierIcon as Magnifier } from "@solar-icons/react/line-duotone/magnifier";
-import { HandHeartIcon as HandHeart } from "@solar-icons/react/line-duotone/hand-heart";
-import { QuestionCircleIcon as QuestionCircle } from "@solar-icons/react/bold-duotone/question-circle";
-import { ShopIcon as Shop } from "@solar-icons/react/bold-duotone/shop";
-import { CheckCircleIcon as CheckCircle } from "@solar-icons/react/bold-duotone/check-circle";
+import {
+  ActionArrowRight,
+  ArtCheckCircle,
+  ArtHandHeart,
+  ArtShop,
+  ControlClose,
+  ControlQuestionCircle,
+} from "@components/ui/interfaceIcons";
+import { PlusIcon } from "@components/ui/actionIcons";
+import { LostFoundIcon } from "@components/ui/featureIcons";
+import { SearchIcon } from "@components/ui/navigationIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import Panel from "@features/rides/components/landing/primitives/Panel";
 import StateBlock from "@features/rides/components/landing/primitives/StateBlock";
@@ -32,8 +35,8 @@ const s = LOST_FOUND_STRINGS;
 const STEP = 12;
 const TILTS = [-1.2, 0.8, -0.5, 1.1, -0.9, 0.6];
 const MODES = [
-  { key: "lost", icon: Magnifier },
-  { key: "found", icon: HandHeart },
+  { key: "lost", icon: LostFoundIcon },
+  { key: "found", icon: ArtHandHeart },
 ];
 const FILTERS = ["all", "lost", "found"];
 
@@ -106,11 +109,11 @@ function SearchField({ mode, value, onChange }) {
   const c = t.color;
   return (
     <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, minHeight: 60, px: 2, borderRadius: `${t.radius.lg}px`, backgroundColor: c.surface, border: `1px solid ${c.borderStrong}`, boxShadow: t.elevation[1], transition: "border-color 160ms ease, box-shadow 160ms ease", "&:focus-within": { borderColor: c.action, boxShadow: `0 0 0 3px ${c.actionSoft}` } }}>
-      <Magnifier size={24} color={c.accentText} aria-hidden />
+      <SearchIcon size={24} color={c.accentText} aria-hidden />
       <InputBase value={value} onChange={(e) => onChange(e.target.value.slice(0, 80))} placeholder={`${s.hero.searchLabel[mode]} ${s.hero.searchPlaceholder}`} inputProps={{ "aria-label": s.hero.searchLabel[mode], type: "search", enterKeyHint: "search" }} sx={{ flex: 1, fontSize: 17, fontWeight: 600, color: c.text, "& input::placeholder": { color: c.textMuted, opacity: 1 }, "& input::-webkit-search-cancel-button": { display: "none" } }} />
       {value ? (
         <IconButton onClick={() => onChange("")} aria-label={s.hero.clear} sx={{ width: 36, height: 36, color: c.textMuted }}>
-          <Close size={18} aria-hidden />
+          <ControlClose size={18} aria-hidden />
         </IconButton>
       ) : null}
     </Box>
@@ -143,7 +146,7 @@ function BoardFilter({ value, onChange, counts }) {
 function Tips() {
   const t = useRideTokens();
   const c = t.color;
-  const icons = [QuestionCircle, Shop, CheckCircle];
+  const icons = [ControlQuestionCircle, ArtShop, ArtCheckCircle];
   return (
     <Box component="section" aria-labelledby="lf-tips-title" sx={{ mt: { xs: 6, md: 8 } }}>
       <Box component="h2" id="lf-tips-title" sx={{ m: 0, mb: 2, fontSize: { xs: 22, md: 26 }, fontWeight: 800, letterSpacing: "-0.02em" }}>{s.tips.title}</Box>
@@ -212,7 +215,7 @@ function LandingContent() {
             filtered ? (
               <Button variant="contained" onClick={() => { setCategory("all"); setQuery(""); }} sx={{ minHeight: 44 }}>{s.empty.reset}</Button>
             ) : (
-              <Button component={Link} href={`/lost-found/report?mode=${mode}`} variant="contained" startIcon={<AddCircle size={19} aria-hidden />} sx={{ minHeight: 44 }}>{s.hero.report[mode]}</Button>
+              <Button component={Link} href={`/lost-found/report?mode=${mode}`} variant="contained" startIcon={<PlusIcon size={20} aria-hidden />} sx={{ minHeight: 44 }}>{s.hero.report[mode]}</Button>
             )
           }
         />
@@ -259,14 +262,14 @@ function LandingContent() {
             <CategoryChips value={category} onChange={(v) => { setCategory(v); setShown(STEP); }} />
           </Box>
           <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mt: 2.5 }}>
-            <Button component={Link} href={`/lost-found/report?mode=${mode}`} variant="contained" startIcon={<AddCircle size={21} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>
+            <Button component={Link} href={`/lost-found/report?mode=${mode}`} variant="contained" startIcon={<PlusIcon size={22} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>
               <AnimatePresence mode="wait" initial={false}>
                 <m.span key={mode} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.14 }} style={{ display: "inline-block" }}>
                   {s.hero.report[mode]}
                 </m.span>
               </AnimatePresence>
             </Button>
-            <Button component="a" href="#lf-board" variant="outlined" endIcon={<ArrowRight size={18} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>{s.hero.browse}</Button>
+            <Button component="a" href="#lf-board" variant="outlined" endIcon={<ActionArrowRight size={18} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>{s.hero.browse}</Button>
           </Box>
         </Box>
         <Panel radius="xl" sx={{ p: 1.5, display: { xs: "none", md: "block" } }}>

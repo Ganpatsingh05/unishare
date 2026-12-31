@@ -10,7 +10,9 @@ export const metadata = {
 export default function SuggestResourcePage() {
   return (
     <div className="flex flex-col">
-      <SuggestResource />
+      <div className="feature-page-body feature-page-content">
+        <SuggestResource />
+      </div>
       <SmallFooter />
     </div>
   );

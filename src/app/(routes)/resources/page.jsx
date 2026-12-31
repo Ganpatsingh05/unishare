@@ -10,7 +10,9 @@ export const metadata = {
 export default function ResourcesPage() {
   return (
     <div className="flex flex-col">
-      <ResourcesLanding />
+      <div className="feature-page-body feature-page-content">
+        <ResourcesLanding />
+      </div>
       <SmallFooter />
     </div>
   );

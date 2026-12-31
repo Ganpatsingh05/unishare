@@ -10,7 +10,9 @@ export const metadata = {
 export default function BuyPage() {
   return (
     <div className="flex flex-col">
-      <BuyLanding />
+      <div className="feature-page-body feature-page-content">
+        <BuyLanding />
+      </div>
       <SmallFooter />
     </div>
   );

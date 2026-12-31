@@ -7,27 +7,29 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import useMediaQuery from "@mui/material/useMediaQuery";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
-  ArrowRight,
-  ArrowsDownUp,
-  CalendarBlank,
-  CaretRight,
-  CheckCircle,
-  CircleNotch,
-  MagnifyingGlass,
-  WarningCircle,
-} from "@phosphor-icons/react";
+  ActionArrowRight,
+  ControlCalendar,
+  ControlCheckCircle,
+  ControlChevronDown,
+  ControlChevronRight,
+  ControlMap,
+  ControlLoader,
+  ControlSort,
+  ControlWarningCircle,
+} from "@components/ui/interfaceIcons";
+import { SearchIcon } from "@components/ui/navigationIcons";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../../constants/rideStrings";
-import { buildFindHref, buildPostHref } from "../../../utils/rideLinks";
+import { buildFindHref, postHrefForForm } from "../../../utils/rideLinks";
 import Panel from "../primitives/Panel";
 import ModeSwitch from "./ModeSwitch";
 import PlaceField, { FieldError, PlacePicker, StopGlyph } from "./PlaceField";
 import WhenField, { DATE_FORMAT, TIME_FORMAT } from "./WhenField";
 import SeatsField, { clampSeats } from "./SeatsField";
 import FieldSheet from "./FieldSheet";
-import HeroAccent from "./HeroAccent";
+import RideHeader from "../../RideHeader";
 import useResolvedRoute from "../../../hooks/useResolvedRoute";
 
 // The route map (Leaflet + tiles) is the heaviest part of the page, so
@@ -81,19 +83,19 @@ function groupSx(t) {
 function VerifyLine({ t, label, state, text }) {
   const value = text.trim();
   if (!value || state.status === "empty") return null;
-  let icon = <CircleNotch size={16} aria-hidden />;
+  let icon = <ControlLoader size={16} aria-hidden />;
   let message = RIDE_STRINGS.stage.checking(value);
   let color = t.color.textMuted;
   if (state.status === "verified" && state.place) {
-    icon = <CheckCircle size={16} weight="fill" aria-hidden />;
+    icon = <ControlCheckCircle size={16} aria-hidden />;
     message = RIDE_STRINGS.stage.verified(state.place.label, state.place.detail);
     color = t.color.success;
   } else if (state.status === "notfound") {
-    icon = <WarningCircle size={16} weight="fill" aria-hidden />;
+    icon = <ControlWarningCircle size={16} aria-hidden />;
     message = RIDE_STRINGS.stage.notFound(value);
     color = t.color.warning;
   } else if (state.status === "error") {
-    icon = <WarningCircle size={16} weight="fill" aria-hidden />;
+    icon = <ControlWarningCircle size={16} aria-hidden />;
     message = RIDE_STRINGS.stage.lookupFailed;
     color = t.color.warning;
   }
@@ -125,85 +127,6 @@ export function VerifyNotes({ form, resolved }) {
   );
 }
 
-function HeroHeading({ mode }) {
-  const t = useRideTokens();
-  const reduceMotion = useReducedMotion();
-  const post = mode === "post";
-  const swapTransition = reduceMotion ? { duration: 0 } : { duration: t.motion.duration.base, ease: t.motion.ease };
-  const enter = reduceMotion ? false : { opacity: 0, y: 10 };
-
-  return (
-    <Box
-      sx={{
-        mb: { xs: 2, md: 3, lg: 4 },
-        display: "grid",
-        gridTemplateColumns: { xs: "minmax(0, 1fr)", lg: "minmax(0, 1fr) minmax(280px, 400px)" },
-        alignItems: "end",
-        columnGap: 6,
-      }}
-    >
-      <Box sx={{ minWidth: 0 }}>
-        <Box
-          component="h1"
-          id={IDS.title}
-          sx={{
-            m: 0,
-            minHeight: "2.1em",
-            // The accent line is drawn from Geist outlines, so the whole headline is set in Geist.
-            fontFamily: t.typography.family,
-            fontSize: { xs: "clamp(30px, 8.6vw, 34px)", sm: 46, md: 54, lg: 58 },
-            lineHeight: 1.05,
-            fontWeight: t.typography.displayWeight,
-            letterSpacing: t.typography.displayTracking,
-            color: t.color.text,
-            textWrap: "balance",
-            wordBreak: "break-word",
-          }}
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <m.span
-              key={mode}
-              initial={enter}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
-              transition={swapTransition}
-              style={{ display: "block" }}
-            >
-              <span style={{ display: "block" }}>{post ? s.titlePost : s.titleFind}</span>
-              <HeroAccent text={post ? s.titlePostAccent : s.titleFindAccent} />
-            </m.span>
-          </AnimatePresence>
-        </Box>
-      </Box>
-      <Box
-        component="p"
-        sx={{
-          m: 0,
-          mt: { xs: 1.5, md: 2, lg: 0 },
-          mb: { lg: 1 },
-          maxWidth: 560,
-          minHeight: "3em",
-          fontSize: { xs: 15, md: 17 },
-          lineHeight: 1.5,
-          color: t.color.textSecondary,
-          textWrap: "pretty",
-          // Side-by-side on desktop: a short braided-ribbon rule anchors the lead.
-          "&::before": {
-            content: '""',
-            display: { xs: "none", lg: "block" },
-            width: 40,
-            height: 7,
-            mb: 1.5,
-            background: `linear-gradient(${t.color.rider}, ${t.color.rider}) top / 100% 2px no-repeat, linear-gradient(${t.color.driver}, ${t.color.driver}) bottom / 100% 2px no-repeat`,
-          },
-        }}
-      >
-        {post ? s.leadPost : s.leadFind}
-      </Box>
-    </Box>
-  );
-}
-
 function SwapButton({ onSwap }) {
   const t = useRideTokens();
   const [turns, setTurns] = useState(0);
@@ -231,14 +154,14 @@ function SwapButton({ onSwap }) {
           transition={t.motion.springSnappy}
           style={{ display: "inline-flex" }}
         >
-          <ArrowsDownUp size={20} weight="regular" aria-hidden />
+          <ControlSort size={20} aria-hidden />
         </m.span>
       </Box>
     </IconButton>
   );
 }
 
-function SubmitArea({ mode, pending }) {
+function SubmitArea({ mode, pending, filtered }) {
   const t = useRideTokens();
   const post = mode === "post";
   return (
@@ -252,13 +175,14 @@ function SubmitArea({ mode, pending }) {
         color="primary"
         size="large"
         fullWidth
+        disabled={pending}
         aria-busy={pending || undefined}
         aria-describedby={post ? IDS.hint : undefined}
-        startIcon={post ? undefined : <MagnifyingGlass size={20} weight="regular" aria-hidden />}
-        endIcon={post ? <ArrowRight size={20} weight="regular" aria-hidden /> : undefined}
+        startIcon={post ? undefined : <SearchIcon size={20} aria-hidden />}
+        endIcon={post ? <ActionArrowRight size={20} aria-hidden /> : undefined}
         sx={{ opacity: pending ? 0.85 : 1 }}
       >
-        {post ? s.submitPost : s.submitFind}
+        {post ? s.submitPost : filtered ? s.submitFind : s.browseAll}
       </Button>
       <AnimatePresence initial={false}>
         {post ? (
@@ -427,7 +351,7 @@ function SheetRow({ id, label, value, placeholder, leading, onOpen, error, error
           </Box>
         </Box>
         <Box component="span" sx={{ display: "inline-flex", flexShrink: 0, color: t.color.textMuted }}>
-          <CaretRight size={18} weight="regular" aria-hidden />
+          <ControlChevronRight size={18} aria-hidden />
         </Box>
       </Box>
       {error ? (
@@ -503,7 +427,7 @@ export function CompactFields({ form, onFormChange, rides, errors, onSwap }) {
           label={s.when}
           value={whenValue}
           placeholder={post ? RIDE_STRINGS.hero.whenPostPlaceholder : s.whenPlaceholder}
-          leading={<CalendarBlank size={20} weight="regular" aria-hidden />}
+          leading={<ControlCalendar size={20} aria-hidden />}
           onOpen={() => open("when")}
           error={errors.when}
           errorId={`${IDS.date}-error`}
@@ -552,16 +476,18 @@ export function CompactFields({ form, onFormChange, rides, errors, onSwap }) {
  * Hero command surface: mode-aware headline, the Find / Post form and the
  * route map. Form state lives in the parent (`form`, `onFormChange(patch)`).
  * - >= 900px: one panel, form (5/12) beside the lazy route map (7/12).
- * - 600-899px: map on top (300px), fields below in two columns.
- * - < 600px: compact panel headed by the route strip, with sheet-opening rows.
+ * - Below 900px: the map opens beneath the form.
  */
 export default function CommandHero({ form, onFormChange, rides = [] }) {
   const t = useRideTokens();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [showErrors, setShowErrors] = useState(false);
+  const [showMap, setShowMap] = useState(false);
   // Mobile-first before hydration: false on the server and first client render.
   const isWide = useMediaQuery((theme) => theme.breakpoints.up("sm"));
+  const showSideMap = useMediaQuery((theme) => theme.breakpoints.up("md"));
+  const mapVisible = showSideMap || showMap;
   const resolved = useResolvedRoute(form.from, form.to);
 
   const post = form.mode === "post";
@@ -590,13 +516,7 @@ export default function CommandHero({ form, onFormChange, rides = [] }) {
       window.requestAnimationFrame(() => document.getElementById(target)?.focus());
       return;
     }
-    const href = buildPostHref({
-      from,
-      to,
-      date: form.date.format("YYYY-MM-DD"),
-      time: form.time.format("HH:mm"),
-      seats: form.seats,
-    });
+    const href = postHrefForForm(form);
     startTransition(() => router.push(href));
   };
 
@@ -604,7 +524,13 @@ export default function CommandHero({ form, onFormChange, rides = [] }) {
 
   return (
     <Box component="section" aria-labelledby={IDS.title} sx={{ position: "relative", minWidth: 0 }}>
-      <HeroHeading mode={form.mode} />
+      <RideHeader
+        page="home"
+        titleId={IDS.title}
+        title={post ? s.titlePost : s.titleFind}
+        lead={post ? s.leadPost : s.leadFind}
+        postHref={postHrefForForm(form)}
+      />
 
       <Panel
         radius="xl"
@@ -637,20 +563,28 @@ export default function CommandHero({ form, onFormChange, rides = [] }) {
           </Box>
           <VerifyNotes form={form} resolved={resolved} />
           <Box sx={{ mt: { xs: 0.5, md: 1 } }}>
-            <SubmitArea mode={form.mode} pending={pending} />
+            <SubmitArea mode={form.mode} pending={pending} filtered={Boolean(form.from.trim() || form.to.trim() || form.date || form.seats > 1)} />
           </Box>
         </Box>
-        {/* The route map: heads the panel on phones and tablets, sits beside the form on desktop. */}
+        {!showSideMap && (
+          <Button
+            type="button"
+            startIcon={<ControlMap size={20} aria-hidden />}
+            endIcon={<ControlChevronDown size={18} aria-hidden style={{ transform: showMap ? "rotate(180deg)" : undefined }} />}
+            aria-expanded={showMap}
+            aria-controls="rs-route-preview"
+            onClick={() => setShowMap((open) => !open)}
+            sx={{ mt: 1.5, justifySelf: "start", px: 1.5 }}
+          >
+            {showMap ? s.hideMap : s.showMap}
+          </Button>
+        )}
         <Box
-          sx={{
-            order: { xs: -1, md: 0 },
-            height: { xs: 260, sm: 300, md: "auto" },
-            minHeight: { md: 460 },
-            mb: { xs: 1.5, sm: 0 },
-            minWidth: 0,
-          }}
+          id="rs-route-preview"
+          hidden={!mapVisible}
+          sx={{ height: { xs: 250, sm: 300, md: "auto" }, minHeight: { md: 460 }, mt: { xs: 0.5, md: 0 }, minWidth: 0 }}
         >
-          <Panel variant="inset" radius="lg" sx={{ height: "100%", overflow: "hidden" }}>
+          {mapVisible && <Panel variant="inset" radius="lg" sx={{ height: "100%", overflow: "hidden" }}>
             <RouteMap
               preview={resolved.preview}
               origin={resolved.origin}
@@ -660,9 +594,8 @@ export default function CommandHero({ form, onFormChange, rides = [] }) {
               toText={form.to}
               compact={!isWide}
             />
-          </Panel>
+          </Panel>}
         </Box>
-
       </Panel>
     </Box>
   );

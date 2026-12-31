@@ -4,11 +4,27 @@ import { useUI } from '@contexts/UniShareContext';
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { 
-  ArrowRight, Ticket, IndianRupee, MapPin, Clock, Music, Search,
-  Calendar, Users, Tag, Star, Sparkles, QrCode, Eye, Handshake,
-  PartyPopper, Plane, Trophy, Laugh, Drama, Mic, Ferris, ShieldCheck
-} from "lucide-react";
+import {
+  ActionArrowRight,
+  ArtCalendar,
+  ArtDrama,
+  ArtHandshake,
+  ArtIndianRupee,
+  ArtLaugh,
+  ArtMapPin,
+  ArtMic,
+  ArtMusic,
+  ArtPartyPopper,
+  ArtPlane,
+  ArtQrCode,
+  ArtSparkle,
+  ArtStar,
+  ArtTag,
+  ArtTrophy,
+  ControlArrowRight,
+} from "@components/ui/interfaceIcons";
+import { SearchIcon } from "@components/ui/navigationIcons";
+import { TicketsIcon as Ticket } from "@components/ui/featureIcons";
 import SmallFooter from '@components/layout/SmallFooter';
 import { fetchTickets } from '@lib/api/api';
 
@@ -28,7 +44,7 @@ const TICKET_STUBS = [
     gradient: "from-blue-500 to-blue-600",
     gradientDark: "from-blue-600 to-blue-700",
     image: "/images/tickets/browse.jpg",
-    icon: Search,
+    icon: SearchIcon,
   },
   {
     title: "Sell Ticket",
@@ -40,7 +56,7 @@ const TICKET_STUBS = [
     gradient: "from-orange-500 to-orange-600",
     gradientDark: "from-orange-600 to-orange-700",
     image: "/images/tickets/sell.jpg",
-    icon: Tag,
+    icon: ArtTag,
   },
   {
     title: "My Tickets",
@@ -57,10 +73,10 @@ const TICKET_STUBS = [
 ];
 
 const TIMELINE_STEPS = [
-  { label: "Find", icon: Search, description: "Browse available events" },
+  { label: "Find", icon: SearchIcon, description: "Browse available events" },
   { label: "Reserve", icon: Ticket, description: "Secure your ticket" },
-  { label: "Meet", icon: Handshake, description: "Meet on campus" },
-  { label: "Enjoy", icon: PartyPopper, description: "Attend the event" },
+  { label: "Meet", icon: ArtHandshake, description: "Meet on campus" },
+  { label: "Enjoy", icon: ArtPartyPopper, description: "Attend the event" },
 ];
 
 const TICKET_CARD_ACCENTS = ["#3b82f6", "#f97316", "#8b5cf6", "#10b981"];
@@ -174,7 +190,7 @@ const HeroSection = ({ darkMode }) => {
             >
               <span className="flex items-center gap-2">
                 Browse Tickets
-                <ArrowRight className="w-5 h-5" />
+                <ActionArrowRight className="w-5 h-5" />
               </span>
             </motion.button>
           </Link>
@@ -215,7 +231,7 @@ const HeroSection = ({ darkMode }) => {
             animate={{ y: [0, -4, 0], rotate: [0, 5, 0] }}
             transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
           >
-            <Music className="w-7 h-7" style={{ color: darkMode ? '#a78bfa' : '#8b5cf6' }} />
+            <ArtMusic className="w-7 h-7" style={{ color: darkMode ? '#a78bfa' : '#8b5cf6' }} />
           </motion.div>
         </motion.div>
       </div>
@@ -406,7 +422,7 @@ const TicketStubCard = ({ stub, darkMode, index }) => {
                       style={{ color: stub.color }}
                     >
                       Get started
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                      <ActionArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
                 </div>
@@ -467,14 +483,14 @@ const MiniTicketCard = ({ ticket, darkMode, index }) => {
   };
 
   const getEventIcon = (type, cat) => {
-    if (cat === 'travel') return Plane;
+    if (cat === 'travel') return ArtPlane;
     switch (type) {
-      case 'concert': return Music;
-      case 'sports': return Trophy;
-      case 'comedy': return Laugh;
-      case 'theater': return Drama;
-      case 'conference': return Mic;
-      case 'festival': return Sparkles;
+      case 'concert': return ArtMusic;
+      case 'sports': return ArtTrophy;
+      case 'comedy': return ArtLaugh;
+      case 'theater': return ArtDrama;
+      case 'conference': return ArtMic;
+      case 'festival': return ArtSparkle;
       default: return Ticket;
     }
   };
@@ -537,14 +553,14 @@ const MiniTicketCard = ({ ticket, darkMode, index }) => {
                 </div>
 
                 <div className="flex items-center gap-1 text-lg font-black mb-2" style={{ color: accent }}>
-                  <IndianRupee className="w-4 h-4" />
+                  <ArtIndianRupee className="w-4 h-4" />
                   {ticket.price ?? '0'}
                 </div>
 
                 <div className="space-y-1">
                   {ticket.location && (
                     <div className="flex items-center gap-1.5">
-                      <MapPin className="w-3 h-3" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} />
+                      <ArtMapPin className="w-3.5 h-3.5" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} />
                       <span className="text-[11px]" style={{ ...FONT_STYLE, color: darkMode ? '#94a3b8' : '#64748b' }}>
                         {ticket.location}
                       </span>
@@ -552,7 +568,7 @@ const MiniTicketCard = ({ ticket, darkMode, index }) => {
                   )}
                   {ticket.event_date && (
                     <div className="flex items-center gap-1.5">
-                      <Calendar className="w-3 h-3" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} />
+                      <ArtCalendar className="w-3.5 h-3.5" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} />
                       <span className="text-[11px] font-medium" style={{ ...FONT_STYLE, color: darkMode ? '#a78bfa' : '#7c3aed' }}>
                         {formatEventDate(ticket.event_date)}
                       </span>
@@ -562,7 +578,7 @@ const MiniTicketCard = ({ ticket, darkMode, index }) => {
 
                 {/* QR + Seat */}
                 <div className="flex items-center justify-between mt-3 pt-2 border-t" style={{ borderColor: darkMode ? '#1e293b' : '#f1f5f9' }}>
-                  <QrCode className="w-6 h-6 opacity-20 group-hover:opacity-40 transition-opacity" style={{ color: darkMode ? '#94a3b8' : '#64748b' }} />
+                  <ArtQrCode className="w-6 h-6 opacity-20 group-hover:opacity-40 transition-opacity" style={{ color: darkMode ? '#94a3b8' : '#64748b' }} />
                   <span className="text-[9px] font-mono font-bold" style={{ color: darkMode ? '#475569' : '#94a3b8' }}>
                     {ticket.quantity_available ? `${ticket.quantity_available} left` : 'ADMIT ONE'}
                   </span>
@@ -666,7 +682,7 @@ export default function TicketHubPage() {
     <div className="min-h-screen flex flex-col relative transition-colors bg-transparent">
       <DecorativeBackground darkMode={darkMode} />
 
-      <main className="relative flex-1 px-4 sm:px-6 lg:px-8 pb-24" style={{ zIndex: 1 }}>
+      <main className="feature-page-content relative flex-1 px-4 sm:px-6 lg:px-8 pb-24" style={{ zIndex: 1 }}>
         <div className="mx-auto max-w-6xl">
           {/* Hero */}
           <HeroSection darkMode={darkMode} />
@@ -716,7 +732,7 @@ export default function TicketHubPage() {
                   color: darkMode ? '#facc15' : '#a16207',
                 }}
               >
-                <Star className="w-4 h-4" />
+                <ArtStar className="w-4 h-4" />
               </div>
               <p className="text-xs sm:text-sm" style={{ ...FONT_STYLE, color: darkMode ? '#94a3b8' : '#64748b' }}>
                 <strong>Safety tip:</strong> Meet in public places for ticket exchanges and verify event details before purchasing.
@@ -741,7 +757,7 @@ export default function TicketHubPage() {
                 className="text-sm font-semibold hover:underline"
                 style={{ color: darkMode ? '#93c5fd' : '#3b82f6' }}
               >
-                Browse all →
+                Browse all <ControlArrowRight className="inline" aria-hidden />
               </Link>
             </div>
 

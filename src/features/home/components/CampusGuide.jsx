@@ -3,7 +3,16 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Star } from "lucide-react";
+import {
+  ActionArrowRight,
+  ArtBookmark,
+  ArtStar,
+  ControlArrowRight,
+  ControlArrowUpRight,
+  ControlChevronDown,
+  ControlChevronLeft,
+  ControlChevronRight,
+} from "@components/ui/interfaceIcons";
 import { FEATURES } from "@components/layout/header/navConfig";
 import { SLIDES, TOUR } from "../homeData";
 import { BrandInk, RING } from "./brandKit";
@@ -19,32 +28,32 @@ const pages = FEATURES.map(feature => ({
 function IndexPage({ selected, dark, onSelect }) {
   return (
     <div className={styles.index}>
-      <Bookmark aria-hidden className={styles.bookmark} fill="#FFD24C" stroke="none" />
+      <ArtBookmark aria-hidden className={styles.bookmark} color="#FFD24C" />
       <h2 id={onSelect ? "hm-features" : undefined} className="text-[clamp(2rem,4vw,3.6rem)] font-extrabold leading-none tracking-[-0.05em]">
         Your campus <BrandInk dark={dark}>guide</BrandInk>
       </h2>
       {onSelect && (
         <div className={styles.picker}>
           <button type="button" aria-label="Previous service" disabled={selected === 0}
-            onClick={() => onSelect(selected - 1)}><ChevronLeft aria-hidden size={20} /></button>
+            onClick={() => onSelect(selected - 1)}><ControlChevronLeft aria-hidden size={20} /></button>
           <label>
             <select aria-label="Choose a campus service" aria-controls="guide-page" value={selected}
               onChange={event => onSelect(Number(event.target.value))}>
               {pages.map(({ key, label }, i) => <option key={key} value={i}>{label}</option>)}
             </select>
-            <ChevronDown aria-hidden size={17} />
+            <ControlChevronDown aria-hidden size={18} />
           </label>
           <button type="button" aria-label="Next service" disabled={selected === last}
-            onClick={() => onSelect(selected + 1)}><ChevronRight aria-hidden size={20} /></button>
+            onClick={() => onSelect(selected + 1)}><ControlChevronRight aria-hidden size={20} /></button>
         </div>
       )}
       <div className={styles.list} role="group" aria-label="Choose a campus service">
         {pages.map(({ key, label, icon: Symbol }, i) => (
           <button type="button" key={key} className={RING} aria-pressed={selected === i}
             aria-controls="guide-page" onClick={() => onSelect?.(i)}>
-            <Symbol aria-hidden size={21} />
+            <Symbol aria-hidden size={22} />
             {label}
-            {selected === i && <ArrowRight aria-hidden className={styles.arrow} size={22} />}
+            {selected === i && <ControlArrowRight aria-hidden className={styles.arrow} size={22} />}
           </button>
         ))}
       </div>
@@ -57,7 +66,7 @@ function ServicePage({ number }) {
   return (
     <div className={styles.page}>
       <div className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.16em] text-[var(--h-muted)]">
-        <span className="flex items-center gap-2"><Icon aria-hidden size={17} />{label}</span>
+        <span className="flex items-center gap-2"><Icon aria-hidden size={18} />{label}</span>
         <span>0{number + 1} / 08</span>
       </div>
       <div className={styles.print}>
@@ -65,17 +74,17 @@ function ServicePage({ number }) {
           <Image key={photo} loading="lazy" src={photo} alt="" fill sizes="(min-width: 1100px) 460px, (min-width: 740px) 40vw, 88vw" className="object-cover" />
         ) : (
           <div aria-hidden className={styles.poster} style={{ backgroundColor: ink[0] }}>
-            <Icon size={116} strokeWidth={1.65} />
+            <Icon size={116} aria-hidden />
           </div>
         )}
-        <Star className={styles.star} aria-hidden fill="#FFD24C" stroke="#12233A" strokeWidth={1.5} />
+        <ArtStar className={styles.star} aria-hidden color="#FFD24C" />
       </div>
       <h3 className="text-[clamp(1.5rem,2.6vw,2.2rem)] font-extrabold leading-[1.08] tracking-[-0.035em]">{title}</h3>
       <p className="mt-3 text-base leading-relaxed text-[var(--h-muted)]">{body}</p>
       <div className={styles.actions}>
         {actions.map(({ href, label }, i) => (
           <Link key={href} href={href} className={RING}>
-            {label}{i ? <ArrowUpRight aria-hidden size={17} /> : <ArrowRight aria-hidden size={17} />}
+            {label}{i ? <ControlArrowUpRight aria-hidden size={18} /> : <ActionArrowRight aria-hidden size={18} />}
           </Link>
         ))}
       </div>
@@ -96,6 +105,9 @@ export default function CampusGuide({ dark }) {
   const { selected, target, dragging, preview } = state;
   const turning = target !== undefined && target !== selected;
   const forward = target > selected;
+  // The next service's index is printed on the back of a forward-turning sheet.
+  const stationaryIndex = forward || preview ? selected : target ?? selected;
+  const sheetIndex = preview && !forward ? selected : target;
   const paper = useRef(null);
   const animation = useRef(null);
   const gesture = useRef(null);
@@ -215,7 +227,7 @@ export default function CampusGuide({ dark }) {
   return (
     <section id="features" aria-labelledby="hm-features" className="mx-auto w-full max-w-[1190px] scroll-mt-24 px-3 text-[var(--h-text)] sm:px-6">
       <div className={styles.book} data-dark={dark}>
-        <IndexPage selected={preview ? selected : target ?? selected} dark={dark} onSelect={select} />
+        <IndexPage selected={stationaryIndex} dark={dark} onSelect={select} />
         <div aria-hidden className={styles.binding}>
           {Array.from({ length: 11 }, (_, i) => <i key={i} />)}
         </div>
@@ -232,7 +244,7 @@ export default function CampusGuide({ dark }) {
                 <div className={styles.leaf}>
                   <ServicePage number={forward ? selected : target} />
                 </div>
-                <div hidden><IndexPage selected={preview ? selected : target} dark={dark} /></div>
+                <div hidden><IndexPage selected={sheetIndex} dark={dark} /></div>
               </div>
             </div>
           )}
@@ -246,7 +258,7 @@ export default function CampusGuide({ dark }) {
                 onPointerEnter={event => hover(event, to)} onPointerLeave={() => unhover(to)}
                 className={styles.corner + " " + RING} aria-label={label + ", " + pages[to].label}
                 title={label + " · Drag or click"} onClick={() => select(to)}>
-                <ArrowRight aria-hidden size={15} />
+                <ControlArrowRight aria-hidden size={16} />
               </button>
             );
           })}

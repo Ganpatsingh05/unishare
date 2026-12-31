@@ -9,10 +9,9 @@ import IconButton from "@mui/material/IconButton";
 import InputBase from "@mui/material/InputBase";
 import Skeleton from "@mui/material/Skeleton";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { MagnifierIcon as Magnifier } from "@solar-icons/react/line-duotone/magnifier";
-import { PenNewSquareIcon as PenNewSquare } from "@solar-icons/react/bold-duotone/pen-new-square";
-import { SirenRoundedIcon as SirenRounded } from "@solar-icons/react/bold-duotone/siren-rounded";
-import { CloseIcon as Close } from "@solar-icons/react/linear/close";
+import { SearchIcon } from "@components/ui/navigationIcons";
+import { AnnouncementsIcon } from "@components/ui/featureIcons";
+import { ArtSiren, ControlClose } from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import Panel from "@features/rides/components/landing/primitives/Panel";
 import StateBlock from "@features/rides/components/landing/primitives/StateBlock";
@@ -43,11 +42,11 @@ function SearchField({ value, onChange }) {
   const c = t.color;
   return (
     <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, minHeight: 52, px: 1.75, borderRadius: `${t.radius.pill}px`, backgroundColor: c.surface, border: `1px solid ${c.borderStrong}`, transition: "border-color 160ms ease, box-shadow 160ms ease", "&:focus-within": { borderColor: c.action, boxShadow: `0 0 0 3px ${c.actionSoft}` } }}>
-      <Magnifier size={22} color={c.accentText} aria-hidden />
+      <SearchIcon size={22} color={c.accentText} aria-hidden />
       <InputBase value={value} onChange={(e) => onChange(e.target.value.slice(0, 80))} placeholder={s.feed.searchPlaceholder} inputProps={{ "aria-label": s.feed.searchLabel, type: "search", enterKeyHint: "search" }} sx={{ flex: 1, fontSize: 15.5, fontWeight: 600, color: c.text, "& input::placeholder": { color: c.textMuted, opacity: 1 }, "& input::-webkit-search-cancel-button": { display: "none" } }} />
       {value ? (
         <IconButton onClick={() => onChange("")} aria-label={s.feed.clear} sx={{ width: 36, height: 36, color: c.textMuted }}>
-          <Close size={18} aria-hidden />
+          <ControlClose size={18} aria-hidden />
         </IconButton>
       ) : null}
     </Box>
@@ -155,7 +154,7 @@ function LandingContent() {
             filtered ? (
               <Button variant="contained" onClick={() => { setTag("all"); setQuery(""); setUrgentOnly(false); }} sx={{ minHeight: 44 }}>{s.empty.reset}</Button>
             ) : (
-              <Button component={Link} href="/announcements/submit" variant="contained" startIcon={<PenNewSquare size={18} aria-hidden />} sx={{ minHeight: 44 }}>{s.hero.post}</Button>
+              <Button component={Link} href="/announcements/submit" variant="contained" startIcon={<AnnouncementsIcon size={18} aria-hidden />} sx={{ minHeight: 44 }}>{s.hero.post}</Button>
             )
           }
         />
@@ -208,7 +207,7 @@ function LandingContent() {
           <OnAirTitle id="an-title" before={s.hero.titleBefore} accent={s.hero.titleAccent} sx={{ m: 0, fontFamily: t.typography.family, fontSize: { xs: 40, sm: 54, md: 64 }, lineHeight: 1.02, fontWeight: t.typography.displayWeight, letterSpacing: t.typography.displayTracking, color: c.text }} />
           <Box component="p" sx={{ m: 0, mt: 2, mb: 3, maxWidth: 480, fontSize: 16.5, lineHeight: 1.55, color: c.textSecondary }}>{s.hero.lead}</Box>
           <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-            <Button component={Link} href="/announcements/submit" variant="contained" startIcon={<PenNewSquare size={20} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>{s.hero.post}</Button>
+            <Button component={Link} href="/announcements/submit" variant="contained" startIcon={<AnnouncementsIcon size={20} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>{s.hero.post}</Button>
             <ManageLink sx={{ minHeight: 48 }} />
           </Box>
         </Box>
@@ -228,7 +227,7 @@ function LandingContent() {
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 3, minWidth: 0 }}>
           {urgentCount ? (
             <ButtonBase onClick={() => { setUrgentOnly((v) => !v); setShown(STEP); }} aria-pressed={urgentOnly} sx={{ flex: "0 0 auto", minHeight: 40, px: 1.5, gap: 0.75, borderRadius: `${t.radius.pill}px`, fontSize: 13.5, fontWeight: 760, border: `1px solid ${urgentOnly ? "transparent" : c.border}`, backgroundColor: urgentOnly ? c.danger : c.surface, color: urgentOnly ? "#fff" : c.danger, "&.Mui-focusVisible": { outline: `2px solid ${c.focus}`, outlineOffset: 2 } }}>
-              <SirenRounded size={18} aria-hidden />
+              <ArtSiren size={18} aria-hidden />
               {s.feed.urgentOnly}
               <Box component="span" sx={{ fontVariantNumeric: "tabular-nums", opacity: 0.85 }}>{urgentCount}</Box>
             </ButtonBase>

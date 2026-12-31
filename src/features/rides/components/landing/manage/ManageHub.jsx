@@ -1,5 +1,6 @@
 "use client";
 
+import SignInPrompt from "@components/ui/SignInPrompt";
 import { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import Box from "@mui/material/Box";
@@ -9,11 +10,10 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import Tabs from "antd/es/tabs";
 import Skeleton from "antd/es/skeleton";
 import { m, useReducedMotion } from "framer-motion";
-import { ArrowRight, SignIn, SteeringWheel } from "@phosphor-icons/react";
+import { ActionArrowRight } from "@components/ui/interfaceIcons";
 import { useAuth } from "@contexts/UniShareContext";
 import Panel from "../primitives/Panel";
 import SectionHeader from "../primitives/SectionHeader";
-import StateBlock from "../primitives/StateBlock";
 import RequestQueue from "./RequestQueue";
 import UpcomingRides from "./UpcomingRides";
 import EditRideSheet from "./EditRideSheet";
@@ -22,7 +22,7 @@ import useMyUpcomingRides from "../../../hooks/useMyUpcomingRides";
 import useRideFeedback from "../../../hooks/useRideFeedback";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../../constants/rideStrings";
-import { RIDE_ROUTES, buildLoginHref } from "../../../utils/rideLinks";
+import { RIDE_ROUTES } from "../../../utils/rideLinks";
 import { parseRideDateTime } from "../../../utils/rideFormat";
 
 const S = RIDE_STRINGS.manage;
@@ -37,7 +37,7 @@ function ActivityLink({ children, t }) {
       component={Link}
       href={RIDE_ROUTES.manage}
       variant="text"
-      endIcon={<ArrowRight size={18} weight="regular" aria-hidden />}
+      endIcon={<ActionArrowRight size={18} aria-hidden />}
       // Pull the label onto the gutter so its text, not its hit area, aligns.
       sx={{ px: 1.5, mx: -1.5, color: t.color.accentText, fontWeight: 650 }}
     >
@@ -167,27 +167,6 @@ function HubSkeleton({ t }) {
   );
 }
 
-function SignedOut() {
-  return (
-    <Panel variant="raised" radius="lg">
-      <StateBlock
-        title={S.signedOutTitle}
-        body={S.signedOutBody}
-        action={
-          <Button
-            component={Link}
-            href={buildLoginHref()}
-            variant="contained"
-            color="primary"
-            startIcon={<SignIn size={18} weight="regular" aria-hidden />}
-          >
-            {S.signIn}
-          </Button>
-        }
-      />
-    </Panel>
-  );
-}
 
 function TabLabel({ text, count, hot, t }) {
   return (
@@ -377,15 +356,13 @@ export default function ManageHub() {
   const signedIn = !authLoading && isAuthenticated && Boolean(user);
   let body;
   if (authLoading) body = <HubSkeleton t={t} />;
-  else if (!signedIn) body = <SignedOut />;
+  else if (!signedIn) body = <SignInPrompt title={S.signedOutTitle} body={S.signedOutBody} />;
   else body = <SignedIn user={user} t={t} />;
 
   return (
     <Box component="section" aria-labelledby={TITLE_ID}>
       <SectionHeader
         id={TITLE_ID}
-        eyebrow={S.eyebrow}
-        eyebrowIcon={SteeringWheel}
         title={S.title}
         trailing={signedIn ? <ActivityLink t={t}>{S.viewAll}</ActivityLink> : null}
       />

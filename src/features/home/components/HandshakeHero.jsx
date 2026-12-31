@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, MagnifyingGlass, Pause, Play } from "@phosphor-icons/react";
+import { ActionArrowRight, ControlArrowRight, ControlPause, ControlPlay } from "@components/ui/interfaceIcons";
+import { SearchIcon } from "@components/ui/navigationIcons";
 import { featureByKey } from "@components/layout/header/navConfig";
 import { SCENES } from "./featureScenes";
 import LottieLoop from "./LottieLoop";
@@ -78,7 +79,7 @@ function SearchPill({ reduce }) {
       aria-label="Search UniShare"
       className={`group flex h-14 w-full max-w-[460px] items-center gap-3 rounded-full border border-[var(--h-border)] bg-[var(--h-surface-solid)] pl-5 pr-2 text-left shadow-[0_14px_34px_-22px_rgba(18,35,58,0.55)] transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-20px_rgba(21,101,216,0.55)] ${RING}`}
     >
-      <MagnifyingGlass size={20} weight="bold" aria-hidden className="shrink-0 text-[var(--h-accent)]" />
+      <SearchIcon size={20} aria-hidden className="shrink-0 text-[var(--h-accent)]" />
       <span className="relative h-6 min-w-0 flex-1 overflow-hidden text-[15.5px] text-[var(--h-muted)]">
         <span className="absolute inset-y-0 left-0 flex items-center whitespace-nowrap">
           I need&nbsp;
@@ -91,7 +92,7 @@ function SearchPill({ reduce }) {
       </span>
       <kbd className="hidden h-10 shrink-0 items-center rounded-full bg-[var(--h-faint)] px-3.5 font-sans text-[12.5px] font-bold text-[var(--h-muted)] sm:inline-flex">{mac ? "⌘" : "Ctrl"} K</kbd>
       <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--h-accent)] text-[var(--h-on-accent)] sm:hidden">
-        <ArrowRight size={17} weight="bold" />
+        <ControlArrowRight size={18} />
       </span>
     </button>
   );
@@ -123,7 +124,7 @@ function Caption({ slide, dark, reduce }) {
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
           <Link href={slide.primary.href} className={`group inline-flex h-11 items-center gap-2 rounded-full px-4 text-[14.5px] font-extrabold text-white transition-transform hover:-translate-y-0.5 ${RING}`} style={{ backgroundColor: f.ink[0] }}>
             {slide.primary.label}
-            <ArrowRight size={16} weight="bold" aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+            <ActionArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
           </Link>
           <Link href={slide.secondary.href} className={`rounded-full text-[14.5px] font-bold text-[var(--h-text)] underline decoration-[var(--h-border)] decoration-2 underline-offset-4 transition-colors hover:decoration-current ${RING}`}>
             {slide.secondary.label}
@@ -355,8 +356,8 @@ export default function HandshakeHero({ dark }) {
                 );
               })}
             </div>
-            <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause highlights" : "Play highlights"} className={`grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--h-text)] text-[var(--h-surface-solid)] transition-transform hover:scale-105 ${RING}`}>
-              {playing ? <Pause size={15} weight="fill" aria-hidden /> : <Play size={15} weight="fill" aria-hidden />}
+            <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause highlights" : "Play highlights"} className={`grid size-11 shrink-0 place-items-center rounded-full bg-[var(--h-text)] text-[var(--h-surface-solid)] transition-transform hover:scale-105 ${RING}`}>
+              {playing ? <ControlPause size={18} aria-hidden /> : <ControlPlay size={18} aria-hidden />}
             </button>
           </div>
         </div>

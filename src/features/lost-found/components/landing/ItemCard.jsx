@@ -3,10 +3,7 @@
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import { m } from "framer-motion";
-import { CalendarIcon as Calendar } from "@solar-icons/react/bold-duotone/calendar";
-import { MapPointIcon as MapPoint } from "@solar-icons/react/bold-duotone/map-point";
-import { VerifiedCheckIcon as VerifiedCheck } from "@solar-icons/react/bold-duotone/verified-check";
-import { DangerCircleIcon as DangerCircle } from "@solar-icons/react/bold-duotone/danger-circle";
+import { ArtBadgeCheck, ArtCalendar, ArtMapPin, ControlWarningCircle } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { LOST_FOUND_STRINGS } from "../../constants/lostFoundStrings";
 import { ageInDays, ticketCode } from "../../utils/itemModel";
@@ -43,13 +40,13 @@ function Facts({ item }) {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5, fontSize: 13, color: c.textSecondary }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 0.6, minWidth: 0 }}>
-        <MapPoint size={16} aria-hidden style={{ flexShrink: 0 }} />
+        <ArtMapPin size={16} aria-hidden style={{ flexShrink: 0 }} />
         <Box component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
           <Box component="span" sx={{ fontWeight: 700 }}>{item.mode === "lost" ? s.lastSeen : s.foundAt}</Box> {item.place || s.noPlace}
         </Box>
       </Box>
       <Box sx={{ display: "flex", alignItems: "center", gap: 0.6 }}>
-        <Calendar size={16} aria-hidden />
+        <ArtCalendar size={16} aria-hidden />
         {whenText(item)}
       </Box>
     </Box>
@@ -103,7 +100,7 @@ export default function ItemCard({ item, onOpen, tilt = 0, preview = false }) {
         <Box aria-hidden sx={{ position: "absolute", top: -9, left: "50%", width: 78, height: 20, ml: "-39px", transform: `rotate(${-tilt * 2 - 2}deg)`, backgroundColor: dark ? "rgba(255, 236, 170, 0.32)" : "rgba(255, 221, 120, 0.7)", boxShadow: "0 1px 2px rgba(0,0,0,0.12)", zIndex: 2, borderRadius: "2px" }} />
         <Box sx={{ px: 1.5, pt: 1.75, pb: 1.25, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
           <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.6, fontSize: 13, fontWeight: 850, letterSpacing: "0.16em", textTransform: "uppercase", color: accent }}>
-            <DangerCircle size={18} aria-hidden />
+            <ControlWarningCircle size={18} aria-hidden />
             {s.lost}
           </Box>
           <Box component="span" aria-hidden sx={{ display: "grid", placeItems: "center", width: 30, height: 30, borderRadius: "50%", backgroundColor: soft, color: accent }}>
@@ -137,7 +134,7 @@ export default function ItemCard({ item, onOpen, tilt = 0, preview = false }) {
         <Box sx={{ position: "relative", borderRadius: `${t.radius.md}px`, overflow: "hidden" }}>
           <Picture item={item} tint={soft} />
           <Box component="span" sx={{ position: "absolute", left: 8, top: 8, display: "inline-flex", alignItems: "center", gap: 0.5, px: 1, py: 0.4, borderRadius: `${t.radius.pill}px`, fontSize: 12, fontWeight: 850, letterSpacing: "0.12em", textTransform: "uppercase", backgroundColor: dark ? "#0F2A22" : "#fff", color: accent, boxShadow: "0 2px 6px rgba(8,18,32,0.18)" }}>
-            <VerifiedCheck size={16} aria-hidden />
+            <ArtBadgeCheck size={16} aria-hidden />
             {s.found}
           </Box>
         </Box>
@@ -150,7 +147,7 @@ export default function ItemCard({ item, onOpen, tilt = 0, preview = false }) {
         <Facts item={item} />
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 12, fontWeight: 760, color: c.textMuted }}>
           <Box component="span" sx={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", letterSpacing: "0.06em" }}>{s.ticket(item.id === "preview" ? "····" : ticketCode(item.id))}</Box>
-          <Icon size={17} aria-hidden />
+          <Icon size={18} aria-hidden />
         </Box>
       </Box>
     </Root>

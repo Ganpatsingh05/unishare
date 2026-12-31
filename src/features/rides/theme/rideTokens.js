@@ -182,3 +182,16 @@ export function buildRideTokens(mode, surfaces) {
     typography,
   };
 }
+
+export function ridePageFrameSx(layout) {
+  return {
+    width: "100%",
+    maxWidth: layout.maxWidth + 2 * layout.gutterDesktop,
+    mx: "auto",
+    px: {
+      xs: `${layout.gutterMobile}px`,
+      sm: `${layout.gutterTablet}px`,
+      lg: `${layout.gutterDesktop}px`,
+    },
+  };
+}

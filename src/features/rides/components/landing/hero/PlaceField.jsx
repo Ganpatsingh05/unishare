@@ -4,7 +4,13 @@ import { useEffect, useId, useMemo, useState } from "react";
 import AutoComplete from "antd/es/auto-complete";
 import Input from "antd/es/input";
 import Box from "@mui/material/Box";
-import { GlobeHemisphereEast, MapPin, Path, WarningCircle, XCircle } from "@phosphor-icons/react";
+import {
+  ArtGlobeHemisphereEast,
+  ArtPath,
+  ControlMapPin,
+  ControlWarningCircle,
+  ControlXCircle,
+} from "@components/ui/interfaceIcons";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../../constants/rideStrings";
 import { buildPlaceSuggestions } from "../../../utils/placeSuggestions";
@@ -80,7 +86,7 @@ export function FieldError({ id, children }) {
       }}
     >
       <Box component="span" sx={{ display: "inline-flex", mt: "1px", flexShrink: 0 }}>
-        <WarningCircle size={15} weight="fill" aria-hidden />
+        <ControlWarningCircle size={16} aria-hidden />
       </Box>
       <span>{children}</span>
     </Box>
@@ -164,14 +170,14 @@ export function FieldSegment({ label, htmlFor, leading, connector, error, errorI
 }
 
 function SuggestionRow({ item, groupKey, t }) {
-  const Icon = groupKey === "popular" ? MapPin : groupKey === "map" ? GlobeHemisphereEast : Path;
+  const Icon = groupKey === "popular" ? ControlMapPin : groupKey === "map" ? ArtGlobeHemisphereEast : ArtPath;
   return (
     <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, minWidth: 0, width: "100%", py: 0.25 }}>
       <Box
         component="span"
         sx={{ display: "inline-flex", flexShrink: 0, color: groupKey === "popular" ? t.color.textMuted : t.color.accentText }}
       >
-        <Icon size={18} weight="regular" aria-hidden />
+        <Icon size={18} aria-hidden />
       </Box>
       <Box
         component="span"
@@ -298,7 +304,7 @@ export default function PlaceField({ field, value, onChange, otherValue, rides, 
         options={options}
         variant="borderless"
         showSearch={{ filterOption: false }}
-        allowClear={{ clearIcon: <XCircle size={18} weight="fill" aria-label={s.clear} /> }}
+        allowClear={{ clearIcon: <ControlXCircle size={18} aria-label={s.clear} /> }}
         placeholder={field === "from" ? s.fromPlaceholder : s.toPlaceholder}
         aria-label={label}
         aria-invalid={error ? true : undefined}
@@ -362,7 +368,7 @@ export function PlacePicker({ field, value, onChange, onAccept, otherValue, ride
             onChange(event.target.value);
           }}
           onKeyDown={onKeyDown}
-          allowClear={{ clearIcon: <XCircle size={18} weight="fill" aria-label={s.clear} /> }}
+          allowClear={{ clearIcon: <ControlXCircle size={18} aria-label={s.clear} /> }}
           placeholder={field === "from" ? s.fromPlaceholder : s.toPlaceholder}
           aria-label={label}
           role="combobox"

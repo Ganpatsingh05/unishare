@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Box from "@mui/material/Box";
-import { Check, TriangleAlert, X } from "lucide-react";
+import { ArtAlertTriangle, ControlCheck, ControlClose } from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import Panel from "@features/rides/components/landing/primitives/Panel";
 import { ActivityTabs, ArrowLink, EmergencyCard, InfoHero, JumpLinks, PageEnd, PrimaryLink, Section, containerSx } from "../shared/infoKit";
@@ -23,7 +23,7 @@ function MarkedList({ items, Icon, ink, soft, t, size = 16 }) {
       {items.map((line) => (
         <Box component="li" key={line} sx={{ display: "flex", gap: 1.25, alignItems: "flex-start", fontSize: size, lineHeight: 1.45, color: t.color.text }}>
           <Box component="span" aria-hidden sx={{ mt: "1px", flexShrink: 0, width: 22, height: 22, borderRadius: "50%", display: "grid", placeItems: "center", backgroundColor: soft, color: ink }}>
-            <Icon size={13} strokeWidth={3} />
+            <Icon size={16} />
           </Box>
           {line}
         </Box>
@@ -70,7 +70,7 @@ function SafetyContent() {
                 <Box component="h3" sx={{ m: 0, fontSize: 18, fontWeight: 850, color: c.text }}>{s.title}</Box>
               </Box>
               <Box sx={{ mt: 2 }}>
-                <MarkedList items={s.items} Icon={Check} ink={c.success} soft={c.successSoft} t={t} size={15.5} />
+                <MarkedList items={s.items} Icon={ControlCheck} ink={c.success} soft={c.successSoft} t={t} size={15.5} />
               </Box>
             </Panel>
           ))}
@@ -89,11 +89,11 @@ function SafetyContent() {
             <Box sx={{ display: "grid", gap: { xs: 3, sm: 4 }, gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" } }}>
               <Box>
                 <ListTitle color={c.success}>Stay safe</ListTitle>
-                <MarkedList items={a.tips} Icon={Check} ink={c.success} soft={c.successSoft} t={t} />
+                <MarkedList items={a.tips} Icon={ControlCheck} ink={c.success} soft={c.successSoft} t={t} />
               </Box>
               <Box>
                 <ListTitle color={c.warning}>Stop if</ListTitle>
-                <MarkedList items={a.flags} Icon={TriangleAlert} ink={c.warning} soft={warnSoft} t={t} />
+                <MarkedList items={a.flags} Icon={ArtAlertTriangle} ink={c.warning} soft={warnSoft} t={t} />
               </Box>
             </Box>
           )}
@@ -118,11 +118,11 @@ function SafetyContent() {
         <Box sx={{ display: "grid", gap: 1.5, gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" } }}>
           <Panel radius="xl" sx={{ p: { xs: 2.5, sm: 3 } }}>
             <ListTitle color={c.success}>Fine to share</ListTitle>
-            <MarkedList items={PRIVATE_INFO.share} Icon={Check} ink={c.success} soft={c.successSoft} t={t} />
+            <MarkedList items={PRIVATE_INFO.share} Icon={ControlCheck} ink={c.success} soft={c.successSoft} t={t} />
           </Panel>
           <Panel radius="xl" sx={{ p: { xs: 2.5, sm: 3 } }}>
             <ListTitle color={c.danger}>Keep to yourself</ListTitle>
-            <MarkedList items={PRIVATE_INFO.keep} Icon={X} ink={c.danger} soft={c.dangerSoft} t={t} />
+            <MarkedList items={PRIVATE_INFO.keep} Icon={ControlClose} ink={c.danger} soft={c.dangerSoft} t={t} />
           </Panel>
         </Box>
       </Section>

@@ -8,10 +8,7 @@ import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
 import useMediaQuery from "@mui/material/useMediaQuery";
-import { Camera as Camera } from "lucide-react";
-import { CircleCheck as CheckCircle } from "lucide-react";
-import { CircleX as CloseCircle } from "lucide-react";
-import { X as Close } from "lucide-react";
+import { ActionCamera, ControlCheckCircle, ControlClose, ControlXCircle } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { checkUsernameAvailability, validateCampusName, validatePhoneNumber, validateProfileImage } from "@lib/api/userProfile";
 import { PROFILE_STRINGS } from "../constants/profileStrings";
@@ -100,8 +97,8 @@ export default function EditSheet({ open, profile, form, onForm, photo, onPhoto,
   const preview = photo?.remove ? null : photo?.url || profile.photo;
   const handleAdornment =
     handleState === "checking" ? <Box component="span" sx={{ fontSize: 12.5, color: c.textMuted }}>{s.checking}</Box>
-    : handleState === "available" ? <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: 12.5, fontWeight: 700, color: c.success }}><CheckCircle size={16} aria-hidden />{s.available}</Box>
-    : handleState === "taken" ? <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: 12.5, fontWeight: 700, color: c.danger }}><CloseCircle size={16} aria-hidden />{s.taken}</Box>
+    : handleState === "available" ? <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: 12.5, fontWeight: 700, color: c.success }}><ControlCheckCircle size={16} aria-hidden />{s.available}</Box>
+    : handleState === "taken" ? <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: 12.5, fontWeight: 700, color: c.danger }}><ControlXCircle size={16} aria-hidden />{s.taken}</Box>
     : null;
 
   return (
@@ -118,7 +115,7 @@ export default function EditSheet({ open, profile, form, onForm, photo, onPhoto,
             <Box component="h2" id="pe-title" sx={{ m: 0, fontSize: 22, fontWeight: 820 }}>{s.title}</Box>
             <Box sx={{ mt: 0.25, fontSize: 14, color: c.textMuted }}>{s.lead}</Box>
           </Box>
-          <IconButton onClick={onClose} aria-label={s.close} sx={{ width: 44, height: 44, mr: -1 }}><Close size={22} aria-hidden /></IconButton>
+          <IconButton onClick={onClose} aria-label={s.close} sx={{ width: 44, height: 44, mr: -1 }}><ControlClose size={22} aria-hidden /></IconButton>
         </Box>
 
         <Box sx={{ flex: 1, minHeight: 0, overflowY: "auto", px: 3, py: 1, display: "flex", flexDirection: "column", gap: 2.25 }}>
@@ -130,7 +127,7 @@ export default function EditSheet({ open, profile, form, onForm, photo, onPhoto,
             <Box sx={{ minWidth: 0 }}>
               <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
               <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-                <Button variant="outlined" size="small" onClick={() => fileRef.current?.click()} startIcon={<Camera size={18} aria-hidden />} sx={{ minHeight: 40, borderRadius: `${t.radius.pill}px` }}>{s.changePhoto}</Button>
+                <Button variant="outlined" size="small" onClick={() => fileRef.current?.click()} startIcon={<ActionCamera size={18} aria-hidden />} sx={{ minHeight: 40, borderRadius: `${t.radius.pill}px` }}>{s.changePhoto}</Button>
                 {profile.hasOwnPhoto && !photo?.remove ? <Button size="small" onClick={() => onPhoto({ remove: true })} sx={{ minHeight: 40, color: c.textSecondary }}>{s.removePhoto}</Button> : null}
               </Box>
               <Box role={photoError ? "alert" : undefined} sx={{ mt: 0.5, fontSize: 12.5, fontWeight: photoError ? 700 : 500, color: photoError ? c.danger : c.textMuted }}>{photoError || s.photoHint}</Box>

@@ -3,19 +3,21 @@
 import { useEffect, useRef } from "react";
 import Box from "@mui/material/Box";
 import { useInView, useReducedMotion } from "framer-motion";
-import { BackpackIcon as Backpack } from "@solar-icons/react/bold-duotone/backpack";
-import { BookIcon as Book } from "@solar-icons/react/bold-duotone/book";
-import { CalculatorIcon as Calculator } from "@solar-icons/react/bold-duotone/calculator";
-import { BottleIcon as Bottle } from "@solar-icons/react/bold-duotone/bottle";
-import { GlassesIcon as Glasses } from "@solar-icons/react/bold-duotone/glasses";
-import { HeadphonesRoundIcon as HeadphonesRound } from "@solar-icons/react/bold-duotone/headphones-round";
-import { UserIdIcon as UserId } from "@solar-icons/react/bold-duotone/user-id";
-import { KeyIcon as Key } from "@solar-icons/react/bold-duotone/key";
-import { LaptopIcon as Laptop } from "@solar-icons/react/bold-duotone/laptop";
-import { BatteryChargeIcon as BatteryCharge } from "@solar-icons/react/bold-duotone/battery-charge";
-import { UmbrellaIcon as Umbrella } from "@solar-icons/react/bold-duotone/umbrella";
-import { WalletIcon as Wallet } from "@solar-icons/react/bold-duotone/wallet";
-import { WatchRoundIcon as WatchRound } from "@solar-icons/react/bold-duotone/watch-round";
+import {
+  ArtBackpack,
+  ArtBatteryCharge,
+  ArtBook,
+  ArtBottle,
+  ArtCalculator,
+  ArtGlasses,
+  ArtHeadphones,
+  ArtKey,
+  ArtLaptop,
+  ArtUmbrella,
+  ArtUserId,
+  ArtWallet,
+  ArtWatch,
+} from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { LOST_FOUND_STRINGS } from "../../constants/lostFoundStrings";
 
@@ -27,21 +29,21 @@ const LENS = 28; // cqw
 // Things on the mat: icon, left %, top %, rotation, size (cqw), colour key.
 // The four stops are where the lens pauses; the rest are scenery.
 const STOPS = [
-  { Icon: Wallet, x: 24, y: 30, r: -12, size: 10, tint: "brown" },
-  { Icon: WatchRound, x: 73, y: 27, r: 14, size: 9.5, tint: "blue" },
-  { Icon: Key, x: 69, y: 68, r: -28, size: 9.5, tint: "gold" },
-  { Icon: UserId, x: 28, y: 68, r: 9, size: 10, tint: "green" },
+  { Icon: ArtWallet, x: 24, y: 30, r: -12, size: 10, tint: "brown" },
+  { Icon: ArtWatch, x: 73, y: 27, r: 14, size: 9.5, tint: "blue" },
+  { Icon: ArtKey, x: 69, y: 68, r: -28, size: 9.5, tint: "gold" },
+  { Icon: ArtUserId, x: 28, y: 68, r: 9, size: 10, tint: "green" },
 ];
 const SCENERY = [
-  { note: "backpack", Icon: Backpack, x: 9, y: 13, r: -6, size: 9, tint: "blue" },
-  { note: "audio", Icon: HeadphonesRound, x: 47, y: 11, r: 8, size: 8.5, tint: "slate" },
-  { note: "calculator", Icon: Calculator, x: 91, y: 11, r: 10, size: 7.5, tint: "slate" },
-  { note: "bottle", Icon: Bottle, x: 8, y: 49, r: -10, size: 7.5, tint: "blue" },
-  { note: "glasses", Icon: Glasses, x: 45, y: 46, r: -8, size: 9, tint: "slate" },
-  { note: "laptop", Icon: Laptop, x: 91, y: 47, r: 6, size: 10.5, tint: "slate" },
-  { note: "book", Icon: Book, x: 48, y: 73, r: 5, size: 8, tint: "green" },
-  { note: "umbrella", Icon: Umbrella, x: 10, y: 86, r: 18, size: 8.5, tint: "gold" },
-  { note: "charger", Icon: BatteryCharge, x: 90, y: 85, r: -16, size: 8, tint: "blue" },
+  { note: "backpack", Icon: ArtBackpack, x: 9, y: 13, r: -6, size: 9, tint: "blue" },
+  { note: "audio", Icon: ArtHeadphones, x: 47, y: 11, r: 8, size: 8.5, tint: "slate" },
+  { note: "calculator", Icon: ArtCalculator, x: 91, y: 11, r: 10, size: 7.5, tint: "slate" },
+  { note: "bottle", Icon: ArtBottle, x: 8, y: 49, r: -10, size: 7.5, tint: "blue" },
+  { note: "glasses", Icon: ArtGlasses, x: 45, y: 46, r: -8, size: 9, tint: "slate" },
+  { note: "laptop", Icon: ArtLaptop, x: 91, y: 47, r: 6, size: 10.5, tint: "slate" },
+  { note: "book", Icon: ArtBook, x: 48, y: 73, r: 5, size: 8, tint: "green" },
+  { note: "umbrella", Icon: ArtUmbrella, x: 10, y: 86, r: 18, size: 8.5, tint: "gold" },
+  { note: "charger", Icon: ArtBatteryCharge, x: 90, y: 85, r: -16, size: 8, tint: "blue" },
 ];
 
 // The tour: 16s round the four stops, holding at each, eased in between.

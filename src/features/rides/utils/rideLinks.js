@@ -9,6 +9,8 @@ export const RIDE_ROUTES = {
   login: "/login",
 };
 
+export const LANDING_DRAFT_KEY = "unishare:ride-landing:v1";
+
 const KEYS = ["from", "to", "date", "time", "seats"];
 
 function withQuery(base, values) {
@@ -25,6 +27,15 @@ function withQuery(base, values) {
 
 export const buildFindHref = (values) => withQuery(RIDE_ROUTES.find, values);
 export const buildPostHref = (values) => withQuery(RIDE_ROUTES.post, values);
+export function postHrefForForm(form) {
+  return buildPostHref({
+    from: form.from,
+    to: form.to,
+    date: form.date?.format("YYYY-MM-DD"),
+    time: form.time?.format("HH:mm"),
+    seats: form.mode === "post" ? form.seats : undefined,
+  });
+}
 export const buildLoginHref = (redirect = RIDE_ROUTES.home) =>
   `${RIDE_ROUTES.login}?redirect=${encodeURIComponent(redirect)}`;
 

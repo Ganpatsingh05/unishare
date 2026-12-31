@@ -5,7 +5,7 @@ import Link from "next/link";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, ChevronDown, X } from "lucide-react";
+import { ControlArrowRight, ControlCheck, ControlChevronDown, ControlClose } from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 
 /*
@@ -67,7 +67,7 @@ function Block({ block, t }) {
         <Box sx={{ p: 2.25, borderRadius: "18px", border: `1px solid ${c.border}`, backgroundColor: c.surface }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, fontSize: 14, fontWeight: 800, color: ink, mb: 1.25 }}>
             <Box component="span" sx={{ display: "grid", placeItems: "center", width: 24, height: 24, borderRadius: "50%", backgroundColor: `${ink}${dark ? "26" : "18"}` }}>
-              <Icon size={14} strokeWidth={3} aria-hidden />
+              <Icon size={16} aria-hidden />
             </Box>
             {label}
           </Box>
@@ -83,8 +83,8 @@ function Block({ block, t }) {
       );
       return (
         <Box sx={{ display: "grid", gap: 1.5, gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" } }}>
-          {col(block.doLabel || "Do", block.do, good, Check)}
-          {col(block.dontLabel || "Don't", block.dont, bad, X)}
+          {col(block.doLabel || "Do", block.do, good, ControlCheck)}
+          {col(block.dontLabel || "Don't", block.dont, bad, ControlClose)}
         </Box>
       );
     }
@@ -111,7 +111,7 @@ function Block({ block, t }) {
           {block.link ? (
             <Box component={Link} href={block.link.href} sx={{ mt: 1.25, display: "inline-flex", alignItems: "center", gap: 0.75, fontSize: 15, fontWeight: 750, color: c.accentText, textDecoration: "none", "&:hover": { textDecoration: "underline" }, "&:focus-visible": { outline: `2px solid ${c.focus}`, outlineOffset: 2, borderRadius: "4px" } }}>
               {block.link.label}
-              <ArrowRight size={16} aria-hidden />
+              <ControlArrowRight size={16} aria-hidden />
             </Box>
           ) : null}
         </Box>
@@ -247,7 +247,7 @@ function DocContent({ doc }) {
             On this page <Box component="span" sx={{ color: c.textMuted, fontWeight: 600 }}>· {doc.sections[activeIndex].title}</Box>
           </span>
           <Box component="span" sx={{ display: "inline-flex", transition: "transform 200ms ease", transform: tocOpen ? "rotate(180deg)" : "none" }}>
-            <ChevronDown size={18} aria-hidden />
+            <ControlChevronDown size={18} aria-hidden />
           </Box>
         </ButtonBase>
         <AnimatePresence initial={false}>
@@ -292,7 +292,7 @@ function DocContent({ doc }) {
                 {doc.related.map((r) => (
                   <Box key={r.href} component={Link} href={r.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, minHeight: 40, px: 1.75, borderRadius: 99, border: `1px solid ${c.border}`, backgroundColor: c.surface, color: c.text, fontSize: 14.5, fontWeight: 700, textDecoration: "none", "&:hover": { borderColor: c.action }, "&:focus-visible": { outline: `2px solid ${c.focus}`, outlineOffset: 2 } }}>
                     {r.label}
-                    <ArrowRight size={15} aria-hidden />
+                    <ControlArrowRight size={16} aria-hidden />
                   </Box>
                 ))}
               </Box>

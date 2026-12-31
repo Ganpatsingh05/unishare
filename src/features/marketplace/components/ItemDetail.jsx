@@ -9,19 +9,21 @@ import Skeleton from "@mui/material/Skeleton";
 import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
 import { m, useReducedMotion } from "framer-motion";
-import { ArrowLeftIcon as ArrowLeft } from "@solar-icons/react/linear/arrow-left";
-import { ArrowRightIcon as ArrowRight } from "@solar-icons/react/linear/arrow-right";
-import { MapPointIcon as MapPoint } from "@solar-icons/react/bold-duotone/map-point";
-import { CalendarIcon as Calendar } from "@solar-icons/react/bold-duotone/calendar";
-import { ClockCircleIcon as ClockCircle } from "@solar-icons/react/bold-duotone/clock-circle";
-import { ShieldCheckIcon as ShieldCheck } from "@solar-icons/react/bold-duotone/shield-check";
-import { ShareIcon as Share } from "@solar-icons/react/bold-duotone/share";
-import { PhoneIcon as Phone } from "@solar-icons/react/bold-duotone/phone";
-import { LetterIcon as Letter } from "@solar-icons/react/bold-duotone/letter";
-import { Login2Icon as Login2 } from "@solar-icons/react/bold-duotone/login-2";
-import { CheckCircleIcon as CheckCircle } from "@solar-icons/react/bold-duotone/check-circle";
-import { UserRoundedIcon as UserRounded } from "@solar-icons/react/bold-duotone/user-rounded";
-import InstagramLogo from "@components/ui/icons/InstagramIcon";
+import {
+  ActionArrowRight,
+  ActionInstagram,
+  ActionMail,
+  ActionPhone,
+  ActionSignIn,
+  ArtCalendar,
+  ArtCheckCircle,
+  ArtClock,
+  ArtMapPin,
+  ArtShieldCheck,
+  ArtUser,
+  ControlArrowLeft,
+} from "@components/ui/interfaceIcons";
+import { ShareIcon } from "@components/ui/actionIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import useRideFeedback, { RideFeedbackProvider } from "@features/rides/hooks/useRideFeedback";
 import Panel from "@features/rides/components/landing/primitives/Panel";
@@ -90,11 +92,11 @@ function Fact({ icon: Icon, label, value, color }) {
 
 function contactLinks(contact) {
   const out = [];
-  if (contact.mobile) out.push({ icon: Phone, text: contact.mobile, href: `tel:${String(contact.mobile).replace(/(?!^\+)[^\d]/g, "")}` });
-  if (contact.email) out.push({ icon: Letter, text: contact.email, href: `mailto:${contact.email}` });
+  if (contact.mobile) out.push({ icon: ActionPhone, text: contact.mobile, href: `tel:${String(contact.mobile).replace(/(?!^\+)[^\d]/g, "")}` });
+  if (contact.email) out.push({ icon: ActionMail, text: contact.email, href: `mailto:${contact.email}` });
   if (contact.instagram) {
     const handle = String(contact.instagram).replace(/^@/, "").replace(/[^a-zA-Z0-9._]/g, "");
-    if (handle) out.push({ icon: InstagramLogo, text: `@${handle}`, href: `https://instagram.com/${handle}` });
+    if (handle) out.push({ icon: ActionInstagram, text: `@${handle}`, href: `https://instagram.com/${handle}` });
   }
   return out;
 }
@@ -140,17 +142,17 @@ function RequestPanel({ data }) {
   if (data.own) content = <Box sx={{ color: c.textSecondary, fontWeight: 600 }}>{q.own}</Box>;
   else if (!data.isAuthenticated) {
     content = (
-      <Button component={Link} href={`/login?redirect=${encodeURIComponent(`/marketplace/buy/${item.id}`)}`} variant="contained" fullWidth size="large" startIcon={<Login2 size={20} aria-hidden />} sx={{ minHeight: 52, borderRadius: `${t.radius.pill}px` }}>{q.signIn}</Button>
+      <Button component={Link} href={`/login?redirect=${encodeURIComponent(`/marketplace/buy/${item.id}`)}`} variant="contained" fullWidth size="large" startIcon={<ActionSignIn size={20} aria-hidden />} sx={{ minHeight: 52, borderRadius: `${t.radius.pill}px` }}>{q.signIn}</Button>
     );
   } else if (sent || data.requested) {
     content = (
       <Box role="status" sx={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 1.25, py: 1 }}>
         <Box component={m.div} initial={reduce ? false : { scale: 0.5, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 180, damping: 12 }} sx={{ display: "grid", placeItems: "center", width: 56, height: 56, borderRadius: "50%", backgroundColor: t.brand.yellow, color: t.brand.inkNavy }}>
-          <CheckCircle size={30} aria-hidden />
+          <ArtCheckCircle size={30} aria-hidden />
         </Box>
         <Box sx={{ fontSize: 17, fontWeight: 760 }}>{sent ? q.sent : q.already}</Box>
         {sent ? <Box sx={{ fontSize: 14, color: c.textSecondary }}>{q.sentBody}</Box> : null}
-        <Button component={Link} href="/my-activity" variant="text" endIcon={<ArrowRight size={18} aria-hidden />} sx={{ minHeight: 44 }}>{q.activity}</Button>
+        <Button component={Link} href="/my-activity" variant="text" endIcon={<ActionArrowRight size={18} aria-hidden />} sx={{ minHeight: 44 }}>{q.activity}</Button>
       </Box>
     );
   } else {
@@ -172,7 +174,7 @@ function RequestPanel({ data }) {
           </Box>
         </Box>
         <TextField label={q.message} value={message} onChange={(e) => setMessage(e.target.value.slice(0, 450))} error={Boolean(errors.message)} helperText={errors.message || q.messageHint(message.length)} multiline minRows={3} sx={field} />
-        <Button type="submit" variant="contained" size="large" disabled={busy} endIcon={<ArrowRight size={20} aria-hidden />} sx={{ minHeight: 52, borderRadius: `${t.radius.pill}px`, fontSize: 16 }}>{busy ? q.sending : q.send}</Button>
+        <Button type="submit" variant="contained" size="large" disabled={busy} endIcon={<ActionArrowRight size={20} aria-hidden />} sx={{ minHeight: 52, borderRadius: `${t.radius.pill}px`, fontSize: 16 }}>{busy ? q.sending : q.send}</Button>
       </Box>
     );
   }
@@ -235,13 +237,13 @@ function DetailContent({ itemId }) {
           <Box>
             <Box sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 2, flexWrap: "wrap" }}>
               <Box component="h1" sx={{ m: 0, minWidth: 0, fontFamily: t.typography.family, fontSize: { xs: 26, md: 34 }, lineHeight: 1.12, fontWeight: t.typography.displayWeight, letterSpacing: "-0.02em", overflowWrap: "anywhere" }}>{item.title}</Box>
-              <Button variant="outlined" onClick={share} startIcon={<Share size={18} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>{s.share}</Button>
+              <Button variant="outlined" onClick={share} startIcon={<ShareIcon size={18} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>{s.share}</Button>
             </Box>
             <Box sx={{ mt: 2.25, display: "grid", gap: 1.25, gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", sm: "repeat(4, minmax(0, 1fr))" } }}>
-              <Fact icon={ShieldCheck} label={s.facts.condition} value={S.conditions[item.condition]} color={conditionColor(item.condition, dark)} />
+              <Fact icon={ArtShieldCheck} label={s.facts.condition} value={S.conditions[item.condition]} color={conditionColor(item.condition, dark)} />
               <Fact icon={Icon} label={s.facts.category} value={S.categories[item.category]} />
-              <Fact icon={MapPoint} label={s.facts.location} value={item.location || "—"} />
-              <Fact icon={Calendar} label={s.facts.available} value={available} />
+              <Fact icon={ArtMapPin} label={s.facts.location} value={item.location || "—"} />
+              <Fact icon={ArtCalendar} label={s.facts.available} value={available} />
             </Box>
           </Box>
           <Box>
@@ -250,14 +252,14 @@ function DetailContent({ itemId }) {
           </Box>
           <Panel variant="flat" radius="lg" sx={{ p: 2, display: "flex", alignItems: "center", gap: 1.5, flexWrap: "wrap" }}>
             <Box aria-hidden sx={{ display: "grid", placeItems: "center", width: 44, height: 44, borderRadius: "50%", backgroundColor: c.actionSoft, color: c.accentText }}>
-              <UserRounded size={24} />
+              <ArtUser size={24} />
             </Box>
             <Box sx={{ minWidth: 0, flex: 1 }}>
               <Box sx={{ fontSize: 12.5, fontWeight: 700, color: c.textMuted }}>{s.seller}</Box>
               <Box sx={{ fontSize: 16, fontWeight: 760 }}>{item.seller || "—"}</Box>
             </Box>
             <Box sx={{ display: "inline-flex", alignItems: "center", gap: 0.6, fontSize: 13, color: c.textMuted }}>
-              <ClockCircle size={16} aria-hidden />
+              <ArtClock size={16} aria-hidden />
               {s.facts.listed} {ageText(item.createdAt, S.when).toLowerCase()}
             </Box>
           </Panel>
@@ -267,11 +269,11 @@ function DetailContent({ itemId }) {
               {data.isAuthenticated ? (
                 <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
                   {links.map(({ icon: LinkIcon, text, href }) => (
-                    <Button key={href} component="a" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" variant="outlined" startIcon={<LinkIcon size={19} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px`, textTransform: "none" }}>{text}</Button>
+                    <Button key={href} component="a" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" variant="outlined" startIcon={<LinkIcon size={20} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px`, textTransform: "none" }}>{text}</Button>
                   ))}
                 </Box>
               ) : (
-                <Button component={Link} href={`/login?redirect=${encodeURIComponent(`/marketplace/buy/${item.id}`)}`} variant="outlined" startIcon={<Login2 size={19} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>{s.contactSignIn}</Button>
+                <Button component={Link} href={`/login?redirect=${encodeURIComponent(`/marketplace/buy/${item.id}`)}`} variant="outlined" startIcon={<ActionSignIn size={20} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>{s.contactSignIn}</Button>
               )}
             </Box>
           ) : null}
@@ -285,7 +287,7 @@ function DetailContent({ itemId }) {
 
   return (
     <Box sx={{ width: "100%", maxWidth: t.layout.maxWidth + 2 * t.layout.gutterDesktop, mx: "auto", px: { xs: `${t.layout.gutterMobile}px`, sm: `${t.layout.gutterTablet}px`, lg: `${t.layout.gutterDesktop}px` }, pt: { xs: 2, md: 4 }, pb: { xs: 12, md: 9 } }}>
-      <Button component={Link} href="/marketplace/buy" variant="text" startIcon={<ArrowLeft size={18} aria-hidden />} sx={{ minHeight: 40, px: 1, ml: -1, mb: 2, color: c.textSecondary }}>{s.back}</Button>
+      <Button component={Link} href="/marketplace/buy" variant="text" startIcon={<ControlArrowLeft size={18} aria-hidden />} sx={{ minHeight: 40, px: 1, ml: -1, mb: 2, color: c.textSecondary }}>{s.back}</Button>
       {body}
     </Box>
   );

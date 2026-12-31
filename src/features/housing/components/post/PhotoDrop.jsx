@@ -6,11 +6,8 @@ import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { GalleryAddIcon as GalleryAdd } from "@solar-icons/react/bold-duotone/gallery-add";
-import { AddCircleIcon as AddCircle } from "@solar-icons/react/bold-duotone/add-circle";
-import { StarIcon as Star } from "@solar-icons/react/bold-duotone/star";
-import { TrashBinTrashIcon as TrashBinTrash } from "@solar-icons/react/bold-duotone/trash-bin-trash";
-import { DangerTriangleIcon as DangerTriangle } from "@solar-icons/react/bold-duotone/danger-triangle";
+import { ActionGalleryAdd, ControlAlertTriangle, ControlStar } from "@components/ui/interfaceIcons";
+import { PlusIcon, DeleteIcon } from "@components/ui/actionIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { HOUSING_STRINGS } from "../../constants/housingStrings";
 import { PHOTO_LIMITS } from "../../utils/postRoom";
@@ -101,7 +98,7 @@ export default function PhotoDrop({ photos, onChange, max = PHOTO_LIMITS.max, mb
           }}
         >
           <Box component={m.span} animate={over && !reduce ? { y: -4, scale: 1.06 } : { y: 0, scale: 1 }} sx={{ display: "grid", placeItems: "center", width: 64, height: 64, borderRadius: `${t.radius.lg}px`, backgroundColor: t.brand.yellow, color: t.brand.inkNavy }}>
-            <GalleryAdd size={32} aria-hidden />
+            <ActionGalleryAdd size={32} aria-hidden />
           </Box>
           <Box sx={{ fontSize: 16, fontWeight: 750, color: c.text }}>{s.drop}</Box>
           <Box sx={{ fontSize: 13.5, color: c.textMuted, px: 2, textAlign: "center" }}>{s.hint(max, mb)}</Box>
@@ -124,7 +121,7 @@ export default function PhotoDrop({ photos, onChange, max = PHOTO_LIMITS.max, mb
                   <Box component="img" src={photo.url} alt="" sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   {i === 0 ? (
                     <Box component="span" sx={{ position: "absolute", left: 8, top: 8, display: "inline-flex", alignItems: "center", gap: 0.5, px: 1, py: 0.35, borderRadius: `${t.radius.pill}px`, fontSize: 12, fontWeight: 800, backgroundColor: t.brand.yellow, color: t.brand.inkNavy }}>
-                      <Star size={12} aria-hidden />
+                      <ControlStar size={12} aria-hidden />
                       {s.cover}
                     </Box>
                   ) : null}
@@ -132,13 +129,13 @@ export default function PhotoDrop({ photos, onChange, max = PHOTO_LIMITS.max, mb
                     {i > 0 ? (
                       <Tooltip title={s.makeCover}>
                         <IconButton aria-label={s.makeCover} onClick={() => makeCover(photo)} size="small" sx={{ width: 32, height: 32, backgroundColor: "rgba(8,18,32,0.6)", color: "#fff", "&:hover": { backgroundColor: "rgba(8,18,32,0.8)" } }}>
-                          <Star size={15} aria-hidden />
+                          <ControlStar size={16} aria-hidden />
                         </IconButton>
                       </Tooltip>
                     ) : null}
                     <Tooltip title={s.remove}>
                       <IconButton aria-label={s.remove} onClick={() => remove(photo)} size="small" sx={{ width: 32, height: 32, backgroundColor: "rgba(8,18,32,0.6)", color: "#fff", "&:hover": { backgroundColor: "rgba(198,47,59,0.9)" } }}>
-                        <TrashBinTrash size={15} aria-hidden />
+                        <DeleteIcon size={16} aria-hidden />
                       </IconButton>
                     </Tooltip>
                   </Box>
@@ -151,7 +148,7 @@ export default function PhotoDrop({ photos, onChange, max = PHOTO_LIMITS.max, mb
                   onClick={() => inputRef.current?.click()}
                   sx={{ width: "100%", height: "100%", flexDirection: "column", gap: 0.5, borderRadius: `${t.radius.md}px`, border: `2px dashed ${c.borderStrong}`, color: c.textSecondary, fontSize: 13, fontWeight: 700, "&:hover": { borderColor: c.action, color: c.accentText }, "&.Mui-focusVisible": { outline: `3px solid ${c.focus}` } }}
                 >
-                  <AddCircle size={22} aria-hidden />
+                  <PlusIcon size={22} aria-hidden />
                   {s.add}
                   <Box component="span" sx={{ fontSize: 12, fontWeight: 600, color: c.textMuted }}>
                     {s.count(photos.length, max)}
@@ -166,7 +163,7 @@ export default function PhotoDrop({ photos, onChange, max = PHOTO_LIMITS.max, mb
         <Box role="alert" sx={{ mt: 1.25, display: "flex", flexDirection: "column", gap: 0.5 }}>
           {problems.map((p) => (
             <Box key={p} sx={{ display: "flex", alignItems: "center", gap: 0.75, fontSize: 13.5, fontWeight: 600, color: c.danger }}>
-              <DangerTriangle size={16} aria-hidden />
+              <ControlAlertTriangle size={16} aria-hidden />
               {p}
             </Box>
           ))}

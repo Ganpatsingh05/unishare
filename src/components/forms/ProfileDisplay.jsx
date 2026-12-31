@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from "react";
-import { User, Edit3, AtSign, Calendar, MapPin } from "lucide-react";
+import { EditIcon } from "@components/ui/actionIcons";
+import { User, AtSign, Calendar, MapPin } from "lucide-react";
 import { formatProfileData } from '@lib/utils/profileUtils';
 import { useAuth, useUI, useUniShare } from '@contexts/UniShareContext';
 
@@ -55,7 +56,7 @@ const ProfileDisplay = ({
           disabled={isLoading}
           className="flex items-center space-x-2 px-4 py-2 bg-purple-600 hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg transition-colors"
         >
-          <Edit3 className="w-4 h-4" />
+          <EditIcon className="w-4 h-4" />
           <span>Edit Profile</span>
         </button>
       </div>

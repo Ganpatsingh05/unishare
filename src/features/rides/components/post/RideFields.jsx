@@ -5,14 +5,22 @@ import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
-import { CarProfile, EnvelopeSimple, InstagramLogo, Minus, Phone, Plus, Sparkle } from "@phosphor-icons/react";
+import { PlusIcon } from "@components/ui/actionIcons";
+import {
+  ArtSparkle,
+  ControlInstagram,
+  ControlMail,
+  ControlMinus,
+  ControlPhone,
+} from "@components/ui/interfaceIcons";
+import { RidesIcon as CarProfile } from "@components/ui/featureIcons";
 import { useRideTokens } from "../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../constants/rideStrings";
 import { formatRupee } from "../../utils/rideFormat";
 import { CONTACT_TYPES, FARE_STEP, cleanFare } from "../../utils/postRide";
 
 const s = RIDE_STRINGS.post;
-const CONTACT_ICONS = { mobile: Phone, email: EnvelopeSimple, instagram: InstagramLogo };
+const CONTACT_ICONS = { mobile: ControlPhone, email: ControlMail, instagram: ControlInstagram };
 const CONTACT_INPUT = {
   mobile: { type: "tel", inputMode: "tel", autoComplete: "tel" },
   email: { type: "email", inputMode: "email", autoComplete: "email" },
@@ -64,7 +72,7 @@ export function RideStep({ form, onChange, errors, typicalFare }) {
           input: {
             startAdornment: (
               <InputAdornment position="start">
-                <CarProfile size={20} weight="duotone" aria-hidden />
+                <CarProfile size={20} aria-hidden />
               </InputAdornment>
             ),
           },
@@ -88,7 +96,7 @@ export function RideStep({ form, onChange, errors, typicalFare }) {
           }}
         >
           <IconButton aria-label={s.fareLower} onClick={() => step(-FARE_STEP)} disabled={price <= 0} sx={{ width: 48, height: 48, border: `1px solid ${c.border}` }}>
-            <Minus size={20} aria-hidden />
+            <ControlMinus size={20} aria-hidden />
           </IconButton>
           <Box sx={{ flex: 1, display: "flex", alignItems: "baseline", justifyContent: "center", gap: 0.5, minWidth: 0 }}>
             <Box component="span" aria-hidden sx={{ fontSize: 26, fontWeight: 700, color: c.textMuted }}>
@@ -122,7 +130,7 @@ export function RideStep({ form, onChange, errors, typicalFare }) {
             />
           </Box>
           <IconButton aria-label={s.fareRaise} onClick={() => step(FARE_STEP)} sx={{ width: 48, height: 48, border: `1px solid ${c.border}` }}>
-            <Plus size={20} aria-hidden />
+            <PlusIcon size={20} aria-hidden />
           </IconButton>
         </Box>
         <Box id={`${POST_IDS.price}-hint`} sx={{ mt: 1, fontSize: 13, color: errors.price ? c.danger : c.textMuted, fontWeight: errors.price ? 600 : 500 }}>
@@ -130,7 +138,7 @@ export function RideStep({ form, onChange, errors, typicalFare }) {
         </Box>
         {typicalFare ? (
           <Box sx={{ mt: 1.5, display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap", p: 1.25, borderRadius: `${t.radius.md}px`, backgroundColor: c.driverSoft }}>
-            <Sparkle size={18} weight="fill" aria-hidden color={t.mode === "dark" ? c.driver : t.brand.yellowDeep} />
+            <ArtSparkle size={18} aria-hidden color={t.mode === "dark" ? c.driver : t.brand.yellowDeep} />
             <Box sx={{ flex: 1, minWidth: 160, fontSize: 13.5, fontWeight: 600, color: t.mode === "dark" ? c.text : t.brand.inkNavy }}>
               {s.fareTypical(formatRupee(typicalFare))}
             </Box>
@@ -207,7 +215,7 @@ export function ContactStep({ form, onChange, errors }) {
                             transition: "background-color 160ms ease, color 160ms ease",
                           }}
                         >
-                          <Icon size={17} weight={filled ? "fill" : "regular"} aria-hidden />
+                          <Icon size={18} aria-hidden />
                         </Box>
                       </InputAdornment>
                     ),

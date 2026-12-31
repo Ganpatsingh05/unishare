@@ -7,7 +7,7 @@ import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import IconButton from "@mui/material/IconButton";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowsLeftRight, Heart, ImageSquare, X } from "@phosphor-icons/react";
+import { ActionHeart, ActionSwap, ArtImage, ControlClose } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { formatRupee } from "@features/rides/utils/rideFormat";
 import { HOUSING_STRINGS } from "../../constants/housingStrings";
@@ -23,7 +23,7 @@ function Thumb({ room, size = 56, t }) {
     <Box component="img" src={room.photos[0]} alt="" loading="lazy" sx={{ width: size, height: size, borderRadius: `${t.radius.md}px`, objectFit: "cover", display: "block" }} />
   ) : (
     <Box sx={{ width: size, height: size, borderRadius: `${t.radius.md}px`, display: "grid", placeItems: "center", backgroundColor: t.color.surfaceInteractive, color: t.color.textMuted }}>
-      <ImageSquare size={22} weight="duotone" aria-hidden />
+      <ArtImage size={22} aria-hidden />
     </Box>
   );
 }
@@ -49,7 +49,7 @@ function Compare({ rooms, open, onClose, onRemove }) {
           {s.compareTitle}
         </Box>
         <IconButton aria-label={s.close} onClick={onClose} sx={{ width: 44, height: 44 }}>
-          <X size={20} aria-hidden />
+          <ControlClose size={20} aria-hidden />
         </IconButton>
       </Box>
       <Box sx={{ overflowX: "auto", px: { xs: 2, sm: 3 }, pb: 3, overscrollBehaviorX: "contain" }}>
@@ -64,7 +64,7 @@ function Compare({ rooms, open, onClose, onRemove }) {
                       {room.photos[0] ? <Box component="img" src={room.photos[0]} alt="" sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /> : null}
                     </Box>
                     <IconButton aria-label={s.remove(room.title)} onClick={() => onRemove(room.id)} size="small" sx={{ position: "absolute", top: 6, right: 6, backgroundColor: "rgba(8,18,32,0.6)", color: "#fff", "&:hover": { backgroundColor: "rgba(8,18,32,0.8)" } }}>
-                      <X size={14} weight="bold" aria-hidden />
+                      <ControlClose size={16} aria-hidden />
                     </IconButton>
                   </Box>
                   <Box sx={{ mt: 1, fontSize: 15, fontWeight: 700, lineHeight: 1.3 }}>{room.title}</Box>
@@ -124,7 +124,7 @@ export default function Shortlist({ rooms, onRemove, onClear }) {
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, minWidth: 0 }}>
         <Box sx={{ display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: `${t.radius.sm}px`, backgroundColor: t.brand.yellow, color: t.brand.inkNavy, flexShrink: 0 }}>
-          <Heart size={20} weight="fill" aria-hidden />
+          <ActionHeart size={20} aria-hidden />
         </Box>
         <Box>
           <Box component="h2" id="hs-shortlist-title" sx={{ m: 0, fontSize: 15.5, fontWeight: 760 }}>
@@ -140,8 +140,8 @@ export default function Shortlist({ rooms, onRemove, onClear }) {
               <Link href={`/housing/${room.id}`} aria-label={room.title}>
                 <Thumb room={room} t={t} />
               </Link>
-              <IconButton aria-label={s.remove(room.title)} onClick={() => onRemove(room.id)} size="small" sx={{ position: "absolute", top: -8, right: -8, width: 24, height: 24, backgroundColor: c.surface, border: `1px solid ${c.border}`, "&:hover": { backgroundColor: c.surfaceInteractive } }}>
-                <X size={12} weight="bold" aria-hidden />
+              <IconButton aria-label={s.remove(room.title)} onClick={() => onRemove(room.id)} size="small" sx={{ position: "absolute", top: -8, right: -8, width: 32, height: 32, backgroundColor: c.surface, border: `1px solid ${c.border}`, "&:hover": { backgroundColor: c.surfaceInteractive } }}>
+                <ControlClose size={16} aria-hidden />
               </IconButton>
             </Box>
           ))}
@@ -152,7 +152,7 @@ export default function Shortlist({ rooms, onRemove, onClear }) {
           <Button variant="text" onClick={onClear} sx={{ minHeight: 44 }}>
             {s.clear}
           </Button>
-          <Button variant="contained" onClick={() => setOpen(true)} disabled={rooms.length < 2} startIcon={<ArrowsLeftRight size={17} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>
+          <Button variant="contained" onClick={() => setOpen(true)} disabled={rooms.length < 2} startIcon={<ActionSwap size={18} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>
             {s.compare}
           </Button>
         </Box>

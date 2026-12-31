@@ -5,9 +5,7 @@ import Link from "next/link";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
-import { ArrowRightIcon as ArrowRight } from "@solar-icons/react/linear/arrow-right";
-import { CheckCircleIcon as CheckCircle } from "@solar-icons/react/bold-duotone/check-circle";
-import { Login2Icon as Login2 } from "@solar-icons/react/bold-duotone/login-2";
+import { ActionArrowRight, ActionSignIn, ArtCheckCircle } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { useAuth } from "@contexts/UniShareContext";
 import { lostFoundAPI } from "@lib/api/requests";
@@ -56,14 +54,14 @@ export default function ClaimForm({ item }) {
     return (
       <Box sx={box}>
         {heading}
-        <Button component={Link} href={href} variant="outlined" startIcon={<Login2 size={19} aria-hidden />} sx={{ mt: 1.25, minHeight: 44, borderRadius: `${t.radius.pill}px` }}>{s.signIn}</Button>
+        <Button component={Link} href={href} variant="outlined" startIcon={<ActionSignIn size={20} aria-hidden />} sx={{ mt: 1.25, minHeight: 44, borderRadius: `${t.radius.pill}px` }}>{s.signIn}</Button>
       </Box>
     );
   }
   if (state === "sent" || state === "already") {
     return (
       <Box role="status" sx={{ ...box, display: "flex", alignItems: "center", gap: 1.25, backgroundColor: c.successSoft, borderColor: "transparent" }}>
-        <CheckCircle size={26} color={c.success} aria-hidden />
+        <ArtCheckCircle size={26} color={c.success} aria-hidden />
         <Box sx={{ fontSize: 14.5, fontWeight: 700 }}>{state === "sent" ? s.sent : s.already}</Box>
       </Box>
     );
@@ -109,7 +107,7 @@ export default function ClaimForm({ item }) {
         <TextField label={s.proof} placeholder={s.proofHint} value={proof} onChange={(e) => setProof(e.target.value.slice(0, 1000))} size="small" sx={{ "& .MuiOutlinedInput-root": { borderRadius: `${t.radius.md}px` } }} />
       ) : null}
       {state === "failed" ? <Box role="alert" sx={{ fontSize: 13.5, fontWeight: 700, color: c.danger }}>{s.failed}</Box> : null}
-      <Button type="submit" variant="contained" disabled={state === "sending"} endIcon={<ArrowRight size={18} aria-hidden />} sx={{ alignSelf: "flex-start", minHeight: 44, px: 2.5, borderRadius: `${t.radius.pill}px` }}>
+      <Button type="submit" variant="contained" disabled={state === "sending"} endIcon={<ActionArrowRight size={18} aria-hidden />} sx={{ alignSelf: "flex-start", minHeight: 44, px: 2.5, borderRadius: `${t.radius.pill}px` }}>
         {state === "sending" ? s.sending : s.send}
       </Button>
     </Box>

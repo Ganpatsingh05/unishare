@@ -7,7 +7,17 @@ import Button from "@mui/material/Button";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import ButtonBase from "@mui/material/ButtonBase";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowRight, Camera, CalendarCheck, CurrencyInr, Handshake, MapPinArea, Plus, VideoCamera, ChatText } from "@phosphor-icons/react";
+import { PlusIcon } from "@components/ui/actionIcons";
+import {
+  ActionArrowRight,
+  ArtCalendarCheck,
+  ArtCamera,
+  ArtHandshake,
+  ArtIndianRupee,
+  ArtMapPinArea,
+  ArtMessageSquare,
+  ArtVideoCamera,
+} from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { formatRupee } from "@features/rides/utils/rideFormat";
 import Panel from "@features/rides/components/landing/primitives/Panel";
@@ -148,19 +158,19 @@ function AreaBoard({ areas, selected, onPick }) {
 function ListYourRoom() {
   const t = useRideTokens();
   const c = t.color;
-  const icons = [Camera, CurrencyInr, CalendarCheck];
+  const icons = [ArtCamera, ArtIndianRupee, ArtCalendarCheck];
   return (
     <Panel radius="xl" sx={{ overflow: "hidden", p: 0 }}>
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1.1fr 1fr" } }}>
         <Box sx={{ p: { xs: 3, md: 5 } }}>
-          <Eyebrow icon={Plus}>{s.list.eyebrow}</Eyebrow>
+          <Eyebrow icon={PlusIcon}>{s.list.eyebrow}</Eyebrow>
           <Box component="h2" id="hs-list-title" sx={{ m: 0, mt: 1, fontSize: { xs: 24, md: 32 }, fontWeight: 760, letterSpacing: "-0.02em" }}>
             {s.list.title}
           </Box>
           <Box component="p" sx={{ mt: 1.25, mb: 3, color: c.textSecondary, fontSize: 15.5, lineHeight: 1.55, maxWidth: 460 }}>
             {s.list.body}
           </Box>
-          <Button component={Link} href={ROUTES.post} variant="contained" size="large" endIcon={<ArrowRight size={18} aria-hidden />} sx={{ minHeight: 52, px: 3.5, borderRadius: `${t.radius.pill}px` }}>
+          <Button component={Link} href={ROUTES.post} variant="contained" size="large" endIcon={<ActionArrowRight size={18} aria-hidden />} sx={{ minHeight: 52, px: 3.5, borderRadius: `${t.radius.pill}px` }}>
             {s.list.cta}
           </Button>
         </Box>
@@ -170,7 +180,7 @@ function ListYourRoom() {
             return (
               <Box component="li" key={step} sx={{ display: "flex", alignItems: "center", gap: 1.5, p: 1.5, borderRadius: `${t.radius.md}px`, backgroundColor: c.surface, boxShadow: t.elevation[1] }}>
                 <Box sx={{ display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: `${t.radius.sm}px`, backgroundColor: t.brand.yellow, color: t.brand.inkNavy, flexShrink: 0 }}>
-                  <Icon size={20} weight="duotone" aria-hidden />
+                  <Icon size={20} aria-hidden />
                 </Box>
                 <Box sx={{ fontSize: 15, fontWeight: 700, color: c.text }}>
                   <Box component="span" sx={{ color: c.textMuted, mr: 0.75, fontVariantNumeric: "tabular-nums" }}>
@@ -190,7 +200,7 @@ function ListYourRoom() {
 function Safety() {
   const t = useRideTokens();
   const c = t.color;
-  const icons = [VideoCamera, Handshake, ChatText];
+  const icons = [ArtVideoCamera, ArtHandshake, ArtMessageSquare];
   return (
     <Box>
       <SectionTitle id="hs-safety-title" eyebrow={null} title={s.safety.title} />
@@ -200,7 +210,7 @@ function Safety() {
           return (
             <Box component="li" key={tip.title} sx={{ p: 2.5, borderRadius: `${t.radius.lg}px`, border: `1px solid ${c.border}`, backgroundColor: c.surface }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1, color: c.accentText }}>
-                <Icon size={22} weight="duotone" aria-hidden />
+                <Icon size={22} aria-hidden />
                 <Box component="h3" sx={{ m: 0, fontSize: 16, fontWeight: 750, color: c.text }}>
                   {tip.title}
                 </Box>
@@ -286,7 +296,7 @@ function LandingContent() {
           body={none ? s.empty.noneBody : s.empty.body}
           action={
             none ? (
-              <Button component={Link} href={ROUTES.post} variant="contained" startIcon={<Plus size={16} weight="bold" aria-hidden />} sx={{ minHeight: 44 }}>
+              <Button component={Link} href={ROUTES.post} variant="contained" startIcon={<PlusIcon size={16} aria-hidden />} sx={{ minHeight: 44 }}>
                 {s.list.cta}
               </Button>
             ) : (
@@ -328,7 +338,7 @@ function LandingContent() {
               {s.results.showMore}
             </Button>
           ) : null}
-          <Button component={Link} href={ROUTES.search} variant="text" endIcon={<ArrowRight size={16} aria-hidden />} sx={{ minHeight: 48 }}>
+          <Button component={Link} href={ROUTES.search} variant="text" endIcon={<ActionArrowRight size={16} aria-hidden />} sx={{ minHeight: 48 }}>
             {s.results.seeAll}
           </Button>
         </Box>
@@ -356,7 +366,7 @@ function LandingContent() {
               <SentenceSearch filters={filters} onChange={onFilters} areas={areas} budgets={budgets} matchCount={matches.length} ready={status === "ready"} />
             </Panel>
             <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mt: 2.5 }}>
-              <Button component={Link} href={ROUTES.post} variant="contained" startIcon={<Plus size={18} weight="bold" aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>
+              <Button component={Link} href={ROUTES.post} variant="contained" startIcon={<PlusIcon size={18} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>
                 {s.hero.list}
               </Button>
               <Button component={Link} href={ROUTES.search} variant="outlined" sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>
@@ -400,7 +410,7 @@ function LandingContent() {
 
       {areas.length > 1 ? (
         <Section labelledBy="hs-areas-title" sx={{ mt: { xs: 7, md: 10 } }}>
-          <SectionTitle id="hs-areas-title" eyebrow={s.areas.eyebrow} icon={MapPinArea} title={s.areas.title} />
+          <SectionTitle id="hs-areas-title" eyebrow={s.areas.eyebrow} icon={ArtMapPinArea} title={s.areas.title} />
           <AreaBoard
             areas={areas}
             selected={filters.area}

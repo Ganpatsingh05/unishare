@@ -4,13 +4,14 @@ import Box from "@mui/material/Box";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import { m, useReducedMotion } from "framer-motion";
-import { MagnifyingGlass, SteeringWheel } from "@phosphor-icons/react";
+import { ArtSteeringWheel } from "@components/ui/interfaceIcons";
+import { SearchIcon } from "@components/ui/navigationIcons";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../../constants/rideStrings";
 
 const OPTIONS = [
-  { value: "find", label: RIDE_STRINGS.hero.modeFind, Icon: MagnifyingGlass },
-  { value: "post", label: RIDE_STRINGS.hero.modePost, Icon: SteeringWheel },
+  { value: "find", label: RIDE_STRINGS.hero.modeFind, Icon: SearchIcon },
+  { value: "post", label: RIDE_STRINGS.hero.modePost, Icon: ArtSteeringWheel },
 ];
 
 /**
@@ -98,7 +99,7 @@ export default function ModeSwitch({ value, onChange }) {
               component="span"
               sx={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 1, minWidth: 0 }}
             >
-              <Icon size={18} weight="regular" aria-hidden />
+              <Icon style={{ flexShrink: 0 }} size={18} aria-hidden />
               <Box component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {label}
               </Box>

@@ -4,7 +4,13 @@ import Link from "next/link";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import { m } from "framer-motion";
-import { CheckCircle, Clock, HourglassMedium, Prohibit, XCircle } from "@phosphor-icons/react";
+import {
+  ArtClock,
+  ArtHourglass,
+  ControlCheckCircle,
+  ControlProhibit,
+  ControlXCircle,
+} from "@components/ui/interfaceIcons";
 import { useRideTokens } from "../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../constants/rideStrings";
 import { formatRideDay, formatRideTime, formatRupee } from "../../utils/rideFormat";
@@ -13,7 +19,7 @@ import PersonAvatar from "../landing/primitives/PersonAvatar";
 import RouteLine from "../landing/primitives/RouteLine";
 
 const s = RIDE_STRINGS.my.joining;
-const STATUS_ICONS = { pending: HourglassMedium, confirmed: CheckCircle, declined: XCircle, cancelled: Prohibit };
+const STATUS_ICONS = { pending: ArtHourglass, confirmed: ControlCheckCircle, declined: ControlXCircle, cancelled: ControlProhibit };
 
 /** Status pill: icon, colour and word, so it never relies on colour alone. */
 export function StatusPill({ status }) {
@@ -25,10 +31,10 @@ export function StatusPill({ status }) {
     declined: { bg: c.dangerSoft, fg: c.danger },
     cancelled: { bg: c.surfaceInteractive, fg: c.textOnInset },
   }[status] || { bg: c.surfaceInteractive, fg: c.textOnInset };
-  const Icon = STATUS_ICONS[status] || HourglassMedium;
+  const Icon = STATUS_ICONS[status] || ArtHourglass;
   return (
     <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.6, minHeight: 28, px: 1.25, borderRadius: `${t.radius.pill}px`, backgroundColor: tone.bg, color: tone.fg, fontSize: 13, fontWeight: 760, whiteSpace: "nowrap" }}>
-      <Icon size={15} weight="fill" aria-hidden />
+      <Icon size={16} aria-hidden />
       {s.status[status] || status}
     </Box>
   );
@@ -64,7 +70,7 @@ export default function SentRequestCard({ request, bucket, onCancel }) {
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
           <StatusPill status={request.status} />
           <Box sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: 13.5, fontWeight: 650, color: c.textSecondary }}>
-            <Clock size={15} aria-hidden />
+            <ArtClock size={16} aria-hidden />
             {day}, {time}
           </Box>
         </Box>

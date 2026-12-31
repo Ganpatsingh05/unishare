@@ -105,7 +105,8 @@ export const registerWithEmail = async (userData) => {
         lastName: userData.lastName,
         email: userData.email,
         password: userData.password,
-        university: userData.university || ''
+        university: userData.university || '',
+        gender: userData.gender || undefined
       })
     });
     

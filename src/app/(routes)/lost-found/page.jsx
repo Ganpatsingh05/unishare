@@ -10,7 +10,9 @@ export const metadata = {
 export default function LostFoundHubPage() {
   return (
     <div className="flex flex-col">
-      <LostFoundLanding />
+      <div className="feature-page-body feature-page-content">
+        <LostFoundLanding />
+      </div>
       <SmallFooter />
     </div>
   );

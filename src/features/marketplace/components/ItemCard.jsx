@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Box from "@mui/material/Box";
 import { m } from "framer-motion";
-import { MapPointIcon as MapPoint } from "@solar-icons/react/bold-duotone/map-point";
+import { ArtMapPin } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { MARKET_STRINGS } from "../constants/marketStrings";
 import { ageText, rupees } from "../utils/itemModel";
@@ -63,7 +63,7 @@ export default function ItemCard({ item, highlight }) {
         </Box>
         <Box sx={{ mt: "auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1, fontSize: 13, color: c.textSecondary }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, minWidth: 0 }}>
-            <MapPoint size={16} aria-hidden style={{ flexShrink: 0 }} />
+            <ArtMapPin size={16} aria-hidden style={{ flexShrink: 0 }} />
             <Box component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.location || "—"}</Box>
           </Box>
           <Box component="span" sx={{ flexShrink: 0, color: c.textMuted, fontWeight: 650 }}>{ageText(item.createdAt, s.when)}</Box>

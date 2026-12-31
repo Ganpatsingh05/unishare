@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle, XCircle, Info, AlertTriangle, X } from "lucide-react";
+import { ArtAlertTriangle, ArtCheckCircle, ArtInfo, ArtXCircle, ControlClose } from "@components/ui/interfaceIcons";
 
 const MessageNotification = () => {
   const [messages, setMessages] = useState([]);
@@ -34,13 +34,13 @@ const MessageNotification = () => {
   const getIcon = (type) => {
     switch (type) {
       case 'success':
-        return <CheckCircle className="w-5 h-5" />;
+        return <ArtCheckCircle className="w-5 h-5" />;
       case 'error':
-        return <XCircle className="w-5 h-5" />;
+        return <ArtXCircle className="w-5 h-5" />;
       case 'warning':
-        return <AlertTriangle className="w-5 h-5" />;
+        return <ArtAlertTriangle className="w-5 h-5" />;
       default:
-        return <Info className="w-5 h-5" />;
+        return <ArtInfo className="w-5 h-5" />;
     }
   };
 
@@ -83,7 +83,7 @@ const MessageNotification = () => {
               className="flex-shrink-0 p-1 hover:bg-black/10 dark:hover:bg-white/10 rounded transition-colors"
               aria-label="Dismiss message"
             >
-              <X className="w-4 h-4" />
+              <ControlClose className="w-4 h-4" />
             </button>
           </motion.div>
         ))}

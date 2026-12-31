@@ -1,4 +1,5 @@
 .book {
+  zoom: .9;
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -296,10 +297,12 @@
   .book { max-width: 510px; }
   .index { padding: 18px 4% 21px; }
 
-  .stack .page { padding: 23px 5% 39px; }
+  .stack .page { padding: 23px 5% 48px; }
   .print { margin-block: 20px 17px; height: clamp(120px, 36vw, 170px); border-width: 6px 6px 11px; }
   .print::after { height: 21px; top: -16px; }
-  .page h3 { font-size: 21px; }
+  /* Reserve two heading lines and three body lines across service changes. */
+  .page h3 { font-size: 21px; min-height: 2lh; }
+  .page p { font-size: 14px; min-height: 3lh; }
   .star { width: 34px; }
 }
 @media (max-width: 369px) {
@@ -371,12 +374,13 @@
   }
   .stack .actions a + a { background: var(--h-faint); }
   .stack .actions svg { display: none; }
-  .page p { font-size: 14px; }
   .poster svg { height: 75%; }
 }
 @media (max-width: 350px) {
   .picker { gap: 3px; }
   .picker select { font-size: 14px; padding-inline: 4px 20px; }
-  .picker label svg { right: 5px; width: 14px; }
+  .picker label svg { right: 5px; width: 16px; height: 16px; }
   .index h2 { font-size: 22px; }
+  .page h3 { font-size: 19px; }
+  .page > div:first-child { letter-spacing: .08em; }
 }

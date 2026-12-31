@@ -57,7 +57,7 @@ export const SLIDES = [
     chip: "One fare, split four ways",
     lines: ["Share the ride.", "Split the fare."],
     body: "Find students heading your way, split the cost and get there together.",
-    primary: { label: "Find a ride", href: "/share-ride/findride" },
+    primary: { label: "Explore rides", href: "/share-ride" },
     secondary: { label: "Offer a ride", href: "/share-ride/postride" },
   },
   {
@@ -169,13 +169,6 @@ export const TICKER = [
 
 /** What the hero's search pill suggests, one after another. */
 export const SEARCH_HINTS = ["a ride home this Friday", "a room near campus", "a second-hand calculator", "a pass for fest night", "notes for my exams"];
-
-/** How a share happens, start to finish. `art` names the Lottie in homeLottie. */
-export const STEPS = [
-  { art: "signin", tint: "#1565D8", title: "Sign in", body: "Use Google or your email. There's no app to download; UniShare runs in your browser." },
-  { art: "pin", tint: "#FFD24C", title: "Post or ask", body: "List a ride, room, item or ticket in about a minute, or send a request on someone else's." },
-  { art: "meet", tint: "#E5097F", title: "Shake on it", body: "They accept, you both see it in My activity, and you meet on campus. Payment stays between you." },
-];
 
 /** A week of campus life, Monday first; each day leans on one feature. */
 export const WEEK = [

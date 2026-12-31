@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Box from "@mui/material/Box";
 import Fab from "@mui/material/Fab";
-import { Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@components/ui/actionIcons";
 import { useRideTokens } from "../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../constants/rideStrings";
 import useHideOnScroll from "../../hooks/useHideOnScroll";
@@ -49,7 +49,7 @@ export default function PostRideFab({ href, suppressed }) {
           aria-hidden={hidden || undefined}
           sx={{ minHeight: 52 }}
         >
-          <Plus size={20} weight="bold" aria-hidden />
+          <PlusIcon size={20} aria-hidden />
           {RIDE_STRINGS.fab.post}
         </Fab>
       </Box>

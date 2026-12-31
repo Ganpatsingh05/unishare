@@ -4,12 +4,20 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
+import { useRideLoginHref } from "@features/rides/hooks/useRideLoginHref";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Bell, ChevronRight, LogOut, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { LogoutIcon, MenuIcon, DarkModeIcon, LightModeIcon } from "@components/ui/actionIcons";
+import {
+  ActionArrowRight,
+  ControlArrowLeft,
+  ControlChevronRight,
+  ControlClose,
+} from "@components/ui/interfaceIcons";
+import { SearchIcon, NotificationsIcon } from "@components/ui/navigationIcons";
 import { useNotifications, useUI } from "@contexts/UniShareContext";
 import { ACCOUNT_LINKS, FEATURES, HELP_LINKS, isCurrent } from "./navConfig";
-import { GLASS, HeaderAvatar, RING, Wordmark, headerVars, useScrollLock } from "./headerKit";
+import { HeaderAvatar, RING, Wordmark, headerVars, useScrollLock } from "./headerKit";
 import ThemeButton from "./ThemeButton";
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -18,8 +26,8 @@ const EASE = [0.22, 1, 0.36, 1];
 function ThemeSwitch() {
   const { darkMode, setDarkMode } = useUI();
   const options = [
-    { value: false, label: "Light", icon: Sun },
-    { value: true, label: "Dark", icon: Moon },
+    { value: false, label: "Light", icon: LightModeIcon },
+    { value: true, label: "Dark", icon: DarkModeIcon },
   ];
   return (
     <div role="radiogroup" aria-label="Theme" className="grid grid-cols-2 gap-1 rounded-[16px] bg-[var(--hd-hover)] p-1">
@@ -35,7 +43,7 @@ function ThemeSwitch() {
             onClick={() => !on && setDarkMode(o.value)}
             className={`flex h-11 items-center justify-center gap-2 rounded-[12px] text-[14.5px] font-semibold transition-colors ${on ? "bg-[var(--hd-panel)] text-[var(--hd-text)] shadow-sm" : "text-[var(--hd-muted)]"} ${RING}`}
           >
-            <Icon size={17} aria-hidden />
+            <Icon size={18} aria-hidden />
             {o.label}
           </button>
         );
@@ -52,6 +60,7 @@ function ThemeSwitch() {
 function MenuSheet({ open, onClose, me, onSignOut }) {
   const { darkMode } = useUI();
   const pathname = usePathname();
+  const loginHref = useRideLoginHref(pathname);
   const reduce = useReducedMotion();
   const closeRef = useRef(null);
   useScrollLock(open);
@@ -102,8 +111,8 @@ function MenuSheet({ open, onClose, me, onSignOut }) {
             <div className="flex shrink-0 items-center justify-between px-5 pb-1 pt-2.5">
               <span aria-hidden className="absolute left-1/2 top-2 h-1.5 w-11 -translate-x-1/2 rounded-full bg-[var(--hd-border)]" style={{ backgroundColor: "var(--hd-muted)", opacity: 0.35 }} />
               <span className="pt-4 text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--hd-muted)]">Menu</span>
-              <button ref={closeRef} type="button" onClick={onClose} aria-label="Close menu" className={`mt-3 grid h-10 w-10 place-items-center rounded-full bg-[var(--hd-hover)] ${RING}`}>
-                <X size={19} aria-hidden />
+              <button ref={closeRef} type="button" onClick={onClose} aria-label="Close menu" className={`mt-3 grid size-11 place-items-center rounded-full bg-[var(--hd-hover)] ${RING}`}>
+                <ControlClose size={20} aria-hidden />
               </button>
             </div>
 
@@ -118,16 +127,16 @@ function MenuSheet({ open, onClose, me, onSignOut }) {
                   </span>
                   <span className="flex shrink-0 items-center gap-0.5 text-[13.5px] font-semibold text-[var(--hd-accent)]">
                     View
-                    <ChevronRight size={16} aria-hidden />
+                    <ControlChevronRight size={16} aria-hidden />
                   </span>
                 </Link>
               ) : (
                 <div className="mt-2 rounded-[20px] border border-[var(--hd-border)] p-4">
                   <div className="text-[16px] font-bold">Sign in to UniShare</div>
                   <div className="mt-0.5 text-[14px] text-[var(--hd-muted)]">Post rides, rooms and more, and keep track of it all.</div>
-                  <Link href="/login" onClick={onClose} className={`mt-3 flex h-11 items-center justify-center gap-1.5 rounded-full bg-[var(--hd-accent)] text-[15px] font-bold text-[var(--hd-on-accent)] ${RING}`}>
+                  <Link href={loginHref} onClick={onClose} className={`mt-3 flex h-11 items-center justify-center gap-1.5 rounded-full bg-[var(--hd-accent)] text-[15px] font-bold text-[var(--hd-on-accent)] ${RING}`}>
                     Sign in
-                    <ArrowRight size={17} aria-hidden />
+                    <ActionArrowRight size={18} aria-hidden />
                   </Link>
                 </div>
               )}
@@ -150,9 +159,9 @@ function MenuSheet({ open, onClose, me, onSignOut }) {
                         href={f.href}
                         onClick={onClose}
                         aria-current={here ? "page" : undefined}
-                        className={`flex flex-col items-center gap-1.5 rounded-[16px] px-1 py-2.5 text-center transition-colors active:bg-[var(--hd-hover)] ${here ? "bg-[var(--hd-hover)]" : ""} ${RING}`}
+                        className={`flex h-full flex-col items-center gap-1.5 rounded-[16px] px-1 py-2.5 text-center transition-colors active:bg-[var(--hd-hover)] ${here ? "bg-[var(--hd-hover)]" : ""} ${RING}`}
                       >
-                        <span className="grid h-12 w-12 place-items-center rounded-[15px]" style={{ color: ink, backgroundColor: `${ink}${darkMode ? "26" : "1A"}` }}>
+                        <span className="grid size-11 shrink-0 place-items-center rounded-[13px]" style={{ color: ink, backgroundColor: `${ink}${darkMode ? "26" : "1A"}` }}>
                           <Icon size={22} aria-hidden />
                         </span>
                         <span className="line-clamp-2 w-full break-words text-[12.5px] font-semibold leading-[1.2]">{f.short || f.label}</span>
@@ -169,9 +178,9 @@ function MenuSheet({ open, onClose, me, onSignOut }) {
                   return (
                     <li key={l.href} className={i ? "border-t border-[var(--hd-border)]" : undefined}>
                       <Link href={l.href} onClick={onClose} className={`flex min-h-[52px] items-center gap-3 px-4 text-[15px] font-semibold active:bg-[var(--hd-hover)] ${RING}`}>
-                        <Icon size={19} className="text-[var(--hd-muted)]" aria-hidden />
+                        <Icon size={20} className="text-[var(--hd-muted)]" aria-hidden />
                         <span className="flex-1">{l.label}</span>
-                        <ChevronRight size={17} className="text-[var(--hd-muted)]" aria-hidden />
+                        <ControlChevronRight size={18} className="text-[var(--hd-muted)]" aria-hidden />
                       </Link>
                     </li>
                   );
@@ -183,7 +192,7 @@ function MenuSheet({ open, onClose, me, onSignOut }) {
 
               {me.signedIn ? (
                 <button type="button" onClick={onSignOut} className={`mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-[16px] border border-[var(--hd-border)] text-[15px] font-bold text-[var(--hd-danger)] active:bg-[var(--hd-hover)] ${RING}`}>
-                  <LogOut size={18} aria-hidden />
+                  <LogoutIcon size={18} aria-hidden />
                   Sign out
                 </button>
               ) : null}
@@ -196,10 +205,7 @@ function MenuSheet({ open, onClose, me, onSignOut }) {
   );
 }
 
-/**
- * The phone header: back (or the logo on home), the wordmark in the middle,
- * then search, notifications and your avatar, which opens the menu sheet.
- */
+/** Shared phone header with a home link and page-level controls. */
 export default function MobileBar({ dark, me, onSearch, onBell, onSignOut, fixed = true }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -213,47 +219,42 @@ export default function MobileBar({ dark, me, onSearch, onBell, onSignOut, fixed
     if (window.history.length > 1) router.back();
     else router.push("/");
   };
-  const iconBtn = `relative grid h-10 w-10 shrink-0 place-items-center rounded-full text-[var(--hd-text)] transition-colors active:bg-[var(--hd-hover)] ${RING}`;
+  const iconBtn = `relative grid size-[44px] shrink-0 place-items-center rounded-full transition-colors hover:bg-[var(--hd-hover)] active:bg-[var(--hd-hover)] ${RING}`;
 
   return (
-    <div className={`${fixed ? "fixed inset-x-0 top-2 z-[70]" : "relative"} px-3 md:hidden`}>
-      <div
-        className="relative flex h-14 items-center justify-between rounded-[18px] px-1.5 text-[var(--hd-text)]"
-        style={GLASS}
-      >
-        {home ? (
-          <span className="grid h-10 w-10 place-items-center">
-            <Image src="/images/logos/logounishare1.png" alt="" width={30} height={30} priority className="h-[30px] w-[30px] object-contain" />
-          </span>
-        ) : (
-          <button type="button" onClick={goBack} aria-label="Go back" className={iconBtn}>
-            <ArrowLeft size={21} aria-hidden />
-          </button>
-        )}
+    <div className={`${fixed ? "fixed inset-x-0 top-2 z-[70]" : "relative"} px-2 md:hidden`}>
+      <div className="mx-auto flex h-14 max-w-[540px] items-center justify-between gap-1 rounded-[18px] border border-[var(--hd-border)] bg-[var(--hd-panel)] px-1 text-[var(--hd-text)] shadow-[0_8px_24px_-16px_rgba(18,35,58,0.5)] min-[380px]:px-2">
+        <div className="flex min-w-0 items-center">
+          {!home && (
+            <button type="button" onClick={goBack} aria-label="Go back" className={iconBtn}>
+              <ControlArrowLeft size={20} aria-hidden />
+            </button>
+          )}
+          <Link href="/" aria-label="UniShare home" className={`flex h-[44px] shrink-0 items-center gap-1.5 rounded-xl ${home ? "pl-1.5" : ""} ${RING}`}>
+            <Image src="/images/logos/logounishare1.png" alt="" width={28} height={28} priority className="size-7 shrink-0 object-contain" />
+            <Wordmark dark={dark} className="text-[17px] min-[380px]:text-[19px]" />
+          </Link>
+        </div>
 
-        <Link href="/" aria-label="UniShare home" className={`absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-[12px] px-1.5 py-1 ${RING}`}>
-          <Wordmark dark={dark} className="text-[19px]" />
-        </Link>
-
-        <div className="flex items-center">
+        <div className="flex shrink-0 items-center">
           <button type="button" onClick={onSearch} aria-label="Search UniShare" className={iconBtn}>
-            <Search size={20} aria-hidden />
+            <SearchIcon size={22} aria-hidden />
           </button>
           {me.signedIn ? (
             <>
               <button type="button" onClick={onBell} aria-label={hasUnread ? "Notifications, you have unread ones" : "Notifications"} className={iconBtn}>
-                <Bell size={20} aria-hidden />
-                {hasUnread ? <span aria-hidden className="absolute right-[9px] top-[9px] h-2.5 w-2.5 rounded-full border-2 border-[var(--hd-panel)] bg-[#EF4444]" /> : null}
+                <NotificationsIcon size={22} aria-hidden />
+                {hasUnread ? <span aria-hidden className="absolute right-[9px] top-[10px] h-2.5 w-2.5 rounded-full border-2 border-[var(--hd-panel)] bg-[#EF4444]" /> : null}
               </button>
-              <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-haspopup="dialog" aria-expanded={menuOpen} className={`ml-0.5 grid place-items-center rounded-full p-[2px] ${RING}`} style={{ boxShadow: "0 0 0 2px var(--hd-border)" }}>
-                <HeaderAvatar me={me} size={34} />
+              <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-haspopup="dialog" aria-expanded={menuOpen} className={iconBtn}>
+                <HeaderAvatar me={me} size={28} />
               </button>
             </>
           ) : (
             <>
-              <ThemeButton />
+              <div className="hidden min-[380px]:block"><ThemeButton size={44} /></div>
               <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-haspopup="dialog" aria-expanded={menuOpen} className={iconBtn}>
-                <Menu size={21} aria-hidden />
+                <MenuIcon size={22} aria-hidden />
               </button>
             </>
           )}

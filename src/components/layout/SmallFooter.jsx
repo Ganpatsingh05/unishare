@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useUI } from '@contexts/UniShareContext';
+import { Wordmark } from './header/headerKit';
 
 
 export default function SmallFooter() {
@@ -15,21 +16,17 @@ export default function SmallFooter() {
           <span className={`text-base font-medium ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
             Powered by
           </span>
-          <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+          <Link href="/" aria-label="UniShare home" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <div className="w-7 h-7 relative">
               <Image
                 src="/images/logos/logounishare1.png"
-                alt="UniShare"
+                alt=""
                 width={28}
                 height={28}
                 className="w-full h-full object-contain"
               />
             </div>
-            {/* Same treatment as the header: on light pages "Uni" gets a navy edge so it reads. */}
-            <span className="font-extrabold text-xl tracking-[-0.02em]">
-              <span style={darkMode ? { color: '#FFD24C' } : { color: '#FFD24C', WebkitTextStroke: '0.07em #12233A', paintOrder: 'stroke fill' }}>Uni</span>
-              <span style={{ color: darkMode ? '#3CC3F2' : '#1565D8' }}>Share</span>
-            </span>
+            <Wordmark dark={darkMode} className="text-[21px]" />
           </Link>
         </div>
       </div>

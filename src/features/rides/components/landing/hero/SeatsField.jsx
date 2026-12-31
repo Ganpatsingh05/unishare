@@ -4,7 +4,8 @@ import InputNumber from "antd/es/input-number";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import { AnimatePresence, m } from "framer-motion";
-import { Minus, Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@components/ui/actionIcons";
+import { ControlMinus } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../../constants/rideStrings";
 import { SEAT_LIMITS } from "../../../constants/ridePlaces";
@@ -70,7 +71,7 @@ export default function SeatsField({ mode, value, onChange, layout = "cell", id 
         controls={id}
         t={t}
       >
-        <Minus size={18} weight="regular" aria-hidden />
+        <ControlMinus size={18} aria-hidden />
       </StepButton>
       <Box
         sx={{
@@ -115,7 +116,7 @@ export default function SeatsField({ mode, value, onChange, layout = "cell", id 
         controls={id}
         t={t}
       >
-        <Plus size={18} weight="regular" aria-hidden />
+        <PlusIcon size={18} aria-hidden />
       </StepButton>
     </Box>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import Box from "@mui/material/Box";
-import { ArrowRight } from "lucide-react";
+import { ActionArrowRight } from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import Panel from "@features/rides/components/landing/primitives/Panel";
 import { featureByKey } from "@components/layout/header/navConfig";
@@ -61,7 +61,7 @@ function MissionContent() {
                     </Box>
                   </Box>
                   <Box aria-hidden sx={{ display: { xs: "none", md: "grid" }, placeItems: "center", color: accent }}>
-                    <ArrowRight size={20} />
+                    <ActionArrowRight size={20} />
                   </Box>
                   <Box component="p" sx={{ m: 0, pl: { xs: "50px", md: 0 }, fontSize: 16, lineHeight: 1.45, fontWeight: 750, color: c.text }}>
                     <Box component="span" sx={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>With UniShare: </Box>

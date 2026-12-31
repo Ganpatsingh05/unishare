@@ -10,7 +10,9 @@ export default async function ItemPage({ params }) {
   const { itemId } = await params;
   return (
     <div className="flex flex-col">
-      <ItemDetail itemId={itemId} />
+      <div className="feature-page-body feature-page-content">
+        <ItemDetail itemId={itemId} />
+      </div>
       <SmallFooter />
     </div>
   );

@@ -6,7 +6,8 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import InputBase from "@mui/material/InputBase";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown, ShieldCheck, UserRound } from "lucide-react";
+import { SearchIcon } from "@components/ui/navigationIcons";
+import { ArtShieldCheck, ArtUser, ControlArrowRight, ControlChevronDown } from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import Panel from "@features/rides/components/landing/primitives/Panel";
 import StateBlock from "@features/rides/components/landing/primitives/StateBlock";
@@ -17,8 +18,8 @@ import { HELP_TOPICS, searchHelp } from "./helpTopics";
 function topicLook(key, t) {
   const dark = t.mode === "dark";
   if (featureByKey[key]) return { Icon: featureByKey[key].icon, ink: featureByKey[key].ink[dark ? 1 : 0] };
-  if (key === "start") return { Icon: UserRound, ink: dark ? t.brand.skyBright : t.brand.actionBlue };
-  return { Icon: ShieldCheck, ink: dark ? "#6EE7B7" : "#047857" };
+  if (key === "start") return { Icon: ArtUser, ink: dark ? t.brand.skyBright : t.brand.actionBlue };
+  return { Icon: ArtShieldCheck, ink: dark ? "#6EE7B7" : "#047857" };
 }
 
 /** One question that opens to its answer, steps and a link to the right page. */
@@ -39,7 +40,7 @@ function Article({ article, open, onToggle, topicLabel, t }) {
           <Box component="span" sx={{ fontSize: 16, fontWeight: 750, color: c.text, lineHeight: 1.35 }}>{article.q}</Box>
         </Box>
         <Box component="span" aria-hidden sx={{ display: "inline-flex", color: c.textMuted, transition: "transform 200ms ease", transform: open ? "rotate(180deg)" : "none", flexShrink: 0 }}>
-          <ChevronDown size={20} />
+          <ControlChevronDown size={20} />
         </Box>
       </ButtonBase>
       <AnimatePresence initial={false}>
@@ -64,7 +65,7 @@ function Article({ article, open, onToggle, topicLabel, t }) {
                 >
                   {article.link.label}
                   <Box component="span" className="go" sx={{ display: "inline-flex", transition: "transform 150ms ease" }}>
-                    <ArrowRight size={16} aria-hidden />
+                    <ControlArrowRight size={16} aria-hidden />
                   </Box>
                 </Box>
               ) : null}
@@ -135,7 +136,7 @@ function HelpContent() {
       {/* Search. */}
       <Box sx={{ mt: 3, maxWidth: 640, display: "flex", alignItems: "center", gap: 1.5, px: 2, minHeight: 58, borderRadius: "18px", border: `1.5px solid ${c.border}`, backgroundColor: c.surface, boxShadow: t.elevation[1], "&:focus-within": { borderColor: c.action, boxShadow: `0 0 0 4px ${c.actionSoft}` } }}>
         <Box component="span" aria-hidden sx={{ display: "inline-flex", color: c.textMuted }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <SearchIcon size={20} aria-hidden />
         </Box>
         <InputBase
           inputRef={inputRef}
@@ -234,7 +235,7 @@ function HelpContent() {
               <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1, fontSize: 16, fontWeight: 800 }}>
                 {x.label}
                 <Box component="span" className="go" sx={{ display: "inline-flex", color: t.brand.yellow, transition: "transform 150ms ease" }}>
-                  <ArrowRight size={18} aria-hidden />
+                  <ControlArrowRight size={18} aria-hidden />
                 </Box>
               </Box>
               <Box sx={{ mt: 0.5, fontSize: 13.5, color: "rgba(255,255,255,0.75)", lineHeight: 1.45 }}>{x.sub}</Box>

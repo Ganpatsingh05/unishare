@@ -63,6 +63,15 @@ export default function RideThemeBridge({ children }) {
                       position: "relative",
                       // Phones keep full size so text and touch targets stay large.
                       zoom: { xs: 1, sm: tokens.layout.pageZoom },
+                      // Preserve inline icon sizes inside the scaled page layout.
+                      [muiTheme.breakpoints.up("sm")]: {
+                        "& svg[stroke='currentColor']:is([width='14'], [width='16'])": {
+                          minWidth: 17, minHeight: 17,
+                        },
+                        "& .MuiIconButton-root, & .MuiButton-startIcon, & .MuiButton-endIcon": {
+                          "& svg[stroke='currentColor']": { minWidth: 21, minHeight: 21 },
+                        },
+                      },
                     }}
                   >
                     {children}

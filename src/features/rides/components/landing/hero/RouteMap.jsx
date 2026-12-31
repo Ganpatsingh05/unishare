@@ -7,7 +7,13 @@ import Box from "@mui/material/Box";
 import { keyframes } from "@mui/material/styles";
 import IconButton from "@mui/material/IconButton";
 import { useReducedMotion } from "framer-motion";
-import { CircleNotch, Minus, NavigationArrow, Plus, WarningCircle } from "@phosphor-icons/react";
+import { PlusIcon } from "@components/ui/actionIcons";
+import {
+  ArtNavigationArrow,
+  ControlLoader,
+  ControlMinus,
+  ControlWarningCircle,
+} from "@components/ui/interfaceIcons";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../../constants/rideStrings";
 import { CAMPUS_ORIGIN } from "../../../constants/ridePlaces";
@@ -219,6 +225,7 @@ export default function RouteMap({ preview, origin, destination, route, routeSta
   const fitKeyRef = useRef("");
   const [mapType, setMapType] = useState("map");
   const [tilesReady, setTilesReady] = useState(false);
+  const [tilesUnavailable, setTilesUnavailable] = useState(false);
 
   // Create the map once per layout.
   useEffect(() => {
@@ -265,12 +272,15 @@ export default function RouteMap({ preview, origin, destination, route, routeSta
     const options = { maxNativeZoom: config.maxNativeZoom, maxZoom: 19, opacity: first ? 1 : 0 };
     const layer = L.tileLayer(config[t.mode], { ...options, attribution: config.attribution });
     const labels = L.tileLayer(config.labels[t.mode], { ...options, pane: LABEL_PANE });
-    layer.addTo(map);
-    labels.addTo(map);
-    layer.bringToBack();
 
     let revealed = false;
     let fallback;
+    let hasTile = false;
+    const onTile = () => {
+      hasTile = true;
+      setTilesUnavailable(false);
+      setTilesReady(true);
+    };
     const reveal = () => {
       if (revealed || !mapRef.current) return;
       revealed = true;
@@ -278,17 +288,24 @@ export default function RouteMap({ preview, origin, destination, route, routeSta
       labels.setOpacity(1);
       shown?.forEach((old) => map.removeLayer(old));
       baseRef.current = [layer, labels];
-      setTilesReady(true);
+      if (first && !hasTile) setTilesUnavailable(true);
     };
+    layer.on("tileload", onTile);
     layer.once("load", reveal);
+    layer.addTo(map);
+    labels.addTo(map);
+    layer.bringToBack();
     if (first) {
       baseRef.current = [layer, labels];
+      fallback = setTimeout(() => { if (!hasTile) setTilesUnavailable(true); }, 5000);
     } else {
       // Slow networks: swap anyway rather than keep the wrong theme.
       fallback = setTimeout(reveal, 2500);
     }
     return () => {
       clearTimeout(fallback);
+      layer.off("tileload", onTile);
+      layer.off("load", reveal);
       // A newer switch arrived before this one finished: drop the half-loaded set.
       if (!revealed && !first && mapRef.current) {
         map.removeLayer(layer);
@@ -362,9 +379,9 @@ export default function RouteMap({ preview, origin, destination, route, routeSta
 
   const label = s.mapLabel(originPlace?.label || s.fromFallback, destPlace?.label || "", mapType === "satellite");
   const summary = useMemo(() => {
-    const spin = <CircleNotch size={16} aria-hidden />;
-    const warn = <WarningCircle size={16} weight="fill" aria-hidden />;
-    const nav = <NavigationArrow size={16} weight="fill" aria-hidden />;
+    const spin = <ControlLoader size={16} aria-hidden />;
+    const warn = <ControlWarningCircle size={16} aria-hidden />;
+    const nav = <ArtNavigationArrow style={{ flexShrink: 0 }} size={16} aria-hidden />;
     if (destination.status === "checking") return { icon: spin, text: s.checking(toText.trim()) };
     if (destination.status === "notfound") return { tone: "warn", icon: warn, text: s.notFound(toText.trim()) };
     if (destination.status === "error") return { tone: "warn", icon: warn, text: s.lookupFailed };
@@ -427,7 +444,7 @@ export default function RouteMap({ preview, origin, destination, route, routeSta
 
       {!tilesReady ? (
         <Box
-          aria-hidden
+          role="status"
           sx={{
             position: "absolute",
             inset: 0,
@@ -440,7 +457,9 @@ export default function RouteMap({ preview, origin, destination, route, routeSta
             zIndex: 500,
           }}
         >
-          {s.loadingMap}
+          <Box component="span" sx={{ px: 2.5, maxWidth: 310, textAlign: "center" }}>
+            {tilesUnavailable ? s.mapUnavailable : s.loadingMap}
+          </Box>
         </Box>
       ) : null}
 
@@ -529,11 +548,11 @@ export default function RouteMap({ preview, origin, destination, route, routeSta
         }}
       >
         <IconButton aria-label={s.zoomIn} onClick={() => zoomBy(1)} sx={{ borderRadius: 0 }}>
-          <Plus size={18} aria-hidden />
+          <PlusIcon size={18} aria-hidden />
         </IconButton>
         <Box aria-hidden sx={{ height: "1px", backgroundColor: t.color.border }} />
         <IconButton aria-label={s.zoomOut} onClick={() => zoomBy(-1)} sx={{ borderRadius: 0 }}>
-          <Minus size={18} aria-hidden />
+          <ControlMinus size={18} aria-hidden />
         </IconButton>
       </Box>
     </Box>

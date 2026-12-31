@@ -1,0 +1,217 @@
+.section {
+  width: 100%;
+  max-width: 1190px;
+  margin-inline: auto;
+  padding-inline: 12px;
+  color: var(--h-text);
+}
+
+.panel {
+  --yellow: #ffd24c;
+  --navy: #12233a;
+  --pad: clamp(20px, 5vw, 48px);
+  display: grid;
+  overflow: clip;
+  border: 1px solid var(--h-border);
+  border-radius: 25px;
+  background: var(--h-surface-solid);
+}
+
+.intro {
+  padding: var(--pad);
+  color: white;
+  position: relative;
+  overflow: clip;
+  background: #11356e;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .875rem;
+  font-weight: 750;
+}
+
+.intro h2 {
+  scroll-margin-top: 85px;
+  margin-top: 20px;
+  font-size: clamp(2rem, 6.5vw, 4rem);
+  font-weight: 850;
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+.intro h2 span {
+  display: block;
+  color: var(--yellow);
+}
+
+.activity {
+  width: 100%;
+  max-width: 390px;
+  margin-top: 24px;
+  border: 1px solid #ffffff40;
+  border-radius: 18px;
+  background: #0b2856;
+  box-shadow: 0 12px 30px #071b4055;
+}
+
+.listing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-bottom: 1px solid #ffffff24;
+}
+
+.itemIcon {
+  display: grid;
+  flex: 0 0 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 11px;
+  background: #ffd24c;
+  color: #12233a;
+}
+
+.listing p { font-size: .75rem; color: #c0ddff; }
+.listing strong { font-size: clamp(.95rem, 2vw, 1.15rem); }
+
+.receipt {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px 13px;
+  color: #e3f0ff;
+}
+
+.receipt li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: .82rem;
+  font-weight: 650;
+}
+
+.receipt li:nth-child(2) { background: #a1fac321; color: #b1f9d0; }
+.receipt li:last-child { color: #ffdd73; }
+
+.guide { padding: var(--pad); }
+
+.stops {
+  --marker: 38px;
+  position: relative;
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stops::before,
+.stops::after {
+  position: absolute;
+  inset-block: calc(var(--marker) / 2) 4px;
+  inset-inline-start: calc((var(--marker) - 3px) / 2);
+  width: 3px;
+  border-radius: 3px;
+  content: "";
+}
+
+.stops::before { background: var(--h-border); }
+.stops::after { background: var(--h-accent); }
+
+.stop {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: var(--marker) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+/* Finish the route at the last stop, even when its description wraps. */
+.stop:last-child::before {
+  position: absolute;
+  inset-block: calc(var(--marker) / 2) 0;
+  inset-inline-start: 0;
+  width: var(--marker);
+  background: var(--h-surface-solid);
+  content: "";
+}
+
+.marker {
+  position: relative;
+  display: grid;
+  width: var(--marker);
+  height: var(--marker);
+  place-items: center;
+  border: 1px solid var(--h-accent);
+  border-radius: 50%;
+  background: var(--h-surface-solid);
+  color: var(--h-accent);
+}
+
+.stop:last-child .marker {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+.stop h3 {
+  font-size: clamp(1rem, 2.6vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.stop p {
+  max-width: 43ch;
+  margin-top: 5px;
+  color: var(--h-muted);
+  font-size: .925rem;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 21px;
+  padding-top: 14px;
+  border-top: 1px solid var(--h-border);
+  font-size: .875rem;
+  font-weight: 750;
+}
+
+.actions a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+}
+
+.actions a:focus-visible { outline: 2px solid var(--h-ring); outline-offset: 3px; }
+
+.explore {
+  padding-inline: 14px;
+  border-radius: 999px;
+  background: var(--h-accent);
+  color: var(--h-on-accent);
+}
+
+@media (min-width: 640px) {
+  .section { padding-inline: 24px; }
+  .stops { --marker: 44px; }
+  .stop { gap: 16px; }
+}
+
+@media (min-width: 760px) {
+  .panel { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .intro { display: flex; flex-direction: column; align-items: flex-start; }
+  .intro h2 { font-size: clamp(2.4rem, 4.9vw, 4.5rem); }
+  .activity { margin-block: 24px 0; }
+  .guide { align-self: center; }
+}

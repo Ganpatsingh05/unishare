@@ -12,7 +12,7 @@ import Link from "next/link";
 
 const CONSENT_KEY = "cookie:consent:v1";
 
-export default function CookieConsent() {
+export default function CookieConsent({ inline = false }) {
   const [visible, setVisible] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -47,6 +47,18 @@ export default function CookieConsent() {
 
   // Don't render until client-side hydration is complete
   if (!mounted || !visible) return null;
+
+  if (inline) {
+    return (
+      <aside aria-label="Cookie consent" className="mt-5 border-t border-[var(--line)] pt-4 text-[13px] leading-relaxed text-[var(--muted)]">
+        UniShare uses a cookie to keep you signed in and saves your preferences in this browser.
+        <div className="flex items-center justify-between">
+          <Link href="/info/cookies">Cookie policy</Link>
+          <button type="button" className="min-h-11 px-2 font-bold text-[var(--link)]" onClick={acceptAll}>Got it</button>
+        </div>
+      </aside>
+    );
+  }
 
   const banner = (
     <div

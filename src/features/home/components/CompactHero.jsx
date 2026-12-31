@@ -3,7 +3,13 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
+import {
+  ActionArrowRight,
+  ControlArrowRight,
+  ControlChevronLeft,
+  ControlChevronRight,
+} from "@components/ui/interfaceIcons";
+import { SearchIcon } from "@components/ui/navigationIcons";
 import { SLIDES } from "../homeData";
 import styles from "./CompactHero.module.css";
 
@@ -30,8 +36,8 @@ export default function CompactHero() {
         <p>Find a ride, share notes or pass on a textbook. Connect with students on your campus.</p>
         <button className={styles.search} aria-label="Search UniShare"
           onClick={() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true }))}>
-          <Search size={19} aria-hidden /> Search UniShare
-          <span><ArrowRight size={18} aria-hidden /></span>
+          <SearchIcon size={20} aria-hidden /> Search UniShare
+          <span><ControlArrowRight size={18} aria-hidden /></span>
         </button>
         <p className={styles.facts}>Free to use <span aria-hidden>·</span> No app to download</p>
       </div>
@@ -49,13 +55,13 @@ export default function CompactHero() {
         <div className={styles.toolbar}>
           <span aria-live="polite">{slide.label}</span>
           <span className={styles.count}>{current + 1} / {SLIDES.length}</span>
-          <button aria-label="Previous highlight" onClick={() => shift(-1)}><ChevronLeft size={20} /></button>
-          <button aria-label="Next highlight" onClick={() => shift(1)}><ChevronRight size={20} /></button>
+          <button aria-label="Previous highlight" onClick={() => shift(-1)}><ControlChevronLeft size={20} /></button>
+          <button aria-label="Next highlight" onClick={() => shift(1)}><ControlChevronRight size={20} /></button>
         </div>
         <h2>{slide.lines.join(" ")}</h2>
         {slide.primary ? (
           <div className={styles.links}>
-            <Link href={slide.primary.href}>{slide.primary.label}<ArrowRight size={16} /></Link>
+            <Link href={slide.primary.href}>{slide.primary.label}<ActionArrowRight size={16} /></Link>
             <Link href={slide.secondary.href}>{slide.secondary.label}</Link>
           </div>
         ) : <p>{slide.body}</p>}

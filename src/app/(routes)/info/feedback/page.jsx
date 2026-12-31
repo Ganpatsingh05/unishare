@@ -2,23 +2,22 @@
 
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
-import { 
-  MessageCircle, 
-  Star, 
-  Lightbulb, 
-  Zap, 
-  Send,
-  CheckCircle,
-  ThumbsUp,
-  Smile,
-  Frown,
-  Meh,
-  ChevronRight,
-  Heart,
-  ArrowLeft,
-  ExternalLink,
-  Loader2
-} from "lucide-react";
+import {
+  ActionSend,
+  ArtFrown,
+  ArtHeart,
+  ArtLightbulb,
+  ArtMessageCircle,
+  ArtNeutral,
+  ArtSmile,
+  ArtStar,
+  ArtZap,
+  ControlArrowLeft,
+  ControlCheckCircle,
+  ControlChevronRight,
+  ControlExternalLink,
+  ControlLoader,
+} from "@components/ui/interfaceIcons";
 import { useRouter } from "next/navigation";
 import { useUI, useAuth } from '@contexts/UniShareContext';
 
@@ -48,7 +47,7 @@ export default function FeedbackPage() {
       id: 'general',
       name: 'General Feedback',
       description: 'Share your overall experience with UniShare',
-      icon: MessageCircle,
+      icon: ArtMessageCircle,
       color: 'from-blue-500 to-cyan-500',
       examples: ['App experience', 'User interface', 'Navigation', 'Overall satisfaction']
     },
@@ -56,7 +55,7 @@ export default function FeedbackPage() {
       id: 'ui',
       name: 'UI/UX Feedback',
       description: 'Comments about design and user experience',
-      icon: Star,
+      icon: ArtStar,
       color: 'from-purple-500 to-violet-500',
       examples: ['Design feedback', 'Usability', 'Layout suggestions', 'Accessibility']
     },
@@ -64,7 +63,7 @@ export default function FeedbackPage() {
       id: 'feature',
       name: 'Feature Request',
       description: 'Suggest new features or improvements',
-      icon: Lightbulb,
+      icon: ArtLightbulb,
       color: 'from-yellow-500 to-orange-500',
       examples: ['New features', 'Improvements', 'Enhancements', 'Functionality']
     },
@@ -72,18 +71,18 @@ export default function FeedbackPage() {
       id: 'other',
       name: 'Other',
       description: 'Any other feedback or suggestions',
-      icon: Zap,
+      icon: ArtZap,
       color: 'from-gray-500 to-gray-600',
       examples: ['General suggestions', 'Questions', 'Comments', 'Other thoughts']
     }
   ];
 
   const ratingOptions = [
-    { value: 5, label: 'Excellent', icon: Smile, color: 'text-green-500', description: 'Love it!' },
-    { value: 4, label: 'Good', icon: Smile, color: 'text-blue-500', description: 'Really good' },
-    { value: 3, label: 'Average', icon: Meh, color: 'text-yellow-500', description: 'It\'s okay' },
-    { value: 2, label: 'Poor', icon: Frown, color: 'text-orange-500', description: 'Needs work' },
-    { value: 1, label: 'Very Poor', icon: Frown, color: 'text-red-500', description: 'Not good' }
+    { value: 5, label: 'Excellent', icon: ArtSmile, color: 'text-green-500', description: 'Love it!' },
+    { value: 4, label: 'Good', icon: ArtSmile, color: 'text-blue-500', description: 'Really good' },
+    { value: 3, label: 'Average', icon: ArtNeutral, color: 'text-yellow-500', description: 'It\'s okay' },
+    { value: 2, label: 'Poor', icon: ArtFrown, color: 'text-orange-500', description: 'Needs work' },
+    { value: 1, label: 'Very Poor', icon: ArtFrown, color: 'text-red-500', description: 'Not good' }
   ];
 
   // Function to submit via iframe (alternative method)
@@ -226,7 +225,7 @@ export default function FeedbackPage() {
         <div className="max-w-4xl mx-auto px-4 pt-16 pb-16">
           <div className="text-center">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white mb-8">
-              <CheckCircle className="w-10 h-10" />
+              <ControlCheckCircle className="w-10 h-10" />
             </div>
             <h1 className={`text-4xl font-bold mb-6 ${
               darkMode ? 'text-white' : 'text-gray-900'
@@ -246,7 +245,7 @@ export default function FeedbackPage() {
                 : 'bg-green-50 border-green-200'
             }`}>
               <div className="flex items-start gap-4">
-                <CheckCircle className={`w-6 h-6 mt-1 flex-shrink-0 ${
+                <ControlCheckCircle className={`w-6 h-6 mt-1 flex-shrink-0 ${
                   darkMode ? 'text-green-400' : 'text-green-600'
                 }`} />
                 <div className="text-left">
@@ -272,7 +271,7 @@ export default function FeedbackPage() {
                         window.open('https://docs.google.com/forms/d/1FAIpQLSfVOFMzGq_yOxoswTRu5lZR8iREZewH1c9T81Y4ORQFAMSMMg/edit#responses', '_blank');
                       }}
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      <ControlExternalLink className="w-4 h-4" />
                       View Form Responses (Admin)
                     </a>
                   </div>
@@ -368,10 +367,10 @@ export default function FeedbackPage() {
               darkMode ? 'text-gray-400 hover:text-yellow-300' : 'text-gray-500 hover:text-blue-600'
             }`}
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ControlArrowLeft className="w-4 h-4" />
             Home
           </button>
-          <ChevronRight className="w-4 h-4 text-gray-400" />
+          <ControlChevronRight className="w-4 h-4 text-gray-400" />
           <span className={darkMode ? 'text-yellow-300' : 'text-blue-600'}>Feedback</span>
         </div>
       </div>
@@ -384,7 +383,7 @@ export default function FeedbackPage() {
               ? 'bg-blue-500/20 text-blue-300 border border-blue-500/40' 
               : 'bg-blue-100 text-blue-700 border border-blue-200'
           }`}>
-            <MessageCircle className="w-4 h-4" />
+            <ArtMessageCircle className="w-4 h-4" />
             <span>Share Your Feedback</span>
           </div>
 
@@ -419,7 +418,7 @@ export default function FeedbackPage() {
                       ? `bg-gradient-to-r ${darkMode ? 'from-yellow-500 to-yellow-400' : 'from-blue-500 to-blue-600'} text-white`
                       : `${darkMode ? 'bg-gray-700 text-gray-400' : 'bg-gray-200 text-gray-500'}`
                   }`}>
-                    {activeStep > step ? <CheckCircle className="w-4 h-4" /> : step}
+                    {activeStep > step ? <ControlCheckCircle className="w-4 h-4" /> : step}
                   </div>
                   {step < 2 && (
                     <div className={`w-12 h-1 rounded-full transition-all duration-300 ${
@@ -693,7 +692,7 @@ export default function FeedbackPage() {
                 }`}>
                   <div className="mb-4">
                     <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
-                      <CheckCircle className="w-8 h-8 text-white" />
+                      <ControlCheckCircle className="w-8 h-8 text-white" />
                     </div>
                     <h4 className={`text-xl font-bold mb-2 ${
                       darkMode ? 'text-white' : 'text-gray-900'
@@ -767,17 +766,17 @@ export default function FeedbackPage() {
               >
                 {submissionStatus === 'pending' ? (
                   <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <ControlLoader className="w-5 h-5 animate-spin" />
                     Submitting Feedback...
                   </>
                 ) : submissionStatus === 'success' ? (
                   <>
-                    <CheckCircle className="w-5 h-5" />
+                    <ControlCheckCircle className="w-5 h-5" />
                     Submitted Successfully
                   </>
                 ) : (
                   <>
-                    <Send className="w-5 h-5" />
+                    <ActionSend className="w-5 h-5" />
                     Submit Feedback
                   </>
                 )}
@@ -793,7 +792,7 @@ export default function FeedbackPage() {
             : 'bg-blue-50 border-blue-200'
         }`}>
           <div className="flex items-start gap-4">
-            <Heart className={`w-6 h-6 mt-1 flex-shrink-0 ${
+            <ArtHeart className={`w-6 h-6 mt-1 flex-shrink-0 ${
               darkMode ? 'text-blue-400' : 'text-blue-600'
             }`} />
             <div>

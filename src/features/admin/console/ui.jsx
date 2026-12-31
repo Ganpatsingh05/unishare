@@ -5,6 +5,7 @@
 // titles are large, values are bold, supporting text is smaller and muted.
 // Blue marks what you can act on; yellow marks what is waiting on you.
 
+import { ControlChevronDown } from "@components/ui/interfaceIcons";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -204,7 +205,7 @@ export function Select({ value, onChange, options, label, className = "" }) {
           </option>
         ))}
       </select>
-      <svg aria-hidden viewBox="0 0 10 6" className="pointer-events-none absolute right-3 h-[6px] w-[10px] text-[var(--c-muted)]"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <ControlChevronDown aria-hidden className="pointer-events-none absolute right-3 h-4 w-4 text-[var(--c-muted)]" />
     </label>
   );
 }
@@ -442,7 +443,7 @@ export function SelectInput({ id, options, ...rest }) {
           </option>
         ))}
       </select>
-      <svg aria-hidden viewBox="0 0 10 6" className="pointer-events-none absolute right-3 top-1/2 h-[6px] w-[10px] -translate-y-1/2 text-[var(--c-muted)]"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <ControlChevronDown aria-hidden className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--c-muted)]" />
     </span>
   );
 }

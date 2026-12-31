@@ -6,14 +6,14 @@ import Button from "@mui/material/Button";
 import Slider from "@mui/material/Slider";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
-import { ArrowCounterClockwise, Moon, SunHorizon, Sun, CloudSun } from "@phosphor-icons/react";
+import { ArtCloudSun, ArtMoon, ArtSun, ArtSunHorizon, ControlReset } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../constants/rideStrings";
 import { formatRupee } from "../../utils/rideFormat";
 import { SORTS, TIME_WINDOWS } from "../../utils/rideMatch";
 
 const s = RIDE_STRINGS.find.filters;
-const WINDOW_ICONS = { morning: SunHorizon, afternoon: Sun, evening: CloudSun, night: Moon };
+const WINDOW_ICONS = { morning: ArtSunHorizon, afternoon: ArtSun, evening: ArtCloudSun, night: ArtMoon };
 
 export const INITIAL_FILTERS = { sort: "best", windows: [], maxPrice: null };
 
@@ -104,7 +104,7 @@ export default function FilterPanel({ filters, onChange, priceRange }) {
             return (
               <ToggleButton key={key} value={key} aria-label={`${s.windows[key]}, ${s.windowHint[key]}`} sx={{ flexDirection: "column", py: 1, gap: "2px !important" }}>
                 <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.75 }}>
-                  <Icon size={17} weight="duotone" aria-hidden />
+                  <Icon size={18} aria-hidden />
                   {s.windows[key]}
                 </Box>
                 <Box component="span" aria-hidden sx={{ fontSize: 11.5, fontWeight: 550, color: c.textMuted }}>
@@ -161,7 +161,7 @@ export default function FilterPanel({ filters, onChange, priceRange }) {
         <Button
           variant="text"
           onClick={() => onChange(INITIAL_FILTERS)}
-          startIcon={<ArrowCounterClockwise size={16} aria-hidden />}
+          startIcon={<ControlReset size={16} aria-hidden />}
           sx={{ alignSelf: "flex-start", minHeight: 44, px: 1.25 }}
         >
           {s.reset}

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Box from "@mui/material/Box";
-import { Check, X } from "lucide-react";
+import { ControlCheck, ControlClose } from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import Panel from "@features/rides/components/landing/primitives/Panel";
 import { ActivityTabs, ArrowLink, EmergencyCard, InfoHero, JumpLinks, PageEnd, PrimaryLink, Section, containerSx } from "../shared/infoKit";
@@ -21,7 +21,7 @@ function RuleList({ kind, items, t }) {
   const c = t.color;
   const good = kind === "do";
   const ink = good ? c.success : c.danger;
-  const Icon = good ? Check : X;
+  const Icon = good ? ControlCheck : ControlClose;
   return (
     <Box>
       <Box component="h3" sx={{ m: 0, fontSize: 15, fontWeight: 850, color: ink, textTransform: "uppercase", letterSpacing: "0.06em" }}>
@@ -31,7 +31,7 @@ function RuleList({ kind, items, t }) {
         {items.map((line) => (
           <Box component="li" key={line} sx={{ display: "flex", gap: 1.25, alignItems: "flex-start", fontSize: 16, lineHeight: 1.45, color: c.text }}>
             <Box component="span" aria-hidden sx={{ mt: "1px", flexShrink: 0, width: 22, height: 22, borderRadius: "50%", display: "grid", placeItems: "center", backgroundColor: good ? c.successSoft : c.dangerSoft, color: ink }}>
-              <Icon size={14} strokeWidth={3} />
+              <Icon size={16} />
             </Box>
             {line}
           </Box>
@@ -94,7 +94,7 @@ function GuidelinesContent() {
           {NEVER.map((n) => (
             <Panel component="li" key={n.title} variant="flat" radius="lg" sx={{ p: 2.25, display: "flex", gap: 1.5, alignItems: "flex-start" }}>
               <Box component="span" aria-hidden sx={{ mt: "2px", flexShrink: 0, width: 26, height: 26, borderRadius: "50%", display: "grid", placeItems: "center", backgroundColor: c.dangerSoft, color: c.danger }}>
-                <X size={15} strokeWidth={3} />
+                <ControlClose size={16} />
               </Box>
               <Box>
                 <Box component="h3" sx={{ m: 0, fontSize: 16.5, fontWeight: 850, color: c.text }}>{n.title}</Box>

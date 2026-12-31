@@ -2,7 +2,23 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { Code, Users, Heart, Coffee, MapPin, Clock, DollarSign, Laptop, BookOpen, Zap, ArrowRight, CheckCircle } from "lucide-react";
+import {
+  ActionArrowRight,
+  ArtBookOpen,
+  ArtClock,
+  ArtCoffee,
+  ArtDollarSign,
+  ArtFunding,
+  ArtGlobeHemisphereEast,
+  ArtHeart,
+  ArtImpact,
+  ArtLaptop,
+  ArtMapPin,
+  ArtPay,
+  ArtUsers,
+  ArtZap,
+  ControlMail,
+} from "@components/ui/interfaceIcons";
 
 // ✅ PERFORMANCE: Lazy load Footer
 const Footer = dynamic(() => import('@components/layout/Footer'), {
@@ -16,32 +32,32 @@ export default function CareersPage() {
 
   const perks = [
     {
-      icon: Coffee,
+      icon: ArtCoffee,
       title: 'Unlimited Coffee & Snacks',
       description: 'Fuel your creativity with our fully stocked kitchen'
     },
     {
-      icon: Laptop,
+      icon: ArtLaptop,
       title: 'Top-tier Equipment',
       description: 'MacBook Pro, external monitors, whatever you need to do your best work'
     },
     {
-      icon: Clock,
+      icon: ArtClock,
       title: 'Flexible Hours',
       description: 'Work when you\'re most productive, not when a clock tells you to'
     },
     {
-      icon: BookOpen,
+      icon: ArtBookOpen,
       title: 'Learning Budget',
       description: '$2,000 yearly for courses, conferences, and books'
     },
     {
-      icon: Heart,
+      icon: ArtHeart,
       title: 'Health & Wellness',
       description: 'Full health coverage, gym membership, mental health support'
     },
     {
-      icon: Users,
+      icon: ArtUsers,
       title: 'Remote-First',
       description: 'Work from anywhere, with quarterly team meetups'
     }
@@ -146,7 +162,7 @@ export default function CareersPage() {
               ? 'bg-green-300/20 text-green-300 border border-green-300/30' 
               : 'bg-green-100 text-green-700 border border-green-200'
           }`}>
-            <Zap className="w-4 h-4" />
+            <ArtZap className="w-4 h-4" />
             We're Hiring
           </div>
           
@@ -168,15 +184,15 @@ export default function CareersPage() {
 
           <div className="flex flex-wrap justify-center gap-6 text-sm">
             {[
-              '🌎 Remote-first culture',
-              '💰 Competitive pay + equity',
-              '🎯 Real impact on student life',
-              '🚀 Backed by top investors'
-            ].map((item, index) => (
+              [ArtGlobeHemisphereEast, 'Remote-first culture'],
+              [ArtPay, 'Competitive pay + equity'],
+              [ArtImpact, 'Real impact on student life'],
+              [ArtFunding, 'Backed by top investors']
+            ].map(([Icon, item], index) => (
               <div key={index} className={`px-4 py-2 rounded-full ${
                 darkMode ? 'bg-gray-800/50 text-gray-300' : 'bg-white/80 text-gray-700'
               }`}>
-                {item}
+                <Icon className="inline mr-1" aria-hidden /> {item}
               </div>
             ))}
           </div>
@@ -308,19 +324,19 @@ export default function CareersPage() {
 
                     <div className="flex flex-wrap gap-4 mb-4 text-sm">
                       <div className="flex items-center gap-2">
-                        <MapPin className="w-4 h-4 opacity-60" />
+                        <ArtMapPin className="w-4 h-4 opacity-60" />
                         <span className={darkMode ? 'text-gray-300' : 'text-gray-600'}>
                           {job.location}
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Clock className="w-4 h-4 opacity-60" />
+                        <ArtClock className="w-4 h-4 opacity-60" />
                         <span className={darkMode ? 'text-gray-300' : 'text-gray-600'}>
                           {job.experience}
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <DollarSign className="w-4 h-4 opacity-60" />
+                        <ArtDollarSign className="w-4 h-4 opacity-60" />
                         <span className={darkMode ? 'text-gray-300' : 'text-gray-600'}>
                           {job.salary}
                         </span>
@@ -351,7 +367,7 @@ export default function CareersPage() {
                         : 'bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800'
                     }`}>
                       <span>Apply Now</span>
-                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
+                      <ActionArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
                     </button>
                   </div>
                 </div>
@@ -444,11 +460,11 @@ export default function CareersPage() {
 
           <button className="group px-8 py-4 bg-white text-blue-700 rounded-2xl font-bold text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl flex items-center justify-center gap-3 mx-auto">
             <span>Get in touch</span>
-            <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
+            <ActionArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
           </button>
 
           <div className="mt-8 text-blue-200">
-            <p>📧 careers@unishare.com</p>
+            <p><ControlMail className="inline" aria-hidden /> careers@unishare.com</p>
           </div>
         </div>
       </div>

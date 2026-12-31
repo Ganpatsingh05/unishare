@@ -10,7 +10,16 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { m } from "framer-motion";
-import { CaretDown, CarProfile, Clock, DotsThreeVertical, MagnifyingGlass, PencilSimple, Prohibit, UsersThree } from "@phosphor-icons/react";
+import { EditIcon } from "@components/ui/actionIcons";
+import {
+  ActionProhibit,
+  ArtClock,
+  ArtUsersThree,
+  ControlChevronDown,
+  ControlMoreVertical,
+} from "@components/ui/interfaceIcons";
+import { SearchIcon } from "@components/ui/navigationIcons";
+import { RidesIcon as CarProfile } from "@components/ui/featureIcons";
 import { useRideTokens } from "../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../constants/rideStrings";
 import { formatRideDay, formatRideTime, formatRupee } from "../../utils/rideFormat";
@@ -99,7 +108,7 @@ export default function HostRideCard({ ride, bucket, onRespond, onEdit, onCancel
             </Box>
           </Box>
           <Box sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: 13, fontWeight: 650, color: c.textSecondary }}>
-            <Clock size={14} aria-hidden />
+            <ArtClock size={14} aria-hidden />
             {formatRideDay(ride.date)}
           </Box>
         </Box>
@@ -162,37 +171,37 @@ export default function HostRideCard({ ride, bucket, onRespond, onEdit, onCancel
             "&.Mui-focusVisible": { outline: `2px solid ${c.focus}`, outlineOffset: -2 },
           }}
         >
-          <UsersThree size={18} weight="duotone" aria-hidden />
+          <ArtUsersThree size={18} aria-hidden />
           <Box component="span">{s.ridersCount(taken, ride.seatsTotal)}</Box>
           <Box component="span" sx={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>
             {open ? s.collapse : s.expand}
           </Box>
           <Box component="span" aria-hidden sx={{ display: "inline-flex", ml: "auto", transform: open ? "rotate(180deg)" : "none", transition: "transform 200ms ease" }}>
-            <CaretDown size={16} />
+            <ControlChevronDown size={16} />
           </Box>
         </ButtonBase>
         <IconButton aria-label={s.menu} aria-haspopup="menu" aria-controls={anchor ? menuId : undefined} aria-expanded={Boolean(anchor) || undefined} onClick={(event) => setAnchor(event.currentTarget)} sx={{ width: 44, height: 44 }}>
-          <DotsThreeVertical size={20} weight="bold" aria-hidden />
+          <ControlMoreVertical size={20} aria-hidden />
         </IconButton>
         <Menu id={menuId} anchorEl={anchor} open={Boolean(anchor)} onClose={close} anchorOrigin={{ vertical: "bottom", horizontal: "right" }} transformOrigin={{ vertical: "top", horizontal: "right" }}>
           {upcoming ? (
             <MenuItem onClick={act(onEdit)} sx={{ minHeight: 44 }}>
               <ListItemIcon>
-                <PencilSimple size={18} aria-hidden />
+                <EditIcon size={18} aria-hidden />
               </ListItemIcon>
               {s.edit}
             </MenuItem>
           ) : null}
           <MenuItem component={Link} href={buildFindHref({ from: ride.from, to: ride.to })} onClick={close} sx={{ minHeight: 44 }}>
             <ListItemIcon>
-              <MagnifyingGlass size={18} aria-hidden />
+              <SearchIcon size={18} aria-hidden />
             </ListItemIcon>
             {s.view}
           </MenuItem>
           {upcoming ? (
             <MenuItem onClick={act(onCancel)} sx={{ minHeight: 44, color: c.danger }}>
               <ListItemIcon sx={{ color: "inherit" }}>
-                <Prohibit size={18} aria-hidden />
+                <ActionProhibit size={18} aria-hidden />
               </ListItemIcon>
               {s.cancel}
             </MenuItem>

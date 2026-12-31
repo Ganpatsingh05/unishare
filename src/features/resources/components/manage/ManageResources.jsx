@@ -1,5 +1,6 @@
 "use client";
 
+import SignInPrompt from "@components/ui/SignInPrompt";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Box from "@mui/material/Box";
@@ -13,13 +14,9 @@ import DialogTitle from "@mui/material/DialogTitle";
 import Skeleton from "@mui/material/Skeleton";
 import TextField from "@mui/material/TextField";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowLeftIcon as ArrowLeft } from "@solar-icons/react/linear/arrow-left";
-import { BookmarkOpenedIcon as BookmarkOpened } from "@solar-icons/react/bold-duotone/bookmark-opened";
-import { PenIcon as Pen } from "@solar-icons/react/bold-duotone/pen";
-import { EyeIcon as Eye } from "@solar-icons/react/bold-duotone/eye";
-import { TrashBinTrashIcon as TrashBinTrash } from "@solar-icons/react/bold-duotone/trash-bin-trash";
-import { Login2Icon as Login2 } from "@solar-icons/react/bold-duotone/login-2";
-import { InfoCircleIcon as InfoCircle } from "@solar-icons/react/bold-duotone/info-circle";
+import { ControlArrowLeft, ControlEye, ControlInfo } from "@components/ui/interfaceIcons";
+import { ResourcesIcon } from "@components/ui/featureIcons";
+import { EditIcon, DeleteIcon } from "@components/ui/actionIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import useRideFeedback, { RideFeedbackProvider } from "@features/rides/hooks/useRideFeedback";
 import Panel from "@features/rides/components/landing/primitives/Panel";
@@ -161,23 +158,14 @@ function ManageContent() {
       </Box>
     );
   } else if (!isAuthenticated) {
-    body = (
-      <Panel radius="xl" sx={{ p: { xs: 3, sm: 5 }, textAlign: "center", maxWidth: 560, mx: "auto" }}>
-        <Box sx={{ mx: "auto", mb: 2, display: "grid", placeItems: "center", width: 64, height: 64, borderRadius: "50%", backgroundColor: c.actionSoft, color: c.accentText }}>
-          <Login2 size={32} aria-hidden />
-        </Box>
-        <Box component="h2" sx={{ m: 0, fontSize: 22, fontWeight: 760 }}>{s.signIn.title}</Box>
-        <Box component="p" sx={{ mt: 1, mb: 3, color: c.textSecondary, fontSize: 15.5, lineHeight: 1.5 }}>{s.signIn.body}</Box>
-        <Button component={Link} href={`/login?redirect=${encodeURIComponent("/resources/manage")}`} variant="contained" size="large" sx={{ minHeight: 52, px: 4, borderRadius: `${t.radius.pill}px` }}>{s.signIn.cta}</Button>
-      </Panel>
-    );
+    body = <SignInPrompt {...s.signIn} />;
   } else if (mine.status === "error") {
     body = <Panel radius="xl"><StateBlock tone="error" title={s.error.title} body={s.error.body} onRetry={mine.reload} retryLabel={s.error.retry} /></Panel>;
   } else if (!list.length) {
     const empty = s.empty[filter];
     body = (
       <Panel variant="flat" radius="xl">
-        <StateBlock title={empty.title} body={empty.body} action={<Button component={Link} href="/resources/suggest" variant="contained" startIcon={<BookmarkOpened size={18} aria-hidden />} sx={{ minHeight: 44 }}>{s.suggest}</Button>} />
+        <StateBlock title={empty.title} body={empty.body} action={<Button component={Link} href="/resources/suggest" variant="contained" startIcon={<ResourcesIcon size={18} aria-hidden />} sx={{ minHeight: 44 }}>{s.suggest}</Button>} />
       </Panel>
     );
   } else {
@@ -207,17 +195,17 @@ function ManageContent() {
                   <Box sx={{ mt: 1, display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
                     {item.active ? (
                       <>
-                        <Button component={Link} href={`/resources?r=${encodeURIComponent(item.id)}`} startIcon={<Eye size={18} aria-hidden />} sx={{ minHeight: 44, color: c.accentText }}>{s.view}</Button>
-                        <Button onClick={() => setConfirm(item)} startIcon={<TrashBinTrash size={18} aria-hidden />} sx={{ minHeight: 44, color: c.danger }}>{s.remove}</Button>
+                        <Button component={Link} href={`/resources?r=${encodeURIComponent(item.id)}`} startIcon={<ControlEye size={18} aria-hidden />} sx={{ minHeight: 44, color: c.accentText }}>{s.view}</Button>
+                        <Button onClick={() => setConfirm(item)} startIcon={<DeleteIcon size={18} aria-hidden />} sx={{ minHeight: 44, color: c.danger }}>{s.remove}</Button>
                         <Box sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, width: "100%", fontSize: 13, color: c.textMuted }}>
-                          <InfoCircle size={16} aria-hidden />
+                          <ControlInfo size={16} aria-hidden />
                           {s.liveNote}
                         </Box>
                       </>
                     ) : (
                       <>
-                        <Button onClick={() => setEditing(item.id)} startIcon={<Pen size={18} aria-hidden />} sx={{ minHeight: 44, color: c.accentText }}>{s.edit}</Button>
-                        <Button onClick={() => setConfirm(item)} startIcon={<TrashBinTrash size={18} aria-hidden />} sx={{ minHeight: 44, color: c.danger }}>{s.withdraw}</Button>
+                        <Button onClick={() => setEditing(item.id)} startIcon={<EditIcon size={18} aria-hidden />} sx={{ minHeight: 44, color: c.accentText }}>{s.edit}</Button>
+                        <Button onClick={() => setConfirm(item)} startIcon={<DeleteIcon size={18} aria-hidden />} sx={{ minHeight: 44, color: c.danger }}>{s.withdraw}</Button>
                       </>
                     )}
                   </Box>
@@ -234,13 +222,13 @@ function ManageContent() {
   return (
     <Box sx={{ width: "100%", maxWidth: 1040 + 2 * t.layout.gutterDesktop, mx: "auto", px: { xs: `${t.layout.gutterMobile}px`, sm: `${t.layout.gutterTablet}px`, lg: `${t.layout.gutterDesktop}px` }, pt: { xs: 2, md: 4 }, pb: { xs: 12, md: 9 } }}>
       <Box component="header" sx={{ mb: { xs: 2.5, md: 3.5 } }}>
-        <Button component={Link} href="/resources" variant="text" startIcon={<ArrowLeft size={18} aria-hidden />} sx={{ minHeight: 40, px: 1, ml: -1, mb: 1, color: c.textSecondary }}>{s.back}</Button>
+        <Button component={Link} href="/resources" variant="text" startIcon={<ControlArrowLeft size={18} aria-hidden />} sx={{ minHeight: 40, px: 1, ml: -1, mb: 1, color: c.textSecondary }}>{s.back}</Button>
         <Box sx={{ display: "flex", alignItems: { xs: "flex-start", md: "flex-end" }, justifyContent: "space-between", flexDirection: { xs: "column", md: "row" }, gap: 2 }}>
           <Box sx={{ minWidth: 0 }}>
             <Box component="h1" sx={{ m: 0, fontFamily: t.typography.family, fontSize: { xs: 30, sm: 38, md: 44 }, lineHeight: 1.06, fontWeight: t.typography.displayWeight, letterSpacing: t.typography.displayTracking }}>{s.title}</Box>
             <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 560, fontSize: 15.5, lineHeight: 1.5, color: c.textSecondary }}>{s.lead}</Box>
           </Box>
-          <Button component={Link} href="/resources/suggest" variant="contained" startIcon={<BookmarkOpened size={20} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px`, flexShrink: 0 }}>{s.suggest}</Button>
+          <Button component={Link} href="/resources/suggest" variant="contained" startIcon={<ResourcesIcon size={20} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px`, flexShrink: 0 }}>{s.suggest}</Button>
         </Box>
       </Box>
 

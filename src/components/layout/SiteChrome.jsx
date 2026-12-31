@@ -15,7 +15,7 @@ export default function SiteChrome({ children }) {
       {!isAdmin && !isAuthPage && (
         <SiteHeader />
       )}
-      <div className={isAuthPage ? "" : "pt-16 md:pt-20"} style={{ minHeight: '100vh', backgroundColor: 'transparent' }}>
+      <div className={isAuthPage ? "" : "pt-16 md:pt-20"} style={{ minHeight: isAuthPage ? undefined : '100vh' }}>
         {children}
       </div>
     </>

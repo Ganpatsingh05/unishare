@@ -10,7 +10,9 @@ export const metadata = {
 export default function SubmitAnnouncementPage() {
   return (
     <div className="flex flex-col">
-      <PostAnnouncement />
+      <div className="feature-page-body feature-page-content">
+        <PostAnnouncement />
+      </div>
       <SmallFooter />
     </div>
   );

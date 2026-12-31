@@ -1,14 +1,43 @@
 "use client";
 
+import SignInPrompt from "@components/ui/SignInPrompt";
 import React, { useEffect, useState, useMemo, useRef } from "react";
+import { PlusIcon, DeleteIcon } from "@components/ui/actionIcons";
 import {
-  ImageIcon, Tag, MapPin, Phone, Instagram, Mail, Link2,
-  Plus, Trash2, AlertCircle, CheckCircle, Upload,
-  ArrowLeft, Loader, ArrowRight, ShoppingBag,
-  Package, BookOpen, Laptop, Headphones, Bike, Gamepad2, Sofa,
-  FileText, Camera, TrendingUp, Shield, Heart, BadgeCheck,
-  CircleDot, Eye, Info, Check, ChevronDown
-} from "lucide-react";
+  ActionArrowRight,
+  ArtBadgeCheck,
+  ArtBike,
+  ArtBookOpen,
+  ArtCamera,
+  ArtCheck,
+  ArtCheckCircle,
+  ArtFileText,
+  ArtGamepad,
+  ArtHeadphones,
+  ArtHeart,
+  ArtImage,
+  ArtInfo,
+  ArtLaptop,
+  ArtMapPin,
+  ArtPackage,
+  ArtShield,
+  ArtSofa,
+  ArtTag,
+  ArtTrendingUp,
+  ArtWarningCircle,
+  ControlArrowLeft,
+  ControlCheck,
+  ControlCheckCircle,
+  ControlChevronDown,
+  ControlEye,
+  ControlInstagram,
+  ControlLink,
+  ControlLoader,
+  ControlMail,
+  ControlPhone,
+  ControlRadio,
+  ControlWarningCircle,
+} from "@components/ui/interfaceIcons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -28,30 +57,30 @@ import useIsMobile from '@components/ui/useIsMobile';
 const FONT_STYLE = { fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif' };
 
 const STEPS = [
-  { id: 'category', title: 'Category', icon: Tag },
-  { id: 'photos', title: 'Photos', icon: Camera },
-  { id: 'details', title: 'Details', icon: FileText },
-  { id: 'pricing', title: 'Price', icon: TrendingUp },
-  { id: 'pickup', title: 'Pickup', icon: MapPin },
-  { id: 'review', title: 'Publish', icon: Shield },
+  { id: 'category', title: 'Category', icon: ArtTag },
+  { id: 'photos', title: 'Photos', icon: ArtCamera },
+  { id: 'details', title: 'Details', icon: ArtFileText },
+  { id: 'pricing', title: 'Price', icon: ArtTrendingUp },
+  { id: 'pickup', title: 'Pickup', icon: ArtMapPin },
+  { id: 'review', title: 'Publish', icon: ArtShield },
 ];
 
 const CATEGORIES = [
-  { value: 'electronics', label: 'Electronics', icon: Laptop, color: '#6366f1', bgLight: '#eef2ff', bgDark: '#312e81' },
-  { value: 'books', label: 'Books', icon: BookOpen, color: '#f59e0b', bgLight: '#fffbeb', bgDark: '#78350f' },
-  { value: 'furniture', label: 'Furniture', icon: Sofa, color: '#10b981', bgLight: '#ecfdf5', bgDark: '#064e3b' },
-  { value: 'accessories', label: 'Accessories', icon: Headphones, color: '#ec4899', bgLight: '#fdf2f8', bgDark: '#831843' },
-  { value: 'cycles', label: 'Cycles', icon: Bike, color: '#0ea5e9', bgLight: '#e0f2fe', bgDark: '#0c4a6e' },
-  { value: 'gaming', label: 'Gaming', icon: Gamepad2, color: '#8b5cf6', bgLight: '#f5f3ff', bgDark: '#4c1d95' },
-  { value: 'other', label: 'Other', icon: Package, color: '#64748b', bgLight: '#f8fafc', bgDark: '#334155' },
+  { value: 'electronics', label: 'Electronics', icon: ArtLaptop, color: '#6366f1', bgLight: '#eef2ff', bgDark: '#312e81' },
+  { value: 'books', label: 'Books', icon: ArtBookOpen, color: '#f59e0b', bgLight: '#fffbeb', bgDark: '#78350f' },
+  { value: 'furniture', label: 'Furniture', icon: ArtSofa, color: '#10b981', bgLight: '#ecfdf5', bgDark: '#064e3b' },
+  { value: 'accessories', label: 'Accessories', icon: ArtHeadphones, color: '#ec4899', bgLight: '#fdf2f8', bgDark: '#831843' },
+  { value: 'cycles', label: 'Cycles', icon: ArtBike, color: '#0ea5e9', bgLight: '#e0f2fe', bgDark: '#0c4a6e' },
+  { value: 'gaming', label: 'Gaming', icon: ArtGamepad, color: '#8b5cf6', bgLight: '#f5f3ff', bgDark: '#4c1d95' },
+  { value: 'other', label: 'Other', icon: ArtPackage, color: '#64748b', bgLight: '#f8fafc', bgDark: '#334155' },
 ];
 
 const CONDITIONS = [
-  { value: 'new', label: 'Brand New', icon: Shield, desc: 'Unused, still in original packaging', color: '#10b981' },
-  { value: 'like-new', label: 'Like New', icon: CheckCircle, desc: 'Barely used, excellent condition', color: '#6366f1' },
-  { value: 'good', label: 'Good', icon: Check, desc: 'Used but works perfectly fine', color: '#3b82f6' },
-  { value: 'fair', label: 'Fair', icon: Info, desc: 'Shows wear but fully functional', color: '#f59e0b' },
-  { value: 'damaged', label: 'Damaged', icon: AlertCircle, desc: 'Has issues, priced accordingly', color: '#ef4444' },
+  { value: 'new', label: 'Brand New', icon: ArtShield, desc: 'Unused, still in original packaging', color: '#10b981' },
+  { value: 'like-new', label: 'Like New', icon: ArtCheckCircle, desc: 'Barely used, excellent condition', color: '#6366f1' },
+  { value: 'good', label: 'Good', icon: ArtCheck, desc: 'Used but works perfectly fine', color: '#3b82f6' },
+  { value: 'fair', label: 'Fair', icon: ArtInfo, desc: 'Shows wear but fully functional', color: '#f59e0b' },
+  { value: 'damaged', label: 'Damaged', icon: ArtWarningCircle, desc: 'Has issues, priced accordingly', color: '#ef4444' },
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -80,7 +109,7 @@ const JourneyIndicator = ({ currentStep, darkMode }) => (
                 border: !isCurrent && !isCompleted ? `1.5px solid ${darkMode ? '#374151' : '#e2e8f0'}` : 'none',
               }}
             >
-              {isCompleted ? <Check className="w-4 h-4" /> : <StepIcon className="w-4 h-4" />}
+              {isCompleted ? <ControlCheck className="w-4 h-4" /> : <StepIcon className="w-4 h-4" />}
             </div>
             <span
               className="text-[10px] font-bold tracking-wide hidden md:block"
@@ -145,7 +174,7 @@ const ContactDropdown = ({ contact, handleContactChange, darkMode, fontStyle }) 
         style={{ ...fontStyle, color: darkMode ? '#e2e8f0' : '#334155' }}
       >
         {selectedOption.label}
-        <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} style={{ color: darkMode ? '#64748b' : '#94a3b8' }} />
+        <ControlChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} style={{ color: darkMode ? '#64748b' : '#94a3b8' }} />
       </button>
       
       <AnimatePresence>
@@ -180,7 +209,7 @@ const ContactDropdown = ({ contact, handleContactChange, darkMode, fontStyle }) 
                 }}
               >
                 {opt.label}
-                {contact.type === opt.value && <Check className="w-3.5 h-3.5" />}
+                {contact.type === opt.value && <ControlCheck className="w-3.5 h-3.5" />}
               </button>
             ))}
           </motion.div>
@@ -220,7 +249,7 @@ const LivePreviewCard = ({ title, price, category, condition, imagePreview, loca
           style={{ borderColor: darkMode ? '#1f2937' : '#f1f5f9', backgroundColor: darkMode ? '#0f172a' : '#f8fafc' }}
         >
           <div className="flex items-center gap-1.5">
-            <Eye className="w-3 h-3" style={{ color: darkMode ? '#38bdf8' : '#0ea5e9' }} />
+            <ControlEye className="w-4 h-4" style={{ color: darkMode ? '#38bdf8' : '#0ea5e9' }} />
             <span className="text-[10px] font-bold uppercase tracking-widest" style={{ ...FONT_STYLE, color: darkMode ? '#64748b' : '#94a3b8' }}>Preview</span>
           </div>
           <span className="flex items-center gap-1 text-[10px] font-semibold" style={{ color: '#10b981' }}>
@@ -243,7 +272,7 @@ const LivePreviewCard = ({ title, price, category, condition, imagePreview, loca
             />
           ) : (
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <ImageIcon className="w-8 h-8 mb-2" style={{ color: darkMode ? '#374151' : '#cbd5e1' }} />
+              <ArtImage className="w-8 h-8 mb-2" style={{ color: darkMode ? '#374151' : '#cbd5e1' }} />
               <span className="text-xs font-medium" style={{ ...FONT_STYLE, color: darkMode ? '#4b5563' : '#94a3b8' }}>
                 Your photo here
               </span>
@@ -274,7 +303,7 @@ const LivePreviewCard = ({ title, price, category, condition, imagePreview, loca
           <button className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full flex items-center justify-center"
             style={{ backgroundColor: 'rgba(0,0,0,0.25)', backdropFilter: 'blur(8px)' }}
           >
-            <Heart className="w-3.5 h-3.5 text-white" />
+            <ArtHeart className="w-3.5 h-3.5 text-white" />
           </button>
         </div>
 
@@ -296,7 +325,7 @@ const LivePreviewCard = ({ title, price, category, condition, imagePreview, loca
           </div>
 
           <div className="flex items-center gap-1 mb-2.5">
-            <MapPin className="w-3 h-3" style={{ color: location ? (darkMode ? '#38bdf8' : '#0ea5e9') : (darkMode ? '#4b5563' : '#94a3b8') }} />
+            <ArtMapPin className="w-3.5 h-3.5" style={{ color: location ? (darkMode ? '#38bdf8' : '#0ea5e9') : (darkMode ? '#4b5563' : '#94a3b8') }} />
             <span className="text-[11px] font-medium" style={{ color: location ? (darkMode ? '#93c5fd' : '#0369a1') : (darkMode ? '#4b5563' : '#94a3b8') }}>
               {location || "Pickup location"}
             </span>
@@ -322,7 +351,7 @@ const LivePreviewCard = ({ title, price, category, condition, imagePreview, loca
                 {user?.name || user?.firstName || 'You'}
               </p>
               <div className="flex items-center gap-0.5 text-[9px] font-semibold" style={{ color: darkMode ? '#38bdf8' : '#0ea5e9' }}>
-                <BadgeCheck className="w-2.5 h-2.5" /> Verified
+                <ArtBadgeCheck className="w-2.5 h-2.5" /> Verified
               </div>
             </div>
           </div>
@@ -369,7 +398,7 @@ export default function MarketplaceSellPage() {
 
   // ─── Handlers ────────────────────────────────────────────────────────
   const iconForType = (type) => {
-    switch (type) { case 'mobile': return Phone; case 'instagram': return Instagram; case 'email': return Mail; default: return Link2; }
+    switch (type) { case 'mobile': return ControlPhone; case 'instagram': return ControlInstagram; case 'email': return ControlMail; default: return ControlLink; }
   };
   const handleAddContact = () => { if (contacts.length >= 3) return; setContacts([...contacts, { id: Date.now(), type: 'mobile', value: '' }]); };
   const handleRemoveContact = (id) => setContacts(contacts.filter(c => c.id !== id));
@@ -481,17 +510,16 @@ export default function MarketplaceSellPage() {
   };
 
   // ─── Auth Guard ──────────────────────────────────────────────────────
-  if (authLoading) return <div className="min-h-screen flex items-center justify-center bg-transparent"><Loader className="w-8 h-8 animate-spin" style={{ color: '#0ea5e9' }} /></div>;
+  if (authLoading) return <div className="min-h-screen flex items-center justify-center bg-transparent"><ControlLoader className="w-8 h-8 animate-spin" style={{ color: '#0ea5e9' }} /></div>;
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4 bg-transparent">
-        <div className="max-w-md w-full p-8 rounded-3xl text-center border" style={{ backgroundColor: darkMode ? '#1e293b' : '#ffffff', borderColor: darkMode ? '#334155' : '#e2e8f0', boxShadow: '0 20px 40px -12px rgba(0,0,0,0.1)' }}>
-          <AlertCircle className="w-12 h-12 mx-auto mb-4" style={{ color: '#f59e0b' }} />
-          <h2 className="text-2xl font-black mb-2" style={{ ...FONT_STYLE, color: darkMode ? '#f1f5f9' : '#0f172a' }}>Login Required</h2>
-          <p className="text-sm mb-6" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>You need to be logged in to list items.</p>
-          <Link href="/login" className="inline-block w-full py-3 rounded-xl font-bold text-white transition-colors hover:bg-sky-600" style={{ backgroundColor: '#0ea5e9' }}>Go to Login</Link>
-        </div>
-      </div>
+      <main className="feature-page-content px-4 py-8 md:py-16">
+        <SignInPrompt
+          heading="h1"
+          title="Sign in to sell an item"
+          body="Create a listing and respond to students interested in your item."
+        />
+      </main>
     );
   }
 
@@ -514,12 +542,12 @@ export default function MarketplaceSellPage() {
             boxShadow: darkMode ? 'none' : '0 2px 4px rgba(0,0,0,0.05)',
           }}
         >
-          <ArrowLeft className="w-4 h-4" /> Back
+          <ControlArrowLeft className="w-4 h-4" /> Back
         </Link>
       </div>
 
       {/* ─── Main Split Layout ─── */}
-      <main className="relative z-10 w-full max-w-[1440px] mx-auto h-full flex flex-col lg:flex-row">
+      <main className="feature-page-content relative z-10 w-full max-w-[1440px] mx-auto h-full flex flex-col lg:flex-row">
 
         {/* ════ LEFT: LIVE PREVIEW (30%) ════ */}
         {!isMobile && (
@@ -545,7 +573,7 @@ export default function MarketplaceSellPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
               >
-                <Info className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: darkMode ? '#38bdf8' : '#0ea5e9' }} />
+                <ArtInfo className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: darkMode ? '#38bdf8' : '#0ea5e9' }} />
                 <p className="text-[11px] font-medium leading-relaxed" style={{ ...FONT_STYLE, color: darkMode ? '#94a3b8' : '#64748b' }}>
                   {currentStep === 0 && "Pick the right category so students can find your listing faster."}
                   {currentStep === 1 && "Well-lit real photos get significantly more interest than text-only listings."}
@@ -570,7 +598,7 @@ export default function MarketplaceSellPage() {
                 className="w-20 h-20 rounded-full flex items-center justify-center mb-6"
                 style={{ backgroundColor: '#10b981', boxShadow: '0 12px 30px -6px rgba(16,185,129,0.35)' }}
               >
-                <Check className="w-10 h-10 text-white" />
+                <ArtCheck className="w-10 h-10 text-white" />
               </motion.div>
               <h2 className="text-3xl font-black mb-3" style={{ ...FONT_STYLE, letterSpacing: '-0.03em', color: darkMode ? '#f1f5f9' : '#0f172a' }}>
                 <span style={{ color: darkMode ? '#facc15' : '#f59e0b' }}>Listing</span>{' '}
@@ -611,7 +639,7 @@ export default function MarketplaceSellPage() {
                     className="mb-6 p-3.5 rounded-xl flex items-center gap-3"
                     style={{ backgroundColor: darkMode ? 'rgba(127,29,29,0.2)' : 'rgba(254,226,226,0.6)', border: `1px solid ${darkMode ? 'rgba(239,68,68,0.3)' : 'rgba(239,68,68,0.2)'}` }}
                   >
-                    <AlertCircle className="w-4 h-4 flex-shrink-0" style={{ color: '#ef4444' }} />
+                    <ControlWarningCircle className="w-4 h-4 flex-shrink-0" style={{ color: '#ef4444' }} />
                     <p className="text-sm font-medium" style={{ ...FONT_STYLE, color: darkMode ? '#fca5a5' : '#dc2626' }}>{errorMsg}</p>
                   </motion.div>
                 )}
@@ -662,7 +690,7 @@ export default function MarketplaceSellPage() {
                                 </span>
                                 {isSelected && (
                                   <div className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full flex items-center justify-center" style={{ backgroundColor: cat.color }}>
-                                    <Check className="w-3 h-3 text-white" />
+                                    <ControlCheck className="w-3 h-3 text-white" />
                                   </div>
                                 )}
                               </motion.button>
@@ -696,7 +724,7 @@ export default function MarketplaceSellPage() {
                               className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4"
                               style={{ backgroundColor: darkMode ? 'rgba(14,165,233,0.15)' : 'rgba(14,165,233,0.1)' }}
                             >
-                              <Camera className="w-8 h-8" style={{ color: '#0ea5e9' }} />
+                              <ArtCamera className="w-8 h-8" style={{ color: '#0ea5e9' }} />
                             </div>
                             <h3 className="text-lg font-bold mb-1" style={{ ...FONT_STYLE, color: darkMode ? '#f1f5f9' : '#0f172a' }}>Click or drag to upload</h3>
                             <p className="text-xs" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>JPG, PNG — up to 5MB</p>
@@ -707,7 +735,7 @@ export default function MarketplaceSellPage() {
                             <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
                             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center" style={{ backdropFilter: 'blur(4px)' }}>
                               <button type="button" onClick={() => { setImagePreview(null); setImageFile(null); }} className="px-5 py-2.5 rounded-xl text-white font-bold text-sm flex items-center gap-2" style={{ backgroundColor: '#ef4444' }}>
-                                <Trash2 className="w-4 h-4" /> Remove
+                                <DeleteIcon className="w-4 h-4" /> Remove
                               </button>
                             </div>
                           </div>
@@ -722,7 +750,7 @@ export default function MarketplaceSellPage() {
                           <h2 className="text-2xl font-black mb-1" style={{ ...FONT_STYLE, letterSpacing: '-0.02em', color: darkMode ? '#f1f5f9' : '#0f172a' }}>
                             Item details
                           </h2>
-                          <p className="text-sm mb-6" style={{ ...FONT_STYLE, color: darkMode ? '#93C5FD' : '#0369a1' }}>Help buyers know what they're getting.</p>
+                          <p className="text-sm mb-6" style={{ ...FONT_STYLE, color: darkMode ? '#93C5FD' : '#0369a1' }}>Help buyers know what they&apos;re getting.</p>
                         </div>
 
                         {/* Title */}
@@ -855,7 +883,7 @@ export default function MarketplaceSellPage() {
                               borderColor: darkMode ? 'rgba(99,102,241,0.2)' : '#c7d2fe',
                             }}
                           >
-                            <TrendingUp className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: '#6366f1' }} />
+                            <ArtTrendingUp className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: '#6366f1' }} />
                             <div>
                               <h4 className="text-sm font-bold" style={{ ...FONT_STYLE, color: darkMode ? '#a5b4fc' : '#4338ca' }}>Campus Average</h4>
                               <p className="text-xs mt-0.5" style={{ color: darkMode ? '#818cf8' : '#6366f1' }}>
@@ -881,7 +909,7 @@ export default function MarketplaceSellPage() {
                         <div>
                           <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ ...FONT_STYLE, color: darkMode ? '#94a3b8' : '#64748b' }}>Pickup Location *</label>
                           <div className="relative">
-                            <MapPin className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} />
+                            <ArtMapPin className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} />
                             <input
                               value={location} onChange={(e) => setLocation(e.target.value)}
                               placeholder="e.g. Main Library, Gate 2, Hostel A"
@@ -951,7 +979,7 @@ export default function MarketplaceSellPage() {
                                           color: darkMode ? '#64748b' : '#94a3b8',
                                         }}
                                       >
-                                        <Trash2 className="w-4 h-4" />
+                                        <DeleteIcon className="w-4 h-4" />
                                       </button>
                                     )}
                                   </motion.div>
@@ -970,7 +998,7 @@ export default function MarketplaceSellPage() {
                                   backgroundColor: 'transparent',
                                 }}
                               >
-                                <Plus className="w-4 h-4" /> Add Another Method
+                                <PlusIcon className="w-4 h-4" /> Add Another Method
                               </button>
                             )}
                           </div>
@@ -1015,8 +1043,8 @@ export default function MarketplaceSellPage() {
                               <div key={idx} className="flex items-center justify-between py-1">
                                 <span className="text-sm font-medium" style={{ ...FONT_STYLE, color: darkMode ? '#94a3b8' : '#64748b' }}>{item.label}</span>
                                 {item.valid
-                                  ? <CheckCircle className="w-4.5 h-4.5" style={{ color: '#10b981' }} />
-                                  : <CircleDot className="w-4.5 h-4.5" style={{ color: darkMode ? '#334155' : '#d1d5db' }} />
+                                  ? <ControlCheckCircle className="w-4.5 h-4.5" style={{ color: '#10b981' }} />
+                                  : <ControlRadio className="w-4.5 h-4.5" style={{ color: darkMode ? '#334155' : '#d1d5db' }} />
                                 }
                               </div>
                             ))}
@@ -1026,7 +1054,7 @@ export default function MarketplaceSellPage() {
                         {suggestions.length > 0 && (
                           <div className="p-4 rounded-2xl border" style={{ backgroundColor: darkMode ? 'rgba(120,53,15,0.15)' : '#fffbeb', borderColor: darkMode ? 'rgba(245,158,11,0.2)' : '#fde68a' }}>
                             <h4 className="text-xs font-bold flex items-center gap-1.5 mb-2" style={{ ...FONT_STYLE, color: darkMode ? '#fbbf24' : '#92400e' }}>
-                              <TrendingUp className="w-3.5 h-3.5" /> Tips to improve
+                              <ArtTrendingUp className="w-3.5 h-3.5" /> Tips to improve
                             </h4>
                             <ul className="space-y-1">
                               {suggestions.slice(0, 3).map((s, i) => (
@@ -1056,7 +1084,7 @@ export default function MarketplaceSellPage() {
                     backgroundColor: 'transparent',
                   }}
                 >
-                  <ArrowLeft className="w-4 h-4" /> Back
+                  <ControlArrowLeft className="w-4 h-4" /> Back
                 </button>
 
                 {currentStep < STEPS.length - 1 ? (
@@ -1065,7 +1093,7 @@ export default function MarketplaceSellPage() {
                     className="px-7 py-3 rounded-xl font-bold flex items-center gap-2 text-sm text-white transition-all"
                     style={{ ...FONT_STYLE, backgroundColor: '#0ea5e9', boxShadow: '0 4px 14px -3px rgba(14,165,233,0.35)' }}
                   >
-                    Continue <ArrowRight className="w-4 h-4" />
+                    Continue <ActionArrowRight className="w-4 h-4" />
                   </button>
                 ) : (
                   <button
@@ -1074,7 +1102,7 @@ export default function MarketplaceSellPage() {
                     className="px-8 py-3 rounded-xl font-bold flex items-center gap-2 text-sm text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     style={{ ...FONT_STYLE, backgroundColor: '#10b981', boxShadow: '0 4px 14px -3px rgba(16,185,129,0.35)' }}
                   >
-                    {loading ? <><Loader className="w-4 h-4 animate-spin" /> Publishing...</> : <><Shield className="w-4 h-4" /> Publish Listing</>}
+                    {loading ? <><ControlLoader className="w-4 h-4 animate-spin" /> Publishing...</> : <><ArtShield className="w-4 h-4" /> Publish Listing</>}
                   </button>
                 )}
               </div>

@@ -6,10 +6,7 @@ import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
-import { LinkRoundIcon as LinkRound } from "@solar-icons/react/bold-duotone/link-round";
-import { HourglassIcon as Hourglass } from "@solar-icons/react/bold-duotone/hourglass";
-import { ShieldCheckIcon as ShieldCheck } from "@solar-icons/react/bold-duotone/shield-check";
-import { CloseIcon as Close } from "@solar-icons/react/linear/close";
+import { ArtHourglass, ArtShieldCheck, ControlClose, ControlLink } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { RESOURCE_STRINGS } from "../../constants/resourceStrings";
 import { domainOf, RESOURCE_TYPES, safeUrl } from "../../utils/resourceModel";
@@ -37,7 +34,7 @@ function ChoiceChips({ label, options, value, onChange, iconFor, labelFor, error
           const Icon = iconFor(key);
           return (
             <ButtonBase key={key} role="radio" aria-checked={on} onClick={() => onChange(key)} sx={{ minHeight: 44, px: 1.75, gap: 0.75, borderRadius: `${t.radius.pill}px`, fontSize: 14, fontWeight: 720, border: `1px solid ${on ? "transparent" : error ? c.danger : c.border}`, backgroundColor: on ? t.brand.yellow : c.surface, color: on ? t.brand.inkNavy : c.textSecondary, "&.Mui-focusVisible": { outline: `2px solid ${c.focus}`, outlineOffset: 2 } }}>
-              <Icon size={19} aria-hidden />
+              <Icon size={20} aria-hidden />
               {labelFor(key)}
             </ButtonBase>
           );
@@ -69,7 +66,7 @@ export function LinkField({ value, onChange, onGuess, error }) {
       required
       fullWidth
       sx={{ "& .MuiOutlinedInput-root": { borderRadius: `${t.radius.md}px` } }}
-      slotProps={{ htmlInput: { inputMode: "url", autoComplete: "url" }, input: { startAdornment: <InputAdornment position="start"><LinkRound size={20} color={t.color.textMuted} aria-hidden /></InputAdornment> } }}
+      slotProps={{ htmlInput: { inputMode: "url", autoComplete: "url" }, input: { startAdornment: <InputAdornment position="start"><ControlLink size={20} color={t.color.textMuted} aria-hidden /></InputAdornment> } }}
     />
   );
 }
@@ -128,7 +125,7 @@ export function TagInput({ value, onChange }) {
             <Box component="li" key={tag} sx={{ display: "inline-flex", alignItems: "center", gap: 0.25, pl: 1.25, pr: 0.25, borderRadius: `${t.radius.pill}px`, fontSize: 13, fontWeight: 700, backgroundColor: c.surfaceInteractive, color: c.textSecondary }}>
               #{tag}
               <IconButton size="small" onClick={() => onChange(value.filter((x) => x !== tag))} aria-label={f.removeTag(tag)} sx={{ width: 32, height: 32, color: c.textMuted }}>
-                <Close size={14} aria-hidden />
+                <ControlClose size={14} aria-hidden />
               </IconButton>
             </Box>
           ))}
@@ -142,7 +139,7 @@ export function InReviewStamp() {
   const t = useRideTokens();
   return (
     <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1, py: 0.35, borderRadius: `${t.radius.pill}px`, fontSize: 12, fontWeight: 850, letterSpacing: "0.1em", textTransform: "uppercase", backgroundColor: t.brand.yellow, color: t.brand.inkNavy }}>
-      <Hourglass size={14} aria-hidden />
+      <ArtHourglass size={14} aria-hidden />
       {S.manage.inReview}
     </Box>
   );
@@ -153,7 +150,7 @@ export function LiveStamp() {
   const c = t.color;
   return (
     <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1, py: 0.35, borderRadius: `${t.radius.pill}px`, fontSize: 12, fontWeight: 850, letterSpacing: "0.1em", textTransform: "uppercase", background: `linear-gradient(${c.successSoft}, ${c.successSoft}), ${c.surface}`, color: c.success }}>
-      <ShieldCheck size={14} aria-hidden />
+      <ArtShieldCheck size={14} aria-hidden />
       {S.manage.live}
     </Box>
   );

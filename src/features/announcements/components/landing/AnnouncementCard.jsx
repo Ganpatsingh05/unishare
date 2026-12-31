@@ -4,10 +4,7 @@ import { forwardRef } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import { AnimatePresence, m } from "framer-motion";
-import { SirenRoundedIcon as SirenRounded } from "@solar-icons/react/bold-duotone/siren-rounded";
-import { LinkRoundIcon as LinkRound } from "@solar-icons/react/bold-duotone/link-round";
-import { CopyCheckIcon as CopyCheck } from "@solar-icons/react/bold-duotone/copy-check";
-import { AltArrowDownIcon as AltArrowDown } from "@solar-icons/react/linear/alt-arrow-down";
+import { ArtSiren, ControlChevronDown, ControlCopyCheck, ControlLink } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { ANNOUNCEMENT_STRINGS } from "../../constants/announcementStrings";
 import { tagIcon } from "./tagIcons";
@@ -68,7 +65,7 @@ const AnnouncementCard = forwardRef(function AnnouncementCard({ item, expanded, 
         {stamp}
         {urgent ? (
           <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1, py: 0.35, borderRadius: `${t.radius.pill}px`, fontSize: 12, fontWeight: 850, letterSpacing: "0.1em", textTransform: "uppercase", background: `linear-gradient(${c.dangerSoft}, ${c.dangerSoft}), ${c.surface}`, color: c.danger }}>
-            <SirenRounded size={15} aria-hidden />
+            <ArtSiren size={16} aria-hidden />
             {s.urgent}
           </Box>
         ) : null}
@@ -79,7 +76,7 @@ const AnnouncementCard = forwardRef(function AnnouncementCard({ item, expanded, 
           const Icon = tagIcon(tag);
           return (
             <Box key={tag} component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1, py: 0.35, borderRadius: `${t.radius.pill}px`, fontSize: 12.5, fontWeight: 700, backgroundColor: c.actionSoft, color: c.accentText }}>
-              <Icon size={15} aria-hidden />
+              <Icon size={16} aria-hidden />
               {ANNOUNCEMENT_STRINGS.tags[tag] || tag}
             </Box>
           );
@@ -109,11 +106,11 @@ const AnnouncementCard = forwardRef(function AnnouncementCard({ item, expanded, 
         </Box>
         <Box sx={{ display: preview ? "none" : "flex", gap: 0.5 }}>
           {long ? (
-            <Button size="small" onClick={onToggle} aria-expanded={expanded} aria-controls={bodyId} endIcon={<Box component={m.span} animate={{ rotate: expanded ? 180 : 0 }} sx={{ display: "inline-flex" }}><AltArrowDown size={16} aria-hidden /></Box>} sx={{ minHeight: 40, color: c.accentText }}>
+            <Button size="small" onClick={onToggle} aria-expanded={expanded} aria-controls={bodyId} endIcon={<Box component={m.span} animate={{ rotate: expanded ? 180 : 0 }} sx={{ display: "inline-flex" }}><ControlChevronDown size={16} aria-hidden /></Box>} sx={{ minHeight: 40, color: c.accentText }}>
               {expanded ? s.less : s.more}
             </Button>
           ) : null}
-          <Button size="small" onClick={onCopy} startIcon={copied ? <CopyCheck size={18} aria-hidden /> : <LinkRound size={18} aria-hidden />} sx={{ minHeight: 40, color: copied ? c.success : c.textSecondary }}>
+          <Button size="small" onClick={onCopy} startIcon={copied ? <ControlCopyCheck size={18} aria-hidden /> : <ControlLink size={18} aria-hidden />} sx={{ minHeight: 40, color: copied ? c.success : c.textSecondary }}>
             <AnimatePresence mode="wait" initial={false}>
               <m.span key={copied ? "y" : "n"} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.14 }}>
                 {copied ? s.copied : s.copy}

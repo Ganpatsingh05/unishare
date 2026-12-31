@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Bell, CheckCheck, Trash2, MessageCircle, Megaphone, AlertTriangle, Info, Loader2 } from "lucide-react";
+import { DeleteIcon } from "@components/ui/actionIcons";
+import { CheckCheck, MessageCircle, AlertTriangle, Info, Loader2 } from "lucide-react";
+import { NotificationsIcon } from "@components/ui/navigationIcons";
+import { AnnouncementsIcon as Megaphone } from "@components/ui/featureIcons";
 import { markNotificationAsRead, markAllNotificationsAsRead, deleteUserNotification } from '@lib/api/notifications';
 
 // Utility function to format date/time
@@ -233,7 +236,7 @@ const NotificationPanel = React.memo(({ open, onClose, darkMode, notifications: 
         {/* Header */}
         <div className="px-4 pt-1 pb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Bell className={`w-5 h-5 ${darkMode ? 'text-yellow-300' : 'text-blue-600'}`} />
+            <NotificationsIcon className={`w-5 h-5 ${darkMode ? 'text-yellow-300' : 'text-blue-600'}`} />
             <h2 className={`text-base font-semibold ${darkMode ? 'text-gray-100' : 'text-gray-900'}`}>Notifications</h2>
             {unreadCount > 0 && (
               <span className={`ml-1 text-xs px-2 py-0.5 rounded-full ${darkMode ? 'bg-yellow-300/20 text-yellow-300' : 'bg-blue-100 text-blue-700'}`}>{unreadCount}</span>
@@ -277,7 +280,7 @@ const NotificationPanel = React.memo(({ open, onClose, darkMode, notifications: 
           {list.length === 0 ? (
             <div className={`text-center py-12 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
               <div className={`w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center ${darkMode ? 'bg-gray-800' : 'bg-gray-100'}`}>
-                <Bell className={`w-8 h-8 ${darkMode ? 'text-gray-600' : 'text-gray-400'}`} />
+                <NotificationsIcon className={`w-8 h-8 ${darkMode ? 'text-gray-600' : 'text-gray-400'}`} />
               </div>
               <p className="text-sm font-medium mb-2">
                 {filter === 'Unread' 
@@ -344,7 +347,7 @@ const NotificationPanel = React.memo(({ open, onClose, darkMode, notifications: 
                     {removing[n.id] ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
-                      <Trash2 className="w-4 h-4" />
+                      <DeleteIcon className="w-4 h-4" />
                     )}
                   </button>
                 </li>
@@ -357,7 +360,7 @@ const NotificationPanel = React.memo(({ open, onClose, darkMode, notifications: 
         <div className={`px-4 py-3 flex items-center justify-between border-t ${darkMode ? 'border-gray-800' : 'border-gray-200'}`}>
           <button onClick={onClose} className={`${darkMode ? 'text-gray-300' : 'text-gray-700'} text-sm`}>Close</button>
           <button onClick={clearAll} className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm ${darkMode ? 'bg-red-500/10 text-red-300 hover:bg-red-500/20' : 'bg-red-50 text-red-600 hover:bg-red-100'}`}>
-            <Trash2 className="w-4 h-4" />
+            <DeleteIcon className="w-4 h-4" />
             Clear all
           </button>
         </div>
@@ -368,7 +371,7 @@ const NotificationPanel = React.memo(({ open, onClose, darkMode, notifications: 
         <div className={`w-[22rem] lg:w-[24rem] xl:w-[26rem] rounded-2xl shadow-2xl border overflow-hidden ${darkMode ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200'} animate-dropdown-in`}>
           <div className="px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Bell className={`w-5 h-5 ${darkMode ? 'text-yellow-300' : 'text-blue-600'}`} />
+              <NotificationsIcon className={`w-5 h-5 ${darkMode ? 'text-yellow-300' : 'text-blue-600'}`} />
               <h3 className={`text-sm font-semibold ${darkMode ? 'text-gray-100' : 'text-gray-900'}`}>Notifications</h3>
               {unreadCount > 0 && (
                 <span className={`ml-1 text-xs px-2 py-0.5 rounded-full ${darkMode ? 'bg-yellow-300/20 text-yellow-300' : 'bg-blue-100 text-blue-700'}`}>{unreadCount}</span>
@@ -410,7 +413,7 @@ const NotificationPanel = React.memo(({ open, onClose, darkMode, notifications: 
             {list.length === 0 ? (
               <div className={`text-center py-10 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
                 <div className={`w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center ${darkMode ? 'bg-gray-800' : 'bg-gray-100'}`}>
-                  <Bell className={`w-6 h-6 ${darkMode ? 'text-gray-600' : 'text-gray-400'}`} />
+                  <NotificationsIcon className={`w-6 h-6 ${darkMode ? 'text-gray-600' : 'text-gray-400'}`} />
                 </div>
                 <p className="text-sm font-medium mb-1">
                   {filter === 'Unread' 
@@ -477,7 +480,7 @@ const NotificationPanel = React.memo(({ open, onClose, darkMode, notifications: 
                       {removing[n.id] ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
                       ) : (
-                        <Trash2 className="w-4 h-4" />
+                        <DeleteIcon className="w-4 h-4" />
                       )}
                     </button>
                   </li>
@@ -488,7 +491,7 @@ const NotificationPanel = React.memo(({ open, onClose, darkMode, notifications: 
           <div className={`px-4 py-3 flex items-center justify-between border-t ${darkMode ? 'border-gray-800' : 'border-gray-200'}`}>
             <button onClick={onClose} className={`${darkMode ? 'text-gray-300' : 'text-gray-700'} text-sm`}>Close</button>
             <button onClick={clearAll} className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm ${darkMode ? 'bg-red-500/10 text-red-300 hover:bg-red-500/20' : 'bg-red-50 text-red-600 hover:bg-red-100'}`}>
-              <Trash2 className="w-4 h-4" />
+              <DeleteIcon className="w-4 h-4" />
               Clear all
             </button>
           </div>

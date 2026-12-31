@@ -1,12 +1,12 @@
 import Box from "@mui/material/Box";
-import { MapPinLine } from "@phosphor-icons/react";
+import { ArtMapPinLine } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
 
 /**
  * Small uppercase label above a heading. The leading mark is a section icon
  * set on a short route tick, so every section reads as a stop on one line.
  */
-export function Eyebrow({ children, icon: Icon = MapPinLine, sx }) {
+export function Eyebrow({ children, icon: Icon = ArtMapPinLine, sx }) {
   const t = useRideTokens();
   return (
     <Box
@@ -28,7 +28,7 @@ export function Eyebrow({ children, icon: Icon = MapPinLine, sx }) {
         aria-hidden
         sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: t.color.accentText }}
       >
-        <Icon size={16} weight="duotone" />
+        <Icon size={16} />
         <Box
           component="span"
           sx={{

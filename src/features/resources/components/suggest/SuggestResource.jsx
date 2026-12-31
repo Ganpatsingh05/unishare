@@ -1,5 +1,6 @@
 "use client";
 
+import SignInPrompt from "@components/ui/SignInPrompt";
 import { useState } from "react";
 import Link from "next/link";
 import Box from "@mui/material/Box";
@@ -7,14 +8,15 @@ import Button from "@mui/material/Button";
 import Skeleton from "@mui/material/Skeleton";
 import TextField from "@mui/material/TextField";
 import { m, useReducedMotion } from "framer-motion";
-import { ArrowLeftIcon as ArrowLeft } from "@solar-icons/react/linear/arrow-left";
-import { ArrowRightIcon as ArrowRight } from "@solar-icons/react/linear/arrow-right";
-import { AddCircleIcon as AddCircle } from "@solar-icons/react/bold-duotone/add-circle";
-import { LinkRoundIcon as LinkRound } from "@solar-icons/react/bold-duotone/link-round";
-import { DocumentTextIcon as DocumentText } from "@solar-icons/react/bold-duotone/document-text";
-import { LibraryIcon as Library } from "@solar-icons/react/bold-duotone/library";
-import { ShieldCheckIcon as ShieldCheck } from "@solar-icons/react/bold-duotone/shield-check";
-import { Login2Icon as Login2 } from "@solar-icons/react/bold-duotone/login-2";
+import {
+  ActionArrowRight,
+  ArtFileText,
+  ArtLibrary,
+  ArtLink,
+  ArtShieldCheck,
+  ControlArrowLeft,
+} from "@components/ui/interfaceIcons";
+import { PlusIcon } from "@components/ui/actionIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import useRideFeedback, { RideFeedbackProvider } from "@features/rides/hooks/useRideFeedback";
 import Panel from "@features/rides/components/landing/primitives/Panel";
@@ -105,16 +107,7 @@ function SuggestContent() {
   if (authLoading) {
     body = <Skeleton variant="rounded" height={520} sx={{ borderRadius: `${t.radius.xl}px` }} />;
   } else if (!isAuthenticated) {
-    body = (
-      <Panel radius="xl" sx={{ p: { xs: 3, sm: 5 }, textAlign: "center", maxWidth: 560, mx: "auto" }}>
-        <Box sx={{ mx: "auto", mb: 2, display: "grid", placeItems: "center", width: 64, height: 64, borderRadius: "50%", backgroundColor: c.actionSoft, color: c.accentText }}>
-          <Login2 size={32} aria-hidden />
-        </Box>
-        <Box component="h2" sx={{ m: 0, fontSize: 22, fontWeight: 760 }}>{s.signIn.title}</Box>
-        <Box component="p" sx={{ mt: 1, mb: 3, color: c.textSecondary, fontSize: 15.5, lineHeight: 1.5 }}>{s.signIn.body}</Box>
-        <Button component={Link} href={`/login?redirect=${encodeURIComponent("/resources/suggest")}`} variant="contained" size="large" sx={{ minHeight: 52, px: 4, borderRadius: `${t.radius.pill}px` }}>{s.signIn.cta}</Button>
-      </Panel>
-    );
+    body = <SignInPrompt {...s.signIn} />;
   } else if (done) {
     body = (
       <Panel radius="xl" sx={{ p: { xs: 3, sm: 5 }, display: "grid", gap: { xs: 3, md: 5 }, gridTemplateColumns: { xs: "1fr", md: "360px 1fr" }, alignItems: "center" }}>
@@ -125,9 +118,9 @@ function SuggestContent() {
           <Box component="h2" sx={{ m: 0, fontSize: { xs: 26, md: 32 }, fontWeight: 800, letterSpacing: "-0.02em" }}>{s.done.title}</Box>
           <Box component="p" sx={{ mt: 1, mb: 3, maxWidth: 440, fontSize: 16, lineHeight: 1.55, color: c.textSecondary }}>{s.done.body}</Box>
           <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-            <Button component={Link} href="/resources" variant="contained" endIcon={<ArrowRight size={18} aria-hidden />} sx={{ minHeight: 48, px: 3, borderRadius: `${t.radius.pill}px` }}>{s.done.library}</Button>
+            <Button component={Link} href="/resources" variant="contained" endIcon={<ActionArrowRight size={18} aria-hidden />} sx={{ minHeight: 48, px: 3, borderRadius: `${t.radius.pill}px` }}>{s.done.library}</Button>
             <SuggestionsLink sx={{ minHeight: 48 }} />
-            <Button variant="text" onClick={reset} startIcon={<AddCircle size={19} aria-hidden />} sx={{ minHeight: 48, px: 2 }}>{s.done.another}</Button>
+            <Button variant="text" onClick={reset} startIcon={<PlusIcon size={20} aria-hidden />} sx={{ minHeight: 48, px: 2 }}>{s.done.another}</Button>
           </Box>
         </Box>
       </Panel>
@@ -136,7 +129,7 @@ function SuggestContent() {
     body = (
       <Box component="form" noValidate onSubmit={submit} sx={{ display: "grid", gap: 3, gridTemplateColumns: { xs: "minmax(0, 1fr)", lg: "minmax(0, 1fr) 380px" }, alignItems: "start" }}>
         <Box sx={{ minWidth: 0, display: "flex", flexDirection: "column", gap: 2.5 }}>
-          <Section icon={LinkRound} title={s.sections.link} index={1}>
+          <Section icon={ArtLink} title={s.sections.link} index={1}>
             <LinkField
               value={form.url}
               onChange={(next) => setForm((p) => ({ ...p, url: next }))}
@@ -148,7 +141,7 @@ function SuggestContent() {
               error={show("url")}
             />
           </Section>
-          <Section icon={DocumentText} title={s.sections.about} index={2}>
+          <Section icon={ArtFileText} title={s.sections.about} index={2}>
             <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
               <Box>
                 <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 0.5 }}><Counter n={form.title.length} max={LIMITS.title} /></Box>
@@ -161,7 +154,7 @@ function SuggestContent() {
               <TagInput value={form.tags} onChange={(tags) => setForm((p) => ({ ...p, tags }))} />
             </Box>
           </Section>
-          <Section icon={Library} title={s.sections.shelf} index={3}>
+          <Section icon={ArtLibrary} title={s.sections.shelf} index={3}>
             <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
               <CategoryPicker value={form.category} onChange={(category) => setForm((p) => ({ ...p, category }))} error={Boolean(show("category"))} />
               <TypePicker
@@ -181,7 +174,7 @@ function SuggestContent() {
           <ResourceCard item={preview} preview />
           <Panel radius="xl" sx={{ p: 2.25, display: "flex", flexDirection: "column", gap: 1.75 }}>
             <Box sx={{ display: "flex", gap: 1.25, alignItems: "flex-start", fontSize: 13.5, lineHeight: 1.5, color: c.textSecondary }}>
-              <ShieldCheck size={22} color={c.accentText} aria-hidden style={{ flexShrink: 0 }} />
+              <ArtShieldCheck size={22} color={c.accentText} aria-hidden style={{ flexShrink: 0 }} />
               {s.review}
             </Box>
             <Button type="submit" variant="contained" size="large" disabled={busy} sx={{ minHeight: 52, borderRadius: `${t.radius.pill}px`, fontSize: 16 }}>{busy ? s.submitting : s.submit}</Button>
@@ -195,7 +188,7 @@ function SuggestContent() {
     <Box sx={{ width: "100%", maxWidth: t.layout.maxWidth + 2 * t.layout.gutterDesktop, mx: "auto", px: { xs: `${t.layout.gutterMobile}px`, sm: `${t.layout.gutterTablet}px`, lg: `${t.layout.gutterDesktop}px` }, pt: { xs: 2, md: 4 }, pb: { xs: 12, md: 9 } }}>
       <Box component="header" sx={{ mb: { xs: 2.5, md: 3.5 } }}>
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1.5, mb: 1 }}>
-          <Button component={Link} href="/resources" variant="text" startIcon={<ArrowLeft size={18} aria-hidden />} sx={{ minHeight: 40, px: 1, ml: -1, color: c.textSecondary }}>{s.back}</Button>
+          <Button component={Link} href="/resources" variant="text" startIcon={<ControlArrowLeft size={18} aria-hidden />} sx={{ minHeight: 40, px: 1, ml: -1, color: c.textSecondary }}>{s.back}</Button>
           {isAuthenticated ? <SuggestionsLink /> : null}
         </Box>
         <Box component="h1" sx={{ m: 0, fontFamily: t.typography.family, fontSize: { xs: 30, sm: 38, md: 44 }, lineHeight: 1.06, fontWeight: t.typography.displayWeight, letterSpacing: t.typography.displayTracking }}>{s.title}</Box>

@@ -8,10 +8,9 @@ import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import InputBase from "@mui/material/InputBase";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { MagnifierIcon as Magnifier } from "@solar-icons/react/line-duotone/magnifier";
-import { TagPriceIcon as TagPrice } from "@solar-icons/react/bold-duotone/tag-price";
-import { ArrowDownIcon as ArrowDown } from "@solar-icons/react/linear/arrow-down";
-import { CloseIcon as Close } from "@solar-icons/react/linear/close";
+import { SearchIcon } from "@components/ui/navigationIcons";
+import { MarketplaceIcon } from "@components/ui/featureIcons";
+import { ControlArrowDown, ControlClose } from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import Panel from "@features/rides/components/landing/primitives/Panel";
 import StateBlock from "@features/rides/components/landing/primitives/StateBlock";
@@ -114,7 +113,7 @@ function LandingContent() {
         <StateBlock
           title={none ? s.empty.noneTitle : s.empty.title}
           body={none ? s.empty.noneBody : s.empty.body}
-          action={filtered ? <Button variant="contained" onClick={reset} sx={{ minHeight: 44 }}>{s.empty.reset}</Button> : <Button component={Link} href="/marketplace/sell" variant="contained" startIcon={<TagPrice size={18} aria-hidden />} sx={{ minHeight: 44 }}>{s.hero.sell}</Button>}
+          action={filtered ? <Button variant="contained" onClick={reset} sx={{ minHeight: 44 }}>{s.empty.reset}</Button> : <Button component={Link} href="/marketplace/sell" variant="contained" startIcon={<MarketplaceIcon size={18} aria-hidden />} sx={{ minHeight: 44 }}>{s.hero.sell}</Button>}
         />
       </Panel>
     );
@@ -146,8 +145,8 @@ function LandingContent() {
           <CoinTitle id="mk-title" before={s.hero.titleBefore} accent={s.hero.titleAccent} sx={{ m: 0, fontFamily: t.typography.family, fontSize: { xs: 38, sm: 52, md: 60 }, lineHeight: 1.02, fontWeight: t.typography.displayWeight, letterSpacing: t.typography.displayTracking, color: c.text }} />
           <Box component="p" sx={{ m: 0, mt: 2, mb: 3, maxWidth: 480, fontSize: 16.5, lineHeight: 1.55, color: c.textSecondary }}>{s.hero.lead}</Box>
           <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-            <Button component={Link} href="/marketplace/sell" variant="contained" startIcon={<TagPrice size={20} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>{s.hero.sell}</Button>
-            <Button component="a" href="#mk-market" variant="outlined" endIcon={<ArrowDown size={18} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>{s.hero.browse}</Button>
+            <Button component={Link} href="/marketplace/sell" variant="contained" startIcon={<MarketplaceIcon size={20} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>{s.hero.sell}</Button>
+            <Button component="a" href="#mk-market" variant="outlined" endIcon={<ControlArrowDown size={18} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>{s.hero.browse}</Button>
           </Box>
         </Box>
         <Receipt items={items} status={status} onOpen={openFromReceipt} />
@@ -160,9 +159,9 @@ function LandingContent() {
             <Box aria-live="polite" sx={{ mt: 0.5, fontSize: 14.5, color: c.textSecondary }}>{status === "ready" ? s.market.count(results.length) : s.market.loading}</Box>
           </Box>
           <Box sx={{ width: { xs: "100%", md: 420 }, display: "flex", alignItems: "center", gap: 1.25, minHeight: 52, px: 1.75, borderRadius: `${t.radius.pill}px`, backgroundColor: c.surface, border: `1px solid ${c.borderStrong}`, transition: "border-color 160ms ease, box-shadow 160ms ease", "&:focus-within": { borderColor: c.action, boxShadow: `0 0 0 3px ${c.actionSoft}` } }}>
-            <Magnifier size={22} color={c.accentText} aria-hidden />
+            <SearchIcon size={22} color={c.accentText} aria-hidden />
             <InputBase value={query} onChange={(e) => { setQuery(e.target.value.slice(0, 80)); setShown(STEP); }} placeholder={s.market.searchPlaceholder} inputProps={{ "aria-label": s.market.searchLabel, type: "search", enterKeyHint: "search" }} sx={{ flex: 1, fontSize: 15.5, fontWeight: 600, color: c.text, "& input::placeholder": { color: c.textMuted, opacity: 1 }, "& input::-webkit-search-cancel-button": { display: "none" } }} />
-            {query ? <IconButton onClick={() => setQuery("")} aria-label={s.market.clear} sx={{ width: 36, height: 36, color: c.textMuted }}><Close size={18} aria-hidden /></IconButton> : null}
+            {query ? <IconButton onClick={() => setQuery("")} aria-label={s.market.clear} sx={{ width: 36, height: 36, color: c.textMuted }}><ControlClose size={18} aria-hidden /></IconButton> : null}
           </Box>
         </Box>
         <Box sx={{ display: "flex", flexDirection: "column", gap: 1, mb: 3 }}>

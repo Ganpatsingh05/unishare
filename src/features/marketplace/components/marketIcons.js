@@ -1,24 +1,25 @@
-// Solar "Bold Duotone" icons (@solar-icons/react) for marketplace categories.
-import { BicyclingIcon } from "@solar-icons/react/bold-duotone/bicycling";
-import { BookIcon } from "@solar-icons/react/bold-duotone/book";
-import { BoxIcon } from "@solar-icons/react/bold-duotone/box";
-import { GamepadIcon } from "@solar-icons/react/bold-duotone/gamepad";
-import { HeadphonesRoundIcon } from "@solar-icons/react/bold-duotone/headphones-round";
-import { LaptopIcon } from "@solar-icons/react/bold-duotone/laptop";
-import { SofaIcon } from "@solar-icons/react/bold-duotone/sofa";
-import { WidgetIcon } from "@solar-icons/react/bold-duotone/widget";
+import {
+  ArtBike,
+  ArtBook,
+  ArtGamepad,
+  ArtHeadphones,
+  ArtLaptop,
+  ArtPackage,
+  ArtSofa,
+} from "@components/ui/interfaceIcons";
+import { MarketplaceIcon } from "@components/ui/featureIcons";
 
 const ICONS = {
-  all: WidgetIcon,
-  electronics: LaptopIcon,
-  books: BookIcon,
-  furniture: SofaIcon,
-  accessories: HeadphonesRoundIcon,
-  cycles: BicyclingIcon,
-  gaming: GamepadIcon,
-  other: BoxIcon,
+  all: MarketplaceIcon,
+  electronics: ArtLaptop,
+  books: ArtBook,
+  furniture: ArtSofa,
+  accessories: ArtHeadphones,
+  cycles: ArtBike,
+  gaming: ArtGamepad,
+  other: ArtPackage,
 };
-export const categoryIcon = (key) => ICONS[key] || BoxIcon;
+export const categoryIcon = (key) => ICONS[key] || ArtPackage;
 
 // Condition colours: light, dark.
 const CONDITION_COLORS = {

@@ -6,7 +6,15 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import ButtonBase from "@mui/material/ButtonBase";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { Bed, CalendarCheck, ImageSquare, MapPin, Plus, Rows, SquaresFour } from "@phosphor-icons/react";
+import { PlusIcon } from "@components/ui/actionIcons";
+import {
+  ArtBed,
+  ArtCalendarCheck,
+  ArtImage,
+  ControlGrid,
+  ControlMapPin,
+  ControlRows,
+} from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { formatRupee } from "@features/rides/utils/rideFormat";
 import Panel from "@features/rides/components/landing/primitives/Panel";
@@ -65,8 +73,8 @@ function ViewToggle({ value, onChange }) {
   const t = useRideTokens();
   const c = t.color;
   const options = [
-    { key: "grid", label: s.view.grid, icon: SquaresFour },
-    { key: "list", label: s.view.list, icon: Rows },
+    { key: "grid", label: s.view.grid, icon: ControlGrid },
+    { key: "list", label: s.view.list, icon: ControlRows },
   ];
   return (
     <Box role="radiogroup" aria-label={s.view.label} sx={{ display: "inline-flex", p: 0.5, gap: 0.5, borderRadius: `${t.radius.pill}px`, backgroundColor: c.surfaceInteractive }}>
@@ -74,9 +82,9 @@ function ViewToggle({ value, onChange }) {
         const on = o.key === value;
         const Icon = o.icon;
         return (
-          <ButtonBase key={o.key} role="radio" aria-checked={on} aria-label={o.label} onClick={() => onChange(o.key)} sx={{ position: "relative", width: 40, height: 38, borderRadius: `${t.radius.pill}px`, color: on ? c.text : c.textOnInset, "&.Mui-focusVisible": { outline: `2px solid ${c.focus}` } }}>
+          <ButtonBase key={o.key} role="radio" aria-checked={on} aria-label={o.label} onClick={() => onChange(o.key)} sx={{ position: "relative", width: { xs: 44, sm: 48 }, height: { xs: 40, sm: 46 }, borderRadius: `${t.radius.pill}px`, color: on ? c.text : c.textOnInset, "&.Mui-focusVisible": { outline: `2px solid ${c.focus}` } }}>
             {on ? <Box component={m.span} layoutId="hs-view-pill" transition={t.motion.spring} aria-hidden sx={{ position: "absolute", inset: 0, borderRadius: "inherit", backgroundColor: c.surface, boxShadow: t.elevation[1] }} /> : null}
-            <Icon size={18} weight={on ? "fill" : "regular"} style={{ position: "relative" }} aria-hidden />
+            <Icon size={18} style={{ position: "relative" }} aria-hidden />
           </ButtonBase>
         );
       })}
@@ -92,7 +100,7 @@ function RoomRow({ room, headingId }) {
   return (
     <Box component="article" aria-labelledby={headingId} sx={{ position: "relative", display: "grid", gridTemplateColumns: { xs: "112px minmax(0, 1fr)", sm: "180px minmax(0, 1fr) auto" }, gap: 2, p: 1.25, borderRadius: `${t.radius.lg}px`, backgroundColor: c.surface, border: `1px solid ${c.border}`, "&:hover": { boxShadow: t.elevation[2] }, "&:focus-within": { borderColor: c.action } }}>
       <Box sx={{ position: "relative", aspectRatio: "4 / 3", borderRadius: `${t.radius.md}px`, overflow: "hidden", backgroundColor: c.surfaceInteractive, display: "grid", placeItems: "center", color: c.textOnInset }}>
-        {room.photos[0] ? <Box component="img" src={room.photos[0]} alt="" loading="lazy" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /> : <ImageSquare size={28} weight="duotone" aria-hidden />}
+        {room.photos[0] ? <Box component="img" src={room.photos[0]} alt="" loading="lazy" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /> : <ArtImage size={28} aria-hidden />}
       </Box>
       <Box sx={{ minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap: 0.75 }}>
         <Box component="h3" id={headingId} sx={{ m: 0, fontSize: 16, fontWeight: 700, lineHeight: 1.3 }}>
@@ -102,14 +110,14 @@ function RoomRow({ room, headingId }) {
         </Box>
         {room.location ? (
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, fontSize: 13.5, color: c.textSecondary, minWidth: 0 }}>
-            <MapPin size={15} weight="duotone" aria-hidden style={{ flexShrink: 0 }} />
+            <ControlMapPin size={16} aria-hidden style={{ flexShrink: 0 }} />
             <Box component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{room.location}</Box>
           </Box>
         ) : null}
         <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-          {[{ icon: Bed, text: r.beds(room.beds) }, { icon: CalendarCheck, text: available }].map(({ icon: Icon, text }) => (
+          {[{ icon: ArtBed, text: r.beds(room.beds) }, { icon: ArtCalendarCheck, text: available }].map(({ icon: Icon, text }) => (
             <Box key={text} component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1, py: 0.4, borderRadius: `${t.radius.sm}px`, backgroundColor: c.surfaceInteractive, color: c.textOnInset, fontSize: 12.5, fontWeight: 650 }}>
-              <Icon size={14} weight="duotone" aria-hidden />
+              <Icon size={14} aria-hidden />
               {text}
             </Box>
           ))}
@@ -210,7 +218,7 @@ function SearchContent() {
         <HousingTopBar backHref="/housing" backLabel={s.back} />
         <Box sx={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 2, flexWrap: "wrap" }}>
           <Box component="h1" sx={{ m: 0, fontFamily: t.typography.family, fontSize: { xs: 30, sm: 38, md: 44 }, lineHeight: 1.06, fontWeight: t.typography.displayWeight, letterSpacing: t.typography.displayTracking }}>{s.title}</Box>
-          <Button component={Link} href="/housing/post" variant="contained" startIcon={<Plus size={17} weight="bold" aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>{s.list}</Button>
+          <Button component={Link} href="/housing/post" variant="contained" startIcon={<PlusIcon size={18} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>{s.list}</Button>
         </Box>
       </Box>
 

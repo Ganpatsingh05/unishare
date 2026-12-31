@@ -4,8 +4,7 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState } fro
 import Snackbar from "@mui/material/Snackbar";
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
-import { CheckCircleIcon as CheckCircle } from "@solar-icons/react/bold-duotone/check-circle";
-import { DangerCircleIcon as WarningCircle } from "@solar-icons/react/bold-duotone/danger-circle";
+import { ControlCheckCircle, ControlWarningCircle } from "@components/ui/interfaceIcons";
 import { motion as motionTokens } from "../theme/rideTokens";
 
 const FeedbackContext = createContext(null);
@@ -56,7 +55,7 @@ export function RideFeedbackProvider({ children }) {
   }, []);
 
   const value = useMemo(() => ({ notify, announce }), [notify, announce]);
-  const Icon = toast?.tone === "error" ? WarningCircle : CheckCircle;
+  const Icon = toast?.tone === "error" ? ControlWarningCircle : ControlCheckCircle;
 
   return (
     <FeedbackContext.Provider value={value}>

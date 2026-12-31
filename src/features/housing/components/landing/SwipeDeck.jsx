@@ -7,7 +7,17 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import { AnimatePresence, m, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
-import { ArrowCounterClockwise, ArrowUpRight, Bed, CalendarCheck, Heart, ImageSquare, MapPin, X } from "@phosphor-icons/react";
+import {
+  ActionHeart,
+  ArtBed,
+  ArtCalendarCheck,
+  ArtHeart,
+  ArtImage,
+  ArtMapPin,
+  ControlArrowUpRight,
+  ControlClose,
+  ControlReset,
+} from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { formatRupee } from "@features/rides/utils/rideFormat";
 import { HOUSING_STRINGS } from "../../constants/housingStrings";
@@ -31,7 +41,7 @@ function CardFace({ room, t }) {
         <Box component="img" src={photo} alt="" draggable={false} sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", userSelect: "none" }} />
       ) : (
         <Box sx={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", color: t.color.textMuted, backgroundColor: t.color.surfaceInteractive }}>
-          <ImageSquare size={44} weight="duotone" aria-hidden />
+          <ArtImage size={44} aria-hidden />
         </Box>
       )}
       <Box aria-hidden sx={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,18,32,0) 38%, rgba(8,18,32,0.92) 100%)" }} />
@@ -43,7 +53,7 @@ function CardFace({ room, t }) {
         <Box sx={{ mt: 0.25, fontSize: 18, fontWeight: 700, lineHeight: 1.25, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{room.title}</Box>
         {room.location ? (
           <Box sx={{ mt: 0.5, display: "flex", alignItems: "center", gap: 0.5, fontSize: 14, opacity: 0.9, minWidth: 0 }}>
-            <MapPin size={15} weight="fill" aria-hidden style={{ flexShrink: 0 }} />
+            <ArtMapPin size={16} aria-hidden style={{ flexShrink: 0 }} />
             <Box component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               {room.location}
             </Box>
@@ -51,11 +61,11 @@ function CardFace({ room, t }) {
         ) : null}
         <Box sx={{ mt: 1.25, display: "flex", gap: 0.75, flexWrap: "wrap" }}>
           {[
-            { icon: Bed, text: r.beds(room.beds) },
-            { icon: CalendarCheck, text: availability(room) },
+            { icon: ArtBed, text: r.beds(room.beds) },
+            { icon: ArtCalendarCheck, text: availability(room) },
           ].map(({ icon: Icon, text }) => (
             <Box key={text} component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1, py: 0.5, borderRadius: `${t.radius.pill}px`, backgroundColor: "rgba(255,255,255,0.16)", backdropFilter: "blur(6px)", fontSize: 13, fontWeight: 650 }}>
-              <Icon size={14} weight="duotone" aria-hidden />
+              <Icon size={14} aria-hidden />
               {text}
             </Box>
           ))}
@@ -114,7 +124,7 @@ function TopCard({ room, onDecide, reduce, t }) {
       <Box sx={{ position: "absolute", bottom: 18, right: 18, zIndex: 2 }}>
         <Tooltip title={s.open}>
           <IconButton component={Link} href={`/housing/${room.id}`} aria-label={`${s.open}: ${room.title}`} onPointerDown={(event) => event.stopPropagation()} sx={{ width: 44, height: 44, backgroundColor: "rgba(255,255,255,0.18)", backdropFilter: "blur(6px)", color: "#fff", "&:hover": { backgroundColor: "rgba(255,255,255,0.3)" } }}>
-            <ArrowUpRight size={18} weight="bold" aria-hidden />
+            <ControlArrowUpRight size={18} aria-hidden />
           </IconButton>
         </Tooltip>
       </Box>
@@ -217,11 +227,11 @@ export default function SwipeDeck({ rooms, total, onSave, onSkip, onUndo, canUnd
           </>
         ) : (
           <Box sx={{ position: "absolute", inset: 0, borderRadius: `${t.radius.xl}px`, border: `2px dashed ${c.borderStrong}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", gap: 1.25, p: 3 }}>
-            <Heart size={40} weight="duotone" color={t.brand.yellow} aria-hidden />
+            <ArtHeart size={40} color={t.brand.yellow} aria-hidden />
             <Box sx={{ fontSize: 19, fontWeight: 760 }}>{total ? s.doneTitle : s.emptyTitle}</Box>
             <Box sx={{ fontSize: 14.5, color: c.textSecondary, maxWidth: 260, lineHeight: 1.5 }}>{total ? s.doneBody : s.emptyBody}</Box>
             {total ? (
-              <Button variant="outlined" onClick={onReset} startIcon={<ArrowCounterClockwise size={16} aria-hidden />} sx={{ mt: 1, minHeight: 44, borderRadius: `${t.radius.pill}px` }}>
+              <Button variant="outlined" onClick={onReset} startIcon={<ControlReset size={16} aria-hidden />} sx={{ mt: 1, minHeight: 44, borderRadius: `${t.radius.pill}px` }}>
                 {s.again}
               </Button>
             ) : null}
@@ -233,21 +243,21 @@ export default function SwipeDeck({ rooms, total, onSave, onSkip, onUndo, canUnd
         <Tooltip title={s.skip}>
           <span>
             <IconButton aria-label={s.skip} onClick={() => decide("skip")} disabled={!top} sx={roundBtn(c.surface, c.danger)}>
-              <X size={26} weight="bold" aria-hidden />
+              <ControlClose size={26} aria-hidden />
             </IconButton>
           </span>
         </Tooltip>
         <Tooltip title={s.undo}>
           <span>
             <IconButton aria-label={s.undo} onClick={onUndo} disabled={!canUndo} sx={roundBtn(c.surface, c.textSecondary, 44)}>
-              <ArrowCounterClockwise size={18} weight="bold" aria-hidden />
+              <ControlReset size={18} aria-hidden />
             </IconButton>
           </span>
         </Tooltip>
         <Tooltip title={s.save}>
           <span>
             <IconButton aria-label={s.save} onClick={() => decide("save")} disabled={!top} sx={roundBtn(t.brand.yellow, t.brand.inkNavy)}>
-              <Heart size={26} weight="fill" aria-hidden />
+              <ActionHeart size={26} aria-hidden />
             </IconButton>
           </span>
         </Tooltip>

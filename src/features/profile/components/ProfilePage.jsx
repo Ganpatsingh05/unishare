@@ -1,18 +1,15 @@
 "use client";
 
+import SignInPrompt from "@components/ui/SignInPrompt";
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import ButtonBase from "@mui/material/ButtonBase";
 import Skeleton from "@mui/material/Skeleton";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { m, useReducedMotion } from "framer-motion";
-import { SquarePen as PenNewSquare } from "lucide-react";
-import { Share2 as Share } from "lucide-react";
-import { LogIn as Login2 } from "lucide-react";
-import { CircleCheck as CheckCircle } from "lucide-react";
-import { CirclePlus as AddCircle } from "lucide-react";
+import { EditIcon, ShareIcon, PlusIcon } from "@components/ui/actionIcons";
+import { ControlCheckCircle } from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import useRideFeedback, { RideFeedbackProvider } from "@features/rides/hooks/useRideFeedback";
 import Panel from "@features/rides/components/landing/primitives/Panel";
@@ -55,7 +52,7 @@ function Completeness({ profile, onEdit }) {
           {COMPLETENESS.map((k) => (
             <Box component="li" key={k}>
               <ButtonBase onClick={done[k] ? undefined : onEdit} disabled={done[k]} sx={{ gap: 0.5, minHeight: 32, px: 1.1, borderRadius: `${t.radius.pill}px`, fontSize: 12.5, fontWeight: 700, border: `1px solid ${done[k] ? "transparent" : c.border}`, backgroundColor: done[k] ? c.successSoft : c.surface, color: done[k] ? c.success : c.textSecondary, "&.Mui-disabled": { color: c.success }, "&.Mui-focusVisible": { outline: `2px solid ${c.focus}` } }}>
-                {done[k] ? <CheckCircle size={15} aria-hidden /> : <AddCircle size={15} aria-hidden />}
+                {done[k] ? <ControlCheckCircle size={16} aria-hidden /> : <PlusIcon size={16} aria-hidden />}
                 {S.completeness.items[k]}
                 <Box component="span" sx={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>{done[k] ? S.completeness.done : S.completeness.todo}</Box>
               </ButtonBase>
@@ -147,12 +144,7 @@ function ProfileContent() {
   if (me.status === "signedout") {
     return (
       <Box sx={container}>
-        <Panel radius="xl" sx={{ p: { xs: 3, sm: 5 }, textAlign: "center", maxWidth: 560, mx: "auto", mt: 4 }}>
-          <Box sx={{ mx: "auto", mb: 2, display: "grid", placeItems: "center", width: 64, height: 64, borderRadius: "50%", backgroundColor: c.actionSoft, color: c.accentText }}><Login2 size={32} aria-hidden /></Box>
-          <Box component="h1" sx={{ m: 0, fontSize: 24, fontWeight: 800 }}>{S.signIn.title}</Box>
-          <Box component="p" sx={{ mt: 1, mb: 3, color: c.textSecondary, fontSize: 15.5 }}>{S.signIn.body}</Box>
-          <Button component={Link} href={`/login?redirect=${encodeURIComponent("/profile")}`} variant="contained" size="large" sx={{ minHeight: 52, px: 4, borderRadius: `${t.radius.pill}px` }}>{S.signIn.cta}</Button>
-        </Panel>
+        <SignInPrompt {...S.signIn} heading="h1" />
       </Box>
     );
   }
@@ -185,8 +177,8 @@ function ProfileContent() {
           </Box>
           <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 520, fontSize: 14.5, color: c.textMuted }}>{S.hero.lead}</Box>
           <Box sx={{ mt: 3, display: "flex", gap: 1, flexWrap: "wrap" }}>
-            <Button variant="contained" onClick={openEditor} disabled={loading} startIcon={<PenNewSquare size={20} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>{S.hero.edit}</Button>
-            <Button variant="outlined" onClick={share} disabled={loading} startIcon={<Share size={20} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>{S.hero.share}</Button>
+            <Button variant="contained" onClick={openEditor} disabled={loading} startIcon={<EditIcon size={20} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>{S.hero.edit}</Button>
+            <Button variant="outlined" onClick={share} disabled={loading} startIcon={<ShareIcon size={20} aria-hidden />} sx={{ minHeight: 48, px: 2.75, borderRadius: `${t.radius.pill}px` }}>{S.hero.share}</Button>
           </Box>
           {!loading ? <Box sx={{ mt: 3, maxWidth: 560 }}><Completeness profile={me.profile} onEdit={openEditor} /></Box> : null}
         </Box>

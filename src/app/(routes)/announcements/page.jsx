@@ -10,7 +10,9 @@ export const metadata = {
 export default function AnnouncementsPage() {
   return (
     <div className="flex flex-col">
-      <AnnouncementsLanding />
+      <div className="feature-page-body feature-page-content">
+        <AnnouncementsLanding />
+      </div>
       <SmallFooter />
     </div>
   );

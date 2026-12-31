@@ -5,7 +5,12 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Tag from "antd/es/tag";
 import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import { Armchair, CheckCircle, Prohibit, SteeringWheel } from "@phosphor-icons/react";
+import {
+  ActionArmchair,
+  ArtSteeringWheel,
+  ControlCheckCircle,
+  ControlProhibit,
+} from "@components/ui/interfaceIcons";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../../constants/rideStrings";
 import { formatRideDay, formatRideTime, formatRupee } from "../../../utils/rideFormat";
@@ -194,7 +199,7 @@ function RequestAction({ ride, state, onRequest, t }) {
 
   if (ride.isOwn) {
     return (
-      <Button variant="outlined" disabled startIcon={<SteeringWheel size={18} aria-hidden />} sx={[base, quietDisabled]}>
+      <Button variant="outlined" disabled startIcon={<ArtSteeringWheel size={18} aria-hidden />} sx={[base, quietDisabled]}>
         {S.yours}
       </Button>
     );
@@ -213,7 +218,7 @@ function RequestAction({ ride, state, onRequest, t }) {
             transition={t.motion.springSnappy}
             sx={{ display: "inline-flex" }}
           >
-            <CheckCircle size={18} weight="fill" aria-hidden />
+            <ControlCheckCircle size={18} aria-hidden />
           </Box>
         }
         sx={[
@@ -234,7 +239,7 @@ function RequestAction({ ride, state, onRequest, t }) {
 
   if (ride.seatsLeft === 0) {
     return (
-      <Button variant="contained" disabled startIcon={<Prohibit size={18} aria-hidden />} sx={[base, quietDisabled]}>
+      <Button variant="contained" disabled startIcon={<ControlProhibit size={18} aria-hidden />} sx={[base, quietDisabled]}>
         {S.full}
       </Button>
     );
@@ -270,7 +275,7 @@ function RequestAction({ ride, state, onRequest, t }) {
       variant="contained"
       color="primary"
       onClick={() => onRequest?.(ride)}
-      startIcon={<Armchair size={18} aria-hidden />}
+      startIcon={<ActionArmchair size={18} aria-hidden />}
       sx={base}
     >
       {S.request}

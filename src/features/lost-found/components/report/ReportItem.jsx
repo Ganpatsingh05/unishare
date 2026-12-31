@@ -1,5 +1,6 @@
 "use client";
 
+import SignInPrompt from "@components/ui/SignInPrompt";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Box from "@mui/material/Box";
@@ -9,19 +10,20 @@ import InputAdornment from "@mui/material/InputAdornment";
 import Skeleton from "@mui/material/Skeleton";
 import TextField from "@mui/material/TextField";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowLeftIcon as ArrowLeft } from "@solar-icons/react/linear/arrow-left";
-import { ArrowRightIcon as ArrowRight } from "@solar-icons/react/linear/arrow-right";
-import { AddCircleIcon as AddCircle } from "@solar-icons/react/bold-duotone/add-circle";
-import InstagramLogo from "@components/ui/icons/InstagramIcon";
-import { TagIcon as Tag } from "@solar-icons/react/bold-duotone/tag";
-import { MapPointSearchIcon as MapPointSearch } from "@solar-icons/react/bold-duotone/map-point-search";
-import { GalleryAddIcon as GalleryAdd } from "@solar-icons/react/bold-duotone/gallery-add";
-import { ChatRoundDotsIcon as ChatRoundDots } from "@solar-icons/react/bold-duotone/chat-round-dots";
-import { MagnifierIcon as Magnifier } from "@solar-icons/react/line-duotone/magnifier";
-import { HandHeartIcon as HandHeart } from "@solar-icons/react/line-duotone/hand-heart";
-import { PhoneIcon as Phone } from "@solar-icons/react/bold-duotone/phone";
-import { LetterIcon as Letter } from "@solar-icons/react/bold-duotone/letter";
-import { Login2Icon as Login2 } from "@solar-icons/react/bold-duotone/login-2";
+import {
+  ActionArrowRight,
+  ArtGalleryAdd,
+  ArtHandHeart,
+  ArtMapPointSearch,
+  ArtMessageCircle,
+  ArtTag,
+  ControlArrowLeft,
+  ControlInstagram,
+  ControlMail,
+  ControlPhone,
+} from "@components/ui/interfaceIcons";
+import { PlusIcon } from "@components/ui/actionIcons";
+import { LostFoundIcon } from "@components/ui/featureIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import useRideFeedback, { RideFeedbackProvider } from "@features/rides/hooks/useRideFeedback";
 import Panel from "@features/rides/components/landing/primitives/Panel";
@@ -49,7 +51,7 @@ function ModeCards({ value, onChange }) {
         const on = key === value;
         const accent = key === "lost" ? c.danger : c.success;
         const soft = key === "lost" ? c.dangerSoft : c.successSoft;
-        const Icon = key === "lost" ? Magnifier : HandHeart;
+        const Icon = key === "lost" ? LostFoundIcon : ArtHandHeart;
         return (
           <ButtonBase
             key={key}
@@ -80,7 +82,7 @@ function ModeCards({ value, onChange }) {
             }}
           >
             <Box aria-hidden sx={{ flexShrink: 0, display: "grid", placeItems: "center", width: 44, height: 44, borderRadius: `${t.radius.md}px`, backgroundColor: soft, color: accent }}>
-              <Icon size={28} strokeWidth={2} />
+              <Icon size={28} />
             </Box>
             <Box sx={{ minWidth: 0 }}>
               <Box sx={{ fontSize: { xs: 15, sm: 16.5 }, fontWeight: 780, color: c.text }}>{s.modes[key].title}</Box>
@@ -180,20 +182,6 @@ function LensMeter({ ready }) {
   );
 }
 
-function SignInGate() {
-  const t = useRideTokens();
-  const href = `/login?redirect=${encodeURIComponent("/lost-found/report")}`;
-  return (
-    <Panel radius="xl" sx={{ p: { xs: 3, sm: 5 }, textAlign: "center", maxWidth: 560, mx: "auto" }}>
-      <Box sx={{ mx: "auto", mb: 2, display: "grid", placeItems: "center", width: 64, height: 64, borderRadius: "50%", backgroundColor: t.color.actionSoft, color: t.color.accentText }}>
-        <Login2 size={32} aria-hidden />
-      </Box>
-      <Box component="h2" sx={{ m: 0, fontSize: 22, fontWeight: 760 }}>{s.signIn}</Box>
-      <Box component="p" sx={{ mt: 1, mb: 3, color: t.color.textSecondary, fontSize: 15.5, lineHeight: 1.5 }}>{f.contactHint}</Box>
-      <Button component={Link} href={href} variant="contained" size="large" sx={{ minHeight: 52, px: 4, borderRadius: `${t.radius.pill}px` }}>{s.signIn}</Button>
-    </Panel>
-  );
-}
 
 function ReportContent() {
   const t = useRideTokens();
@@ -283,7 +271,7 @@ function ReportContent() {
   if (authLoading) {
     body = <Skeleton variant="rounded" height={520} sx={{ borderRadius: `${t.radius.xl}px` }} />;
   } else if (!isAuthenticated) {
-    body = <SignInGate />;
+    body = <SignInPrompt title="Sign in to report an item" body="Post a lost or found item so other students can reach you about it." />;
   } else if (done) {
     body = (
       <Panel radius="xl" sx={{ p: { xs: 3, sm: 5 }, display: "grid", gap: { xs: 3, md: 5 }, gridTemplateColumns: { xs: "1fr", md: "300px 1fr" }, alignItems: "center" }}>
@@ -299,8 +287,8 @@ function ReportContent() {
             </Box>
           ) : null}
           <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-            <Button component={Link} href="/lost-found#lf-board" variant="contained" endIcon={<ArrowRight size={18} aria-hidden />} sx={{ minHeight: 48, px: 3, borderRadius: `${t.radius.pill}px` }}>{s.done.board}</Button>
-            <Button variant="outlined" onClick={reset} startIcon={<AddCircle size={19} aria-hidden />} sx={{ minHeight: 48, px: 3, borderRadius: `${t.radius.pill}px` }}>{s.done.another}</Button>
+            <Button component={Link} href="/lost-found#lf-board" variant="contained" endIcon={<ActionArrowRight size={18} aria-hidden />} sx={{ minHeight: 48, px: 3, borderRadius: `${t.radius.pill}px` }}>{s.done.board}</Button>
+            <Button variant="outlined" onClick={reset} startIcon={<PlusIcon size={20} aria-hidden />} sx={{ minHeight: 48, px: 3, borderRadius: `${t.radius.pill}px` }}>{s.done.another}</Button>
           </Box>
         </Box>
       </Panel>
@@ -311,7 +299,7 @@ function ReportContent() {
         <Box sx={{ minWidth: 0, display: "flex", flexDirection: "column", gap: 2.5 }}>
           <ModeCards value={form.mode} onChange={(mode) => setForm((prev) => ({ ...prev, mode }))} />
 
-          <Section icon={Tag} title={s.sections.what} index={1}>
+          <Section icon={ArtTag} title={s.sections.what} index={1}>
             <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
               <TextField
                 label={f.name}
@@ -349,7 +337,7 @@ function ReportContent() {
             </Box>
           </Section>
 
-          <Section icon={MapPointSearch} title={s.sections.where} index={2}>
+          <Section icon={ArtMapPointSearch} title={s.sections.where} index={2}>
             <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
               <Box>
                 <TextField label={f.place[form.mode]} placeholder={f.placeHint} value={form.place} onChange={(e) => setForm((prev) => ({ ...prev, place: e.target.value.slice(0, LIMITS.place) }))} error={Boolean(show("place"))} helperText={show("place") || " "} required fullWidth sx={field} />
@@ -374,19 +362,19 @@ function ReportContent() {
             </Box>
           </Section>
 
-          <Section icon={GalleryAdd} title={s.sections.photos} index={3}>
+          <Section icon={ArtGalleryAdd} title={s.sections.photos} index={3}>
             <PhotoDrop photos={photos} onChange={setPhotos} max={PHOTO_LIMITS.max} mb={PHOTO_LIMITS.mb} accept={PHOTO_LIMITS.accept} />
           </Section>
 
-          <Section icon={ChatRoundDots} title={s.sections.contact} index={4}>
+          <Section icon={ArtMessageCircle} title={s.sections.contact} index={4}>
             <Box sx={{ mb: 2, fontSize: 14, color: shown && errors.contact ? c.danger : c.textSecondary, fontWeight: shown && errors.contact ? 700 : 500 }} role={shown && errors.contact ? "alert" : undefined}>
               {shown && errors.contact ? s.errors.contact : f.contactHint}
             </Box>
             <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" } }}>
               {[
-                { key: "mobile", icon: Phone, type: "tel", inputMode: "tel" },
-                { key: "email", icon: Letter, type: "email", inputMode: "email" },
-                { key: "instagram", icon: InstagramLogo, type: "text", inputMode: "text" },
+                { key: "mobile", icon: ControlPhone, type: "tel", inputMode: "tel" },
+                { key: "email", icon: ControlMail, type: "email", inputMode: "email" },
+                { key: "instagram", icon: ControlInstagram, type: "text", inputMode: "text" },
               ].map(({ key, icon: Icon, type, inputMode }) => (
                 <TextField
                   key={key}
@@ -428,7 +416,7 @@ function ReportContent() {
   return (
     <Box sx={{ width: "100%", maxWidth: t.layout.maxWidth + 2 * t.layout.gutterDesktop, mx: "auto", px: { xs: `${t.layout.gutterMobile}px`, sm: `${t.layout.gutterTablet}px`, lg: `${t.layout.gutterDesktop}px` }, pt: { xs: 2, md: 4 }, pb: { xs: 12, md: 9 } }}>
       <Box component="header" sx={{ mb: { xs: 2.5, md: 3.5 } }}>
-        <Button component={Link} href="/lost-found" variant="text" startIcon={<ArrowLeft size={18} aria-hidden />} sx={{ minHeight: 40, px: 1, ml: -1, mb: 1, color: c.textSecondary }}>{s.back}</Button>
+        <Button component={Link} href="/lost-found" variant="text" startIcon={<ControlArrowLeft size={18} aria-hidden />} sx={{ minHeight: 40, px: 1, ml: -1, mb: 1, color: c.textSecondary }}>{s.back}</Button>
         <Box component="h1" sx={{ m: 0, fontFamily: t.typography.family, fontSize: { xs: 30, sm: 38, md: 44 }, lineHeight: 1.06, fontWeight: t.typography.displayWeight, letterSpacing: t.typography.displayTracking }}>{s.title}</Box>
         <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 560, fontSize: 15.5, lineHeight: 1.5, color: c.textSecondary }}>{s.lead}</Box>
       </Box>

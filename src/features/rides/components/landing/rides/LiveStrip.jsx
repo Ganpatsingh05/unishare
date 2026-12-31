@@ -2,7 +2,7 @@
 
 import Box from "@mui/material/Box";
 import Statistic from "antd/es/statistic";
-import { Pulse } from "@phosphor-icons/react";
+import { ArtPulse } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../../constants/rideStrings";
 import { formatRupee } from "../../../utils/rideFormat";
@@ -162,7 +162,7 @@ export default function LiveStrip({ stats }) {
             flexShrink: 0,
           }}
         >
-          <Eyebrow icon={Pulse}>{S.label}</Eyebrow>
+          <Eyebrow icon={ArtPulse}>{S.label}</Eyebrow>
           <LiveDot t={t} />
         </Box>
         <Ribbon t={t} sx={{ flex: { xs: "1 1 auto", lg: "0 0 auto" } }} />

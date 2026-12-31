@@ -1,13 +1,33 @@
 "use client";
 
+import SignInPrompt from "@components/ui/SignInPrompt";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
+import { PlusIcon, DeleteIcon, EditIcon } from "@components/ui/actionIcons";
 import {
-  Search, Plus, Tag, MapPin, IndianRupee, Calendar, AlertCircle, Loader,
-  X, Clock, Users, Ticket, CheckCircle, Phone, Instagram, Mail, Link2,
-  Trash2, Edit3, Music, Trophy, Laugh, Drama, Mic, Sparkles, Plane,
-  ArrowRight, QrCode, Printer, BadgeCheck, Eye, Zap, Shield
-} from "lucide-react";
+  ActionPrinter,
+  ArtCalendar,
+  ArtDrama,
+  ArtIndianRupee,
+  ArtLaugh,
+  ArtMapPin,
+  ArtMic,
+  ArtMusic,
+  ArtPlane,
+  ArtPrinter,
+  ArtQrCode,
+  ArtSparkle,
+  ArtTag,
+  ArtTrophy,
+  ControlClose,
+  ControlInstagram,
+  ControlLink,
+  ControlLoader,
+  ControlMail,
+  ControlPhone,
+  ControlWarningCircle,
+} from "@components/ui/interfaceIcons";
+import { TicketsIcon as Ticket } from "@components/ui/featureIcons";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import useIsMobile from '@components/ui/useIsMobile';
@@ -26,20 +46,20 @@ import { TicketNotifications } from '@lib/utils/actionNotifications';
 const FONT = { fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif' };
 
 const EVENT_TYPES = [
-  { value: "concert", label: "Concert", icon: Music },
-  { value: "sports", label: "Sports", icon: Trophy },
-  { value: "comedy", label: "Comedy", icon: Laugh },
-  { value: "theater", label: "Theatre", icon: Drama },
-  { value: "conference", label: "Conference", icon: Mic },
-  { value: "other", label: "Other", icon: Sparkles },
+  { value: "concert", label: "Concert", icon: ArtMusic },
+  { value: "sports", label: "Sports", icon: ArtTrophy },
+  { value: "comedy", label: "Comedy", icon: ArtLaugh },
+  { value: "theater", label: "Theatre", icon: ArtDrama },
+  { value: "conference", label: "Conference", icon: ArtMic },
+  { value: "other", label: "Other", icon: ArtSparkle },
 ];
 
 const TICKET_TYPES = ["General", "Standard", "Premium", "VIP", "Front Row"];
 
 const CATEGORIES = [
   { value: "event", label: "Event", icon: Ticket },
-  { value: "travel", label: "Travel", icon: Plane },
-  { value: "other", label: "Other", icon: Tag },
+  { value: "travel", label: "Travel", icon: ArtPlane },
+  { value: "other", label: "Other", icon: ArtTag },
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -59,7 +79,7 @@ const DecorBg = ({ darkMode }) => (
 // LIVE TICKET PREVIEW — Left panel
 // ═══════════════════════════════════════════════════════════════════════════════
 const LiveTicketPreview = ({ darkMode, title, price, eventType, venue, location, eventDate, ticketType, description, category, progress }) => {
-  const getIcon = (t) => ({ concert: Music, sports: Trophy, comedy: Laugh, theater: Drama, conference: Mic }[t] || Ticket);
+  const getIcon = (t) => ({ concert: ArtMusic, sports: ArtTrophy, comedy: ArtLaugh, theater: ArtDrama, conference: ArtMic }[t] || Ticket);
   const EventIcon = getIcon(eventType);
   const serial = `UNI-${String(Date.now()).slice(-4)}`;
   const formatD = (d) => d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
@@ -158,7 +178,7 @@ const LiveTicketPreview = ({ darkMode, title, price, eventType, venue, location,
           <div className="space-y-1.5 mb-3 min-h-[40px]">
             {(venue || location) ? (
               <motion.div className="flex items-center gap-1.5" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }}>
-                <MapPin className="w-3 h-3" style={{ color: '#0ea5e9' }} />
+                <ArtMapPin className="w-3.5 h-3.5" style={{ color: '#0ea5e9' }} />
                 <span className="text-[11px] font-medium" style={{ color: darkMode ? '#93c5fd' : '#0369a1' }}>{venue}{venue && location ? ', ' : ''}{location}</span>
               </motion.div>
             ) : (
@@ -166,7 +186,7 @@ const LiveTicketPreview = ({ darkMode, title, price, eventType, venue, location,
             )}
             {eventDate ? (
               <motion.div className="flex items-center gap-1.5" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }}>
-                <Calendar className="w-3 h-3" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} />
+                <ArtCalendar className="w-3.5 h-3.5" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} />
                 <span className="text-[11px]" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>{formatD(eventDate)}</span>
               </motion.div>
             ) : (
@@ -184,7 +204,7 @@ const LiveTicketPreview = ({ darkMode, title, price, eventType, venue, location,
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ type: "spring", stiffness: 400, damping: 15 }}
               >
-                <IndianRupee className="w-4 h-4" />
+                <ArtIndianRupee className="w-4 h-4" />
                 <span className="text-xl font-black" style={{ ...FONT, letterSpacing: '-0.03em' }}>{price}</span>
               </motion.div>
             ) : (
@@ -217,7 +237,7 @@ const LiveTicketPreview = ({ darkMode, title, price, eventType, venue, location,
               ))}
             </div>
             <div className="flex items-center gap-1.5 opacity-40">
-              <QrCode className="w-4 h-4" style={{ color: darkMode ? '#475569' : '#94a3b8' }} />
+              <ArtQrCode className="w-4 h-4" style={{ color: darkMode ? '#475569' : '#94a3b8' }} />
               <span className="text-[7px] font-mono font-bold" style={{ color: darkMode ? '#475569' : '#94a3b8' }}>{serial}</span>
             </div>
           </div>
@@ -239,7 +259,7 @@ const PrintingControls = ({
   travelTime, setTravelTime, transportMode, setTransportMode, itemType, setItemType,
   handleSubmit, handleReset, loading, error, clearError, editingTicket
 }) => {
-  const iconForType = (t) => ({ mobile: Phone, instagram: Instagram, email: Mail, link: Link2 }[t] || Link2);
+  const iconForType = (t) => ({ mobile: ControlPhone, instagram: ControlInstagram, email: ControlMail, link: ControlLink }[t] || ControlLink);
   const placeholderForType = (t) => ({ mobile: '+91 98765 43210', instagram: '@username', email: 'name@university.edu', link: 'https://...' }[t] || '');
   const addContact = () => setContacts(p => [...p, { id: Date.now(), type: 'mobile', value: '' }]);
   const updateContact = (idx, field, val) => setContacts(p => p.map((c, i) => i === idx ? { ...c, [field]: val } : c));
@@ -267,7 +287,7 @@ const PrintingControls = ({
       <div className="px-5 sm:px-6 pt-5 pb-3 flex items-center justify-between" style={{ borderBottom: `1px solid ${darkMode ? '#1e293b' : '#f1f5f9'}` }}>
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)' }}>
-            <Printer className="w-4 h-4 text-white" />
+            <ArtPrinter className="w-4 h-4 text-white" />
           </div>
           <div>
             <h2 className="text-sm font-black" style={{ ...FONT, letterSpacing: '-0.02em', color: darkMode ? '#f1f5f9' : '#0f172a' }}>
@@ -287,9 +307,9 @@ const PrintingControls = ({
         {/* Error */}
         {error && (
           <div className="p-3 rounded-xl flex items-center gap-2 text-xs" style={{ backgroundColor: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)' }}>
-            <AlertCircle className="w-3.5 h-3.5 text-red-500 shrink-0" />
+            <ControlWarningCircle className="w-3.5 h-3.5 text-red-500 shrink-0" />
             <span className="text-red-500 flex-1">{error}</span>
-            <button type="button" onClick={clearError}><X className="w-3 h-3 text-red-500" /></button>
+            <button type="button" onClick={clearError}><ControlClose className="w-3 h-3 text-red-500" /></button>
           </div>
         )}
 
@@ -367,7 +387,7 @@ const PrintingControls = ({
         <div>
           <label className="block text-[10px] font-bold uppercase tracking-widest mb-2" style={labelStyle}>Price *</label>
           <div className="relative">
-            <IndianRupee className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" style={{ color: '#059669' }} />
+            <ArtIndianRupee className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" style={{ color: '#059669' }} />
             <input value={price} onChange={e => setPrice(e.target.value.replace(/[^0-9.]/g, ''))}
               placeholder="250" className={`${inputCls} pl-10 text-lg font-black`}
               style={{ ...inputStyle, letterSpacing: '-0.02em' }} required />
@@ -478,7 +498,7 @@ const PrintingControls = ({
           <div className="flex items-center justify-between mb-2">
             <label className="text-[10px] font-bold uppercase tracking-widest" style={labelStyle}>Contact *</label>
             <button type="button" onClick={addContact} className="text-[10px] font-bold px-2.5 py-1 rounded-lg text-white" style={{ background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)' }}>
-              <Plus className="w-3 h-3 inline mr-0.5" /> Add
+              <PlusIcon className="w-4 h-4 inline mr-0.5" /> Add
             </button>
           </div>
           <div className="space-y-2.5">
@@ -500,7 +520,7 @@ const PrintingControls = ({
                   </div>
                   {contacts.length > 1 && (
                     <button type="button" onClick={() => removeContact(contact.id)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-red-500 shrink-0">
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <DeleteIcon className="w-4 h-4" />
                     </button>
                   )}
                 </div>
@@ -514,7 +534,7 @@ const PrintingControls = ({
           <button type="submit" disabled={loading}
             className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold text-white transition-all disabled:opacity-50"
             style={{ background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)' }}>
-            {loading ? <><Loader className="w-4 h-4 animate-spin" /> Printing...</> : <><Printer className="w-4 h-4" /> {editingTicket ? 'Reprint Ticket' : 'Print Ticket'}</>}
+            {loading ? <><ControlLoader className="w-4 h-4 animate-spin" /> Printing...</> : <><ActionPrinter className="w-4 h-4" /> {editingTicket ? 'Reprint Ticket' : 'Print Ticket'}</>}
           </button>
           <button type="button" onClick={handleReset} disabled={loading}
             className="px-4 py-3 rounded-xl text-xs font-bold transition-all"
@@ -575,7 +595,7 @@ const TicketDesk = ({ darkMode, tickets, onEdit, onDelete, deletingId }) => {
                   </div>
                   <div className="flex items-center gap-3 text-[11px]" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
                     <span className="flex items-center gap-1 font-bold" style={{ color: '#059669' }}>
-                      <IndianRupee className="w-3 h-3" />{ticket.price}
+                      <ArtIndianRupee className="w-3.5 h-3.5" />{ticket.price}
                     </span>
                     {ticket.venue && <span className="truncate">{ticket.venue}</span>}
                     {ticket.event_date && <span>{new Date(ticket.event_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>}
@@ -584,11 +604,11 @@ const TicketDesk = ({ darkMode, tickets, onEdit, onDelete, deletingId }) => {
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button onClick={() => onEdit(ticket)} className="p-2 rounded-lg transition-colors"
                     style={{ backgroundColor: darkMode ? '#0f172a' : '#f1f5f9' }}>
-                    <Edit3 className="w-3.5 h-3.5" style={{ color: darkMode ? '#94a3b8' : '#64748b' }} />
+                    <EditIcon className="w-3.5 h-3.5" style={{ color: darkMode ? '#94a3b8' : '#64748b' }} />
                   </button>
                   <button onClick={() => onDelete(ticket.id)} disabled={deletingId === ticket.id}
                     className="p-2 rounded-lg transition-colors hover:bg-red-500/10 disabled:opacity-50">
-                    {deletingId === ticket.id ? <Loader className="w-3.5 h-3.5 animate-spin text-red-500" /> : <Trash2 className="w-3.5 h-3.5 text-red-500" />}
+                    {deletingId === ticket.id ? <ControlLoader className="w-4 h-4 animate-spin text-red-500" /> : <DeleteIcon className="w-4 h-4 text-red-500" />}
                   </button>
                 </div>
               </div>
@@ -759,16 +779,14 @@ export default function TicketSellPage() {
   // Not authenticated
   if (!isAuthenticated) {
     return (
-      <main className="max-w-lg mx-auto px-4 py-20 text-center">
-        <div className="w-16 h-16 rounded-3xl mx-auto mb-5 flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)' }}>
-          <Ticket className="w-8 h-8 text-white" />
-        </div>
-        <h2 className="text-xl font-black mb-3" style={{ ...FONT, letterSpacing: '-0.03em', color: darkMode ? '#f1f5f9' : '#0f172a' }}>Login Required</h2>
-        <p className="text-sm mb-6" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>You need to be logged in to print tickets</p>
-        <div className="flex gap-3 justify-center">
-          <Link href="/login" className="px-6 py-3 rounded-xl text-sm font-bold text-white" style={{ background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)' }}>Login</Link>
-          <Link href="/ticket/buy" className="px-6 py-3 rounded-xl text-sm font-bold" style={{ backgroundColor: darkMode ? '#1e293b' : '#f1f5f9', color: darkMode ? '#94a3b8' : '#64748b' }}>Browse Tickets</Link>
-        </div>
+      <main className="feature-page-content px-4 py-8 md:py-16">
+        <SignInPrompt
+          heading="h1"
+          title="Sign in to sell a ticket"
+          body="List your ticket and manage requests from interested students."
+        >
+          <Link href="/ticket/buy">Browse tickets</Link>
+        </SignInPrompt>
       </main>
     );
   }
@@ -776,7 +794,7 @@ export default function TicketSellPage() {
   return (
     <>
       <DecorBg darkMode={darkMode} />
-      <main className={`relative ${isMobile ? 'px-4 py-5' : 'max-w-6xl mx-auto px-4 sm:px-6 md:px-8 py-8'}`} style={{ zIndex: 1 }}>
+      <main className={`feature-page-content relative ${isMobile ? 'px-4 py-5' : 'max-w-6xl mx-auto px-4 sm:px-6 md:px-8 py-8'}`} style={{ zIndex: 1 }}>
         {/* Hero */}
         <motion.div
           className="text-center mb-8"

@@ -4,7 +4,14 @@ import React, { useState, useEffect, useRef } from "react";
 import DatePicker from "react-datepicker";
 import 'react-datepicker/dist/react-datepicker.css';
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, X, Package, ChevronDown, Calendar, Phone, Mail, Instagram } from "lucide-react";
+import {
+  ActionSend,
+  ControlChevronDown,
+  ControlClose,
+  ControlInstagram,
+  ControlMail,
+  ControlPhone,
+} from "@components/ui/interfaceIcons";
 import { useUI } from '@contexts/UniShareContext';
 
 const RequestButton = ({ module, itemId, onRequestSent, disabled = false, className = '', isOwnItem = false }) => {
@@ -86,9 +93,9 @@ const RequestButton = ({ module, itemId, onRequestSent, disabled = false, classN
 
   // Contact method options
   const contactMethods = [
-    { value: 'mobile', label: 'Mobile/Phone', icon: Phone },
-    { value: 'email', label: 'Email', icon: Mail },
-    { value: 'instagram', label: 'Instagram', icon: Instagram }
+    { value: 'mobile', label: 'Mobile/Phone', icon: ControlPhone },
+    { value: 'email', label: 'Email', icon: ControlMail },
+    { value: 'instagram', label: 'Instagram', icon: ControlInstagram }
   ];
 
   // Generate date options (next 60 days)
@@ -296,7 +303,7 @@ const RequestButton = ({ module, itemId, onRequestSent, disabled = false, classN
         `}
         title={isOwnItem ? "You cannot request your own listing" : ""}
       >
-        <Send className="w-4 h-4" />
+        <ActionSend className="w-4 h-4" />
         {isOwnItem ? 'Your Listing' : 'Send Request'}
       </button>
 
@@ -329,7 +336,7 @@ const RequestButton = ({ module, itemId, onRequestSent, disabled = false, classN
                   className={`p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors`}
                   aria-label="Close modal"
                 >
-                  <X className="w-5 h-5" />
+                  <ControlClose className="w-5 h-5" />
                 </button>
               </div>
 
@@ -399,7 +406,7 @@ const RequestButton = ({ module, itemId, onRequestSent, disabled = false, classN
                         );
                       })()}
                     </div>
-                    <ChevronDown className={`w-4 h-4 transition-transform ${showContactDropdown ? 'rotate-180' : ''}`} />
+                    <ControlChevronDown className={`w-4 h-4 transition-transform ${showContactDropdown ? 'rotate-180' : ''}`} />
                   </button>
                   
                   <AnimatePresence>
@@ -555,7 +562,7 @@ const RequestButton = ({ module, itemId, onRequestSent, disabled = false, classN
                     </>
                   ) : (
                     <>
-                      <Send className="w-4 h-4" />
+                      <ActionSend className="w-4 h-4" />
                       Send Request
                     </>
                   )}

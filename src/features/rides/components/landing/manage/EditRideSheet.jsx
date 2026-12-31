@@ -11,7 +11,8 @@ import DatePicker from "antd/es/date-picker";
 import TimePicker from "antd/es/time-picker";
 import InputNumber from "antd/es/input-number";
 import { m, useReducedMotion } from "framer-motion";
-import { CalendarBlank, Clock, Minus, Plus, X } from "@phosphor-icons/react";
+import { PlusIcon } from "@components/ui/actionIcons";
+import { ControlCalendar, ControlClock, ControlClose, ControlMinus } from "@components/ui/interfaceIcons";
 import RouteLine from "../primitives/RouteLine";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../../constants/rideStrings";
@@ -95,7 +96,7 @@ function SeatStepper({ id, value, min, max, onChange, describedBy, t }) {
           onClick={() => onChange(Math.max(min, value - 1))}
           sx={stepButtonSx}
         >
-          <Minus size={18} weight="regular" aria-hidden />
+          <ControlMinus size={18} aria-hidden />
         </IconButton>
       </m.span>
       <InputNumber
@@ -129,7 +130,7 @@ function SeatStepper({ id, value, min, max, onChange, describedBy, t }) {
           onClick={() => onChange(Math.min(max, value + 1))}
           sx={stepButtonSx}
         >
-          <Plus size={18} weight="regular" aria-hidden />
+          <PlusIcon size={18} aria-hidden />
         </IconButton>
       </m.span>
     </Box>
@@ -218,7 +219,7 @@ function EditForm({ ride, onClose, onSave, titleId, t }) {
           {S.editTitle}
         </Box>
         <IconButton aria-label={RIDE_STRINGS.manage.editCloseLabel} onClick={onClose}>
-          <X size={20} weight="regular" aria-hidden />
+          <ControlClose size={20} aria-hidden />
         </IconButton>
       </Box>
 
@@ -248,7 +249,7 @@ function EditForm({ ride, onClose, onSave, titleId, t }) {
 
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2 }}>
           <Box sx={{ minWidth: 0 }}>
-            <FieldLabel htmlFor={ids.date} t={t} icon={<CalendarBlank size={18} weight="regular" aria-hidden />}>
+            <FieldLabel htmlFor={ids.date} t={t} icon={<ControlCalendar size={18} aria-hidden />}>
               {RIDE_STRINGS.hero.date}
             </FieldLabel>
             <DatePicker
@@ -267,7 +268,7 @@ function EditForm({ ride, onClose, onSave, titleId, t }) {
             />
           </Box>
           <Box sx={{ minWidth: 0 }}>
-            <FieldLabel htmlFor={ids.time} t={t} icon={<Clock size={18} weight="regular" aria-hidden />}>
+            <FieldLabel htmlFor={ids.time} t={t} icon={<ControlClock size={18} aria-hidden />}>
               {RIDE_STRINGS.hero.time}
             </FieldLabel>
             <TimePicker

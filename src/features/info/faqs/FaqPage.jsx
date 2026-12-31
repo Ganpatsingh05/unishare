@@ -5,7 +5,8 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import InputBase from "@mui/material/InputBase";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ChevronDown, Search, X } from "lucide-react";
+import { ControlChevronDown, ControlClose } from "@components/ui/interfaceIcons";
+import { SearchIcon } from "@components/ui/navigationIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import Panel from "@features/rides/components/landing/primitives/Panel";
 import StateBlock from "@features/rides/components/landing/primitives/StateBlock";
@@ -31,7 +32,7 @@ function FaqItem({ item, open, onToggle, groupLabel, t }) {
             <Box component="span" sx={{ fontSize: 16.5, fontWeight: 750, color: c.text, lineHeight: 1.35 }}>{item.q}</Box>
           </Box>
           <Box component="span" aria-hidden sx={{ display: "inline-flex", color: open ? c.accentText : c.textMuted, transition: "transform 200ms ease", transform: open ? "rotate(180deg)" : "none", flexShrink: 0 }}>
-            <ChevronDown size={20} />
+            <ControlChevronDown size={20} />
           </Box>
         </ButtonBase>
       </Box>
@@ -139,7 +140,7 @@ function FaqContent() {
       {/* Search. */}
       <Box role="search" sx={{ mt: 3, maxWidth: 640, display: "flex", alignItems: "center", gap: 1.5, px: 2, minHeight: 56, borderRadius: "18px", border: `1.5px solid ${c.border}`, backgroundColor: c.surface, boxShadow: t.elevation[1], "&:focus-within": { borderColor: c.action, boxShadow: `0 0 0 4px ${c.actionSoft}` } }}>
         <Box component="span" aria-hidden sx={{ display: "inline-flex", color: c.textMuted }}>
-          <Search size={20} />
+          <SearchIcon size={20} />
         </Box>
         <InputBase
           inputRef={inputRef}
@@ -152,7 +153,7 @@ function FaqContent() {
         />
         {searching ? (
           <ButtonBase aria-label="Clear search" onClick={() => (setQuery(""), inputRef.current?.focus())} sx={{ width: 32, height: 32, borderRadius: "50%", color: c.textMuted, "&:hover": { backgroundColor: c.surfaceInteractive, color: c.text }, "&.Mui-focusVisible": { outline: `2px solid ${c.focus}` } }}>
-            <X size={18} />
+            <ControlClose size={18} />
           </ButtonBase>
         ) : (
           <Box component="kbd" aria-hidden sx={{ display: { xs: "none", sm: "inline-grid" }, placeItems: "center", minWidth: 24, height: 24, px: 0.75, borderRadius: "6px", border: `1px solid ${c.border}`, fontSize: 12.5, fontWeight: 700, fontFamily: "inherit", color: c.textMuted }}>/</Box>

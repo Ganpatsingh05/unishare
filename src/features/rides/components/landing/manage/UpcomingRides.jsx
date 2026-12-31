@@ -6,7 +6,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Skeleton from "antd/es/skeleton";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@components/ui/actionIcons";
 import UpcomingRideItem, { DATE_BLOCK_CENTER } from "./UpcomingRideItem";
 import StateBlock from "../primitives/StateBlock";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
@@ -131,7 +131,7 @@ export default function UpcomingRides({ rides, status, pendingByRide = {}, onCan
             href={RIDE_ROUTES.post}
             variant="contained"
             color="secondary"
-            startIcon={<Plus size={18} weight="regular" aria-hidden />}
+            startIcon={<PlusIcon size={18} aria-hidden />}
           >
             {S.emptyRidesCta}
           </Button>

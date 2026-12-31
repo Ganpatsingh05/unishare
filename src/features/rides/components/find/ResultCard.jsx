@@ -4,7 +4,14 @@ import { forwardRef } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import { m } from "framer-motion";
-import { CarProfile, CheckCircle, Clock, HourglassMedium, ProhibitInset, UserCircle } from "@phosphor-icons/react";
+import {
+  ArtClock,
+  ArtHourglass,
+  ArtUserCircle,
+  ControlCheckCircle,
+  ControlProhibit,
+} from "@components/ui/interfaceIcons";
+import { RidesIcon as CarProfile } from "@components/ui/featureIcons";
 import { useRideTokens } from "../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../constants/rideStrings";
 import { formatRideDay, formatRideTime, formatRupee } from "../../utils/rideFormat";
@@ -16,10 +23,10 @@ const s = RIDE_STRINGS.find.card;
 
 /** What the card's action shows for the user's relation to this ride. */
 export function rideAction(ride, requestStatus) {
-  if (ride.isOwn) return { kind: "own", label: s.yours, icon: UserCircle };
-  if (requestStatus === "pending") return { kind: "pending", label: s.pending, icon: HourglassMedium };
-  if (requestStatus === "confirmed") return { kind: "confirmed", label: s.confirmed, icon: CheckCircle };
-  if (ride.seatsLeft <= 0) return { kind: "full", label: s.full, icon: ProhibitInset };
+  if (ride.isOwn) return { kind: "own", label: s.yours, icon: ArtUserCircle };
+  if (requestStatus === "pending") return { kind: "pending", label: s.pending, icon: ArtHourglass };
+  if (requestStatus === "confirmed") return { kind: "confirmed", label: s.confirmed, icon: ControlCheckCircle };
+  if (ride.seatsLeft <= 0) return { kind: "full", label: s.full, icon: ControlProhibit };
   const again = requestStatus === "declined" || requestStatus === "cancelled";
   return { kind: "request", label: again ? s.requestAgain : s.request, icon: null };
 }
@@ -49,7 +56,7 @@ function StatusPill({ action, t }) {
         whiteSpace: "nowrap",
       }}
     >
-      <Icon size={16} weight="fill" aria-hidden />
+      <Icon size={16} aria-hidden />
       {action.label}
     </Box>
   );
@@ -121,7 +128,7 @@ const ResultCard = forwardRef(function ResultCard(
           </Box>
         </Box>
         <Box sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: 13, fontWeight: 650, color: c.textSecondary }}>
-          <Clock size={14} aria-hidden />
+          <ArtClock size={14} aria-hidden />
           {day}
         </Box>
       </Box>

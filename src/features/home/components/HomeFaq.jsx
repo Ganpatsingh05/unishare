@@ -3,7 +3,8 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@components/ui/actionIcons";
+import { ArrowRight } from "@phosphor-icons/react";
 import { ALL_FAQS } from "@features/info/faqs/faqContent";
 import { Eyebrow, RING, RISE } from "./brandKit";
 import { HOME_FAQ_IDS } from "../homeData";
@@ -26,7 +27,7 @@ export default function HomeFaq() {
           </h2>
           <Link href="/info/faqs" className={`group mt-6 inline-flex h-12 items-center gap-2 rounded-full border-2 border-[var(--h-border)] px-5 text-[15px] font-bold text-[var(--h-text)] transition-colors hover:border-[var(--h-text)] ${RING}`}>
             All questions
-            <ArrowRight size={17} weight="bold" aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight size={18} weight="bold" aria-hidden className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
 
@@ -40,7 +41,7 @@ export default function HomeFaq() {
                   <button type="button" aria-expanded={on} aria-controls={panel} onClick={() => setOpen(on ? null : item.id)} className={`flex w-full items-center justify-between gap-4 py-5 text-left text-[17px] font-bold text-[var(--h-text)] sm:text-[19px] ${RING} rounded-lg`}>
                     {item.q}
                     <motion.span aria-hidden animate={{ rotate: on ? 45 : 0 }} transition={{ duration: reduce ? 0 : 0.3, ease: RISE }} className={`grid h-9 w-9 shrink-0 place-items-center rounded-full transition-colors ${on ? "bg-[var(--h-accent)] text-[var(--h-on-accent)]" : "bg-[var(--h-faint)]"}`}>
-                      <Plus size={16} weight="bold" />
+                      <PlusIcon size={16} />
                     </motion.span>
                   </button>
                 </h3>

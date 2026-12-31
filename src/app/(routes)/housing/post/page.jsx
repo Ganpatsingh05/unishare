@@ -10,7 +10,9 @@ export const metadata = {
 export default function PostRoomPage() {
   return (
     <div className="flex flex-col">
-      <PostRoom />
+      <div className="feature-page-body feature-page-content">
+        <PostRoom />
+      </div>
       <SmallFooter />
     </div>
   );

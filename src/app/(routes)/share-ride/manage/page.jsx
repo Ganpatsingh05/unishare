@@ -10,7 +10,9 @@ export const metadata = {
 export default function ManageRidesPage() {
   return (
     <div className="flex flex-col">
-      <ManageRides />
+      <div className="feature-page-body feature-page-content">
+        <ManageRides />
+      </div>
       <SmallFooter />
     </div>
   );

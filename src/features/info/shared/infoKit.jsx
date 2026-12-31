@@ -5,7 +5,7 @@ import Link from "next/link";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowRight, Siren } from "lucide-react";
+import { ArtSiren, ControlArrowRight } from "@components/ui/interfaceIcons";
 import Panel from "@features/rides/components/landing/primitives/Panel";
 import { featureByKey } from "@components/layout/header/navConfig";
 
@@ -68,7 +68,7 @@ export function ArrowLink({ href, children, t, color, sx }) {
     <Box component={Link} href={href} sx={[{ display: "inline-flex", alignItems: "center", gap: 0.75, minHeight: 32, fontSize: 15, fontWeight: 750, color: color || t.color.accentText, textDecoration: "none", borderRadius: "6px", "&:hover .go": { transform: "translateX(3px)" }, ...focusRing(t) }, ...(Array.isArray(sx) ? sx : [sx])]}>
       {children}
       <Box component="span" className="go" aria-hidden sx={{ display: "inline-flex", transition: "transform 150ms ease" }}>
-        <ArrowRight size={16} />
+        <ControlArrowRight size={16} />
       </Box>
     </Box>
   );
@@ -81,7 +81,7 @@ export function PrimaryLink({ href, children, t, sx }) {
     <Box component={Link} href={href} sx={[{ display: "inline-flex", alignItems: "center", gap: 0.75, minHeight: 46, px: 2.5, borderRadius: 99, fontSize: 15.5, fontWeight: 800, textDecoration: "none", backgroundColor: c.action, color: c.onAction, "&:hover .go": { transform: "translateX(3px)" }, ...focusRing(t) }, ...(Array.isArray(sx) ? sx : [sx])]}>
       {children}
       <Box component="span" className="go" aria-hidden sx={{ display: "inline-flex", transition: "transform 150ms ease" }}>
-        <ArrowRight size={16} />
+        <ControlArrowRight size={16} />
       </Box>
     </Box>
   );
@@ -94,7 +94,7 @@ export function EmergencyCard({ title = "In danger? Don't wait for us.", text = 
   return (
     <Box sx={[{ p: { xs: 2.5, sm: 3 }, borderRadius: `${t.radius.xl}px`, backgroundColor: c.dangerSoft, border: `1px solid ${dark ? "rgba(255,138,147,0.35)" : "rgba(198,47,59,0.28)"}` }, ...(Array.isArray(sx) ? sx : [sx])]}>
       <Box aria-hidden sx={{ display: "inline-flex", color: c.danger }}>
-        <Siren size={22} />
+        <ArtSiren size={22} />
       </Box>
       <Box component="h3" sx={{ m: 0, mt: 1, fontSize: 17.5, fontWeight: 850, color: c.text }}>{title}</Box>
       <Box component="p" sx={{ m: 0, mt: 0.5, fontSize: 15, lineHeight: 1.55, color: c.textSecondary }}>{text}</Box>

@@ -1,18 +1,17 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState, useCallback } from "react";
+import { DeleteIcon } from "@components/ui/actionIcons";
 import {
-  Bell,
-  CheckCheck,
-  Trash2,
-  MessageCircle,
-  Megaphone,
-  AlertTriangle,
-  Info,
-  Loader2,
-  X,
-  Filter,
-} from "lucide-react";
+  ArtAlertTriangle,
+  ArtInfo,
+  ArtMessageCircle,
+  ControlClose,
+  ControlDoubleCheck,
+  ControlLoader,
+} from "@components/ui/interfaceIcons";
+import { NotificationsIcon } from "@components/ui/navigationIcons";
+import { AnnouncementsIcon as Megaphone } from "@components/ui/featureIcons";
 import {
   markNotificationAsRead,
   markAllNotificationsAsRead,
@@ -48,13 +47,13 @@ const TypeIcon = ({ type }) => {
   const cls = "w-4 h-4";
   switch (type) {
     case "message":
-      return <MessageCircle className={cls} />;
+      return <ArtMessageCircle className={cls} />;
     case "announcement":
       return <Megaphone className={cls} />;
     case "alert":
-      return <AlertTriangle className={cls} />;
+      return <ArtAlertTriangle className={cls} />;
     default:
-      return <Info className={cls} />;
+      return <ArtInfo className={cls} />;
   }
 };
 
@@ -149,7 +148,7 @@ const NotificationItem = React.memo(function NotificationItem({
       <button
         onClick={() => onRemove(n.id)}
         disabled={removing}
-        className={`self-start p-1.5 rounded-md flex-shrink-0 transition-colors ${
+        className={`self-start grid size-10 place-items-center rounded-md flex-shrink-0 transition-colors ${
           darkMode
             ? "text-gray-500 hover:bg-gray-700 hover:text-red-400"
             : "text-gray-400 hover:bg-gray-100 hover:text-red-500"
@@ -157,9 +156,9 @@ const NotificationItem = React.memo(function NotificationItem({
         aria-label="Remove notification"
       >
         {removing ? (
-          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          <ControlLoader className="w-4 h-4 animate-spin" />
         ) : (
-          <X className="w-3.5 h-3.5" />
+          <ControlClose className="size-4" />
         )}
       </button>
     </div>
@@ -340,7 +339,7 @@ const NotificationFloatingPanel = React.memo(function NotificationFloatingPanel(
         {/* Header */}
         <div className="px-4 pb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Bell className={`w-5 h-5 ${darkMode ? "text-yellow-300" : "text-blue-600"}`} />
+            <NotificationsIcon className={`w-5 h-5 ${darkMode ? "text-yellow-300" : "text-blue-600"}`} />
             <h2 className={`text-base font-semibold ${darkMode ? "text-gray-100" : "text-gray-900"}`}>
               Notifications
             </h2>
@@ -382,7 +381,7 @@ const NotificationFloatingPanel = React.memo(function NotificationFloatingPanel(
                   : "border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100"
               }`}
             >
-              {actionLoading._all ? <Loader2 className="w-3 h-3 animate-spin" /> : <CheckCheck className="w-3 h-3" />}
+              {actionLoading._all ? <ControlLoader className="w-4 h-4 animate-spin" /> : <ControlDoubleCheck className="w-4 h-4" />}
               <span className="hidden sm:inline">{actionLoading._all ? "Marking..." : "Read all"}</span>
             </button>
           </div>
@@ -419,7 +418,7 @@ const NotificationFloatingPanel = React.memo(function NotificationFloatingPanel(
                 darkMode ? "bg-red-500/10 text-red-400 hover:bg-red-500/20" : "bg-red-50 text-red-600 hover:bg-red-100"
               }`}
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <DeleteIcon className="w-4 h-4" />
               Clear all
             </button>
           )}
@@ -458,7 +457,7 @@ const NotificationFloatingPanel = React.memo(function NotificationFloatingPanel(
         {/* Header */}
         <div className={`px-4 py-3 flex items-center justify-between border-b ${darkMode ? "border-gray-800" : "border-gray-100"}`}>
           <div className="flex items-center gap-2">
-            <Bell className={`w-4 h-4 ${darkMode ? "text-yellow-300" : "text-blue-600"}`} />
+            <NotificationsIcon className={`w-4 h-4 ${darkMode ? "text-yellow-300" : "text-blue-600"}`} />
             <h3 className={`text-sm font-bold ${darkMode ? "text-gray-100" : "text-gray-900"}`}>
               Notifications
             </h3>
@@ -501,17 +500,17 @@ const NotificationFloatingPanel = React.memo(function NotificationFloatingPanel(
               }`}
               title="Mark all as read"
             >
-              {actionLoading._all ? <Loader2 className="w-3 h-3 animate-spin" /> : <CheckCheck className="w-3 h-3" />}
+              {actionLoading._all ? <ControlLoader className="w-4 h-4 animate-spin" /> : <ControlDoubleCheck className="w-4 h-4" />}
               All read
             </button>
             <button
               onClick={onClose}
-              className={`p-1 rounded-md transition-colors ${
+              className={`grid size-10 place-items-center rounded-md transition-colors ${
                 darkMode ? "text-gray-500 hover:bg-gray-800 hover:text-gray-300" : "text-gray-400 hover:bg-gray-100 hover:text-gray-600"
               }`}
               aria-label="Close"
             >
-              <X className="w-4 h-4" />
+              <ControlClose className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -547,7 +546,7 @@ const NotificationFloatingPanel = React.memo(function NotificationFloatingPanel(
                 darkMode ? "text-red-400 hover:bg-red-500/10" : "text-red-500 hover:bg-red-50"
               }`}
             >
-              <Trash2 className="w-3 h-3" />
+              <DeleteIcon className="w-4 h-4" />
               Clear all
             </button>
           )}
@@ -566,7 +565,7 @@ function EmptyState({ darkMode, filter, totalCount }) {
           darkMode ? "bg-gray-800" : "bg-gray-100"
         }`}
       >
-        <Bell className={`w-5 h-5 ${darkMode ? "text-gray-600" : "text-gray-400"}`} />
+        <NotificationsIcon className={`w-5 h-5 ${darkMode ? "text-gray-600" : "text-gray-400"}`} />
       </div>
       <p className="text-sm font-medium mb-1">
         {filter === "Unread"

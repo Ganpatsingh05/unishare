@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Box from "@mui/material/Box";
-import { ArrowRight } from "lucide-react";
+import { ActionArrowRight } from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import Panel from "@features/rides/components/landing/primitives/Panel";
 import { FEATURES } from "@components/layout/header/navConfig";
@@ -39,10 +39,10 @@ function FeatureCard({ f, t }) {
     >
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0 }}>
         <Box aria-hidden sx={{ width: 42, height: 42, borderRadius: "12px", display: "grid", placeItems: "center", color: ink, backgroundColor: `color-mix(in srgb, ${ink} ${dark ? 18 : 11}%, transparent)` }}>
-          <Icon size={21} />
+          <Icon size={22} />
         </Box>
         <Box component="span" className="go" aria-hidden sx={{ display: { xs: "none", sm: "inline-flex" }, color: c.textMuted, opacity: 0, transform: "translateX(-4px)", transition: "opacity 160ms ease, transform 160ms ease" }}>
-          <ArrowRight size={18} />
+          <ActionArrowRight size={18} />
         </Box>
       </Box>
       <Box>

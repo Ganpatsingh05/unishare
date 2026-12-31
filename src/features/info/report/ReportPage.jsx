@@ -5,7 +5,7 @@ import Link from "next/link";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, Siren } from "lucide-react";
+import { ActionArrowRight, ArtCheck, ArtSiren } from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import Panel from "@features/rides/components/landing/primitives/Panel";
 import { useAuth } from "@contexts/UniShareContext";
@@ -93,7 +93,7 @@ function EmergencyNote({ t }) {
   return (
     <Box sx={{ display: "flex", gap: 1.5, alignItems: "flex-start", p: { xs: 2, sm: 2.25 }, borderRadius: `${t.radius.lg}px`, backgroundColor: c.dangerSoft, border: `1px solid ${dark ? "rgba(255,138,147,0.35)" : "rgba(198,47,59,0.28)"}` }}>
       <Box component="span" aria-hidden sx={{ display: "inline-flex", color: c.danger, mt: "2px", flexShrink: 0 }}>
-        <Siren size={20} />
+        <ArtSiren size={20} />
       </Box>
       <Box sx={{ minWidth: 0 }}>
         <Box sx={{ fontSize: 15.5, fontWeight: 800, color: c.text }}>In danger right now? Don&apos;t wait for a reply.</Box>
@@ -206,7 +206,7 @@ function ReportContent() {
               <m.div key="sent" {...fade}>
                 <Panel radius="xl" sx={{ p: { xs: 3, sm: 4 } }}>
                   <Box aria-hidden sx={{ width: 48, height: 48, borderRadius: "50%", display: "grid", placeItems: "center", backgroundColor: c.successSoft, color: c.success }}>
-                    <Check size={24} strokeWidth={2.5} />
+                    <ArtCheck size={24} />
                   </Box>
                   <Box component="h2" ref={doneRef} tabIndex={-1} sx={{ m: 0, mt: 2, fontSize: 26, fontWeight: 850, color: c.text, outline: "none" }}>Report sent</Box>
                   <Box component="p" sx={{ m: 0, mt: 1, fontSize: 16, lineHeight: 1.6, color: c.textSecondary, maxWidth: 520 }}>
@@ -295,7 +295,7 @@ function ReportContent() {
                       {status === "sending" ? "Sending…" : status === "failed" ? "Try again" : "Send report"}
                       {status === "sending" ? null : (
                         <Box component="span" className="go" sx={{ display: "inline-flex", transition: "transform 150ms ease" }}>
-                          <ArrowRight size={17} aria-hidden />
+                          <ActionArrowRight size={18} aria-hidden />
                         </Box>
                       )}
                     </PrimaryButton>
@@ -331,7 +331,7 @@ function ReportContent() {
                   <Box component={Link} href={l.href} sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", minHeight: 44, fontSize: 15, fontWeight: 700, color: c.text, textDecoration: "none", "&:hover": { color: c.accentText }, "&:hover .go": { transform: "translateX(3px)" }, "&:focus-visible": { outline: `2px solid ${c.focus}`, outlineOffset: 2, borderRadius: 6 } }}>
                     {l.label}
                     <Box component="span" className="go" aria-hidden sx={{ display: "inline-flex", color: c.textMuted, transition: "transform 150ms ease" }}>
-                      <ArrowRight size={16} />
+                      <ActionArrowRight size={16} />
                     </Box>
                   </Box>
                 </Box>

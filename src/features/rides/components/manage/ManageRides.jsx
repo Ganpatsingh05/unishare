@@ -1,5 +1,7 @@
 "use client";
 
+import SignInPrompt from "@components/ui/SignInPrompt";
+import RideHeader from "../RideHeader";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Box from "@mui/material/Box";
@@ -10,12 +12,15 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowLeft, MagnifyingGlass, Plus, Seat, SteeringWheel } from "@phosphor-icons/react";
+import { PlusIcon } from "@components/ui/actionIcons";
+import { ArtSeat, ArtSteeringWheel } from "@components/ui/interfaceIcons";
+import { SearchIcon } from "@components/ui/navigationIcons";
 import RideThemeBridge, { useRideTokens } from "../../theme/RideThemeBridge";
+import { ridePageFrameSx } from "../../theme/rideTokens";
 import useRideFeedback, { RideFeedbackProvider } from "../../hooks/useRideFeedback";
 import useManageRides, { hostBucket, sentBucket } from "../../hooks/useManageRides";
 import { RIDE_STRINGS } from "../../constants/rideStrings";
-import { buildLoginHref, buildPostHref, RIDE_ROUTES } from "../../utils/rideLinks";
+import { buildPostHref, RIDE_ROUTES } from "../../utils/rideLinks";
 import Panel from "../landing/primitives/Panel";
 import StateBlock from "../landing/primitives/StateBlock";
 import EditRideSheet from "../landing/manage/EditRideSheet";
@@ -25,8 +30,8 @@ import SentRequestCard from "./SentRequestCard";
 
 const s = RIDE_STRINGS.my;
 const TABS = [
-  { key: "hosting", icon: SteeringWheel },
-  { key: "joining", icon: Seat },
+  { key: "hosting", icon: ArtSteeringWheel },
+  { key: "joining", icon: ArtSeat },
 ];
 const BUCKETS = ["upcoming", "past", "cancelled"];
 
@@ -110,7 +115,7 @@ function TabBar({ value, onChange, counts }) {
                   transition: "background-color 180ms ease, color 180ms ease",
                 }}
               >
-                <Icon size={19} weight={selected ? "duotone" : "regular"} />
+                <Icon size={20} />
               </Box>
               {s.tabs[tab.key]}
               {counts[tab.key] ? (
@@ -273,7 +278,7 @@ function ManageContent() {
         component={Link}
         href={tab === "hosting" ? buildPostHref({}) : RIDE_ROUTES.find}
         variant="contained"
-        startIcon={tab === "hosting" ? <Plus size={16} weight="bold" aria-hidden /> : <MagnifyingGlass size={16} aria-hidden />}
+        startIcon={tab === "hosting" ? <PlusIcon size={16} aria-hidden /> : <SearchIcon size={16} aria-hidden />}
         sx={{ minHeight: 44 }}
       >
         {tab === "hosting" ? s.post : s.find}
@@ -290,20 +295,7 @@ function ManageContent() {
       </Box>
     );
   } else if (data.status === "signedout") {
-    const href = buildLoginHref(typeof window === "undefined" ? RIDE_ROUTES.manage : window.location.pathname + window.location.search);
-    body = (
-      <Panel radius="xl">
-        <StateBlock
-          title={s.signIn.title}
-          body={s.signIn.body}
-          action={
-            <Button component={Link} href={href} variant="contained" sx={{ minHeight: 48, px: 4, borderRadius: `${t.radius.pill}px` }}>
-              {s.signIn.cta}
-            </Button>
-          }
-        />
-      </Panel>
-    );
+    body = <SignInPrompt {...s.signIn} />;
   } else if (data.status === "error") {
     body = (
       <Panel radius="xl">
@@ -356,48 +348,22 @@ function ManageContent() {
   return (
     <Box
       sx={{
-        width: "100%",
-        maxWidth: 960 + 2 * t.layout.gutterDesktop,
-        mx: "auto",
-        px: { xs: `${t.layout.gutterMobile}px`, sm: `${t.layout.gutterTablet}px`, lg: `${t.layout.gutterDesktop}px` },
-        pt: { xs: 2, md: 4 },
+        ...ridePageFrameSx(t.layout),
+        pt: { xs: 1, md: 2 },
         pb: { xs: 12, md: 9 },
       }}
     >
-      <Box component="header" sx={{ mb: { xs: 2.5, md: 3.5 } }}>
-        <Button component={Link} href={RIDE_ROUTES.home} variant="text" startIcon={<ArrowLeft size={16} aria-hidden />} sx={{ minHeight: 40, px: 1, ml: -1, mb: 1, color: c.textSecondary }}>
-          {s.back}
-        </Button>
-        <Box sx={{ display: "flex", alignItems: { xs: "flex-start", md: "flex-end" }, justifyContent: "space-between", flexDirection: { xs: "column", md: "row" }, gap: 2 }}>
-          <Box sx={{ minWidth: 0 }}>
-            <Box component="h1" sx={{ m: 0, fontFamily: t.typography.family, fontSize: { xs: 28, sm: 36, md: 42 }, lineHeight: 1.08, fontWeight: t.typography.displayWeight, letterSpacing: t.typography.displayTracking }}>
-              {s.title}
-            </Box>
-            <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 560, fontSize: 15.5, lineHeight: 1.5, color: c.textSecondary }}>
-              {s.lead}
-            </Box>
-          </Box>
-          <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-            <Button component={Link} href={RIDE_ROUTES.find} variant="outlined" startIcon={<MagnifyingGlass size={17} aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>
-              {s.find}
-            </Button>
-            <Button component={Link} href={buildPostHref({})} variant="contained" startIcon={<Plus size={17} weight="bold" aria-hidden />} sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>
-              {s.post}
-            </Button>
-          </Box>
-        </Box>
+      <RideHeader page="manage" title={s.title} lead={s.lead}>
         {ready ? (
-          <Box sx={{ mt: 2 }}>
-            <StatChips
-              items={[
-                { key: "waiting", label: s.stats.waiting(waiting), strong: waiting > 0 },
-                { key: "hosting", label: s.stats.hosting(hostCounts.upcoming || 0) },
-                { key: "joining", label: s.stats.joining(booked) },
-              ]}
-            />
-          </Box>
+          <StatChips
+            items={[
+              { key: "waiting", label: s.stats.waiting(waiting), strong: waiting > 0 },
+              { key: "hosting", label: s.stats.hosting(hostCounts.upcoming || 0) },
+              { key: "joining", label: s.stats.joining(booked) },
+            ]}
+          />
         ) : null}
-      </Box>
+      </RideHeader>
 
       {data.status !== "signedout" ? (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2, mb: 2.5 }}>

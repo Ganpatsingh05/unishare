@@ -1,6 +1,8 @@
 'use client';
 import { useState, useRef, useEffect } from "react";
-import { X, Camera, Trash2, User, AtSign, FileText, Check, AlertTriangle, Loader } from "lucide-react";
+import { DeleteIcon } from "@components/ui/actionIcons";
+import { X, Camera, AtSign, FileText, Check, AlertTriangle, Loader } from "lucide-react";
+import { ProfileIcon } from "@components/ui/navigationIcons";
 import { 
   validateProfileDataEnhanced, 
   useUsernameValidation,
@@ -243,7 +245,7 @@ const ProfileEditModal = ({
                 />
               ) : (
                 <div className="w-24 h-24 rounded-full bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center shadow-lg">
-                  <User className="w-12 h-12 text-white" />
+                  <ProfileIcon className="w-12 h-12 text-white" />
                 </div>
               )}
               
@@ -275,7 +277,7 @@ const ProfileEditModal = ({
                   className="p-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors disabled:opacity-50"
                   disabled={isLoading}
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <DeleteIcon className="w-4 h-4" />
                 </button>
               )}
             </div>
@@ -296,7 +298,7 @@ const ProfileEditModal = ({
           {/* Display Name */}
           <div className="space-y-2">
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-              <User className="w-4 h-4 inline mr-2" />
+              <ProfileIcon className="w-4 h-4 inline mr-2" />
               Display Name
             </label>
             <input

@@ -5,7 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Drawer from "@mui/material/Drawer";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
-import { Compass, History, House, Plus, UserRound, X } from "lucide-react";
+import { PlusIcon } from "@components/ui/actionIcons";
+import { ControlClose } from "@components/ui/interfaceIcons";
+import { HomeIcon, ExploreIcon, ActivityIcon, ProfileIcon } from "@components/ui/navigationIcons";
 import { useUI } from "@contexts/UniShareContext";
 import { FEATURES, featureByKey } from "./header/navConfig";
 
@@ -62,7 +64,7 @@ function Sheet({ open, onClose, title, dark, children }) {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 16px 6px 20px" }}>
         <h2 id="mbn-sheet-title" style={{ margin: 0, fontSize: 19, fontWeight: 850, letterSpacing: "-0.01em" }}>{title}</h2>
         <button type="button" onClick={onClose} aria-label="Close" className="mbn-focus" style={{ width: 40, height: 40, display: "grid", placeItems: "center", borderRadius: 999, border: 0, background: c.tile, color: c.muted, cursor: "pointer" }}>
-          <X size={20} aria-hidden />
+          <ControlClose size={20} aria-hidden />
         </button>
       </div>
       <div style={{ padding: "6px 16px 0" }}>{children}</div>
@@ -95,11 +97,11 @@ const MobileBottomNav = React.memo(function MobileBottomNav() {
 
   const inFeature = FEATURES.some((f) => pathname.startsWith(f.base));
   const tabs = [
-    { key: "home", label: "Home", href: "/", Icon: House, active: pathname === "/" },
-    { key: "explore", label: "Explore", Icon: Compass, active: sheet === "explore" || (!sheet && inFeature), onClick: () => setSheet("explore") },
+    { key: "home", label: "Home", href: "/", Icon: HomeIcon, active: pathname === "/" },
+    { key: "explore", label: "Explore", Icon: ExploreIcon, active: sheet === "explore" || (!sheet && inFeature), onClick: () => setSheet("explore") },
     { key: "post" },
-    { key: "activity", label: "Activity", href: "/my-activity", Icon: History, active: !sheet && pathname.startsWith("/my-activity") },
-    { key: "profile", label: "Profile", href: "/profile", Icon: UserRound, active: !sheet && (pathname.startsWith("/profile") || pathname.startsWith("/settings")) },
+    { key: "activity", label: "Activity", href: "/my-activity", Icon: ActivityIcon, active: !sheet && pathname.startsWith("/my-activity") },
+    { key: "profile", label: "Profile", href: "/profile", Icon: ProfileIcon, active: !sheet && (pathname.startsWith("/profile") || pathname.startsWith("/settings")) },
   ];
 
   const tabStyle = (active) => ({
@@ -132,7 +134,7 @@ const MobileBottomNav = React.memo(function MobileBottomNav() {
           style={{ position: "absolute", top: 6, width: 52, height: 30, borderRadius: 999, background: c.activeBg }}
         />
       ) : null}
-      <t.Icon size={22} strokeWidth={t.active ? 2.4 : 2} aria-hidden style={{ position: "relative" }} />
+      <t.Icon size={22} aria-hidden style={{ position: "relative" }} />
       <span style={{ position: "relative", fontSize: 11.5, fontWeight: t.active ? 800 : 650, letterSpacing: "0.01em", lineHeight: 1 }}>{t.label}</span>
     </>
   );
@@ -189,7 +191,7 @@ const MobileBottomNav = React.memo(function MobileBottomNav() {
                         WebkitTapHighlightColor: "transparent",
                       }}
                     >
-                      <Plus size={26} strokeWidth={2.75} aria-hidden />
+                      <PlusIcon size={26} aria-hidden />
                     </button>
                   </div>
                 );

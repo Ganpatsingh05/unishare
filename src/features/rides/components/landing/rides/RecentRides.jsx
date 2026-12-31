@@ -6,7 +6,8 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowRight, Clock, Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@components/ui/actionIcons";
+import { ControlArrowRight } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../../constants/rideStrings";
 import { matchesDayFilter } from "../../../utils/rideFormat";
@@ -94,7 +95,7 @@ function SeeAllLink({ t }) {
       }}
     >
       {S.viewAll}
-      <ArrowRight size={18} weight="regular" aria-hidden />
+      <ControlArrowRight size={18} aria-hidden />
     </Box>
   );
 }
@@ -235,7 +236,7 @@ function GhostPass({ t, tilt }) {
   );
 }
 
-function EmptyRides({ t, filter }) {
+function EmptyRides({ t, filter, postHref }) {
   return (
     <Panel
       variant="flat"
@@ -256,10 +257,10 @@ function EmptyRides({ t, filter }) {
         action={
           <Button
             component={Link}
-            href={RIDE_ROUTES.post}
+            href={postHref}
             variant="contained"
             color="secondary"
-            startIcon={<Plus size={18} aria-hidden />}
+            startIcon={<PlusIcon size={18} aria-hidden />}
           >
             {S.emptyCta}
           </Button>
@@ -274,7 +275,7 @@ function EmptyRides({ t, filter }) {
  * "Going soon": upcoming rides filtered by day, as ride-pass cards.
  * @param {{ feed: { rides: object[], status: "loading"|"ready"|"error", reload: () => void, requestState: Record<string, string>, requestSeat: (ride: object) => void } }} props
  */
-export default function RecentRides({ feed }) {
+export default function RecentRides({ feed, postHref }) {
   const t = useRideTokens();
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("sm"));
   const [chosen, setChosen] = useState(null);
@@ -318,7 +319,7 @@ export default function RecentRides({ feed }) {
       </Panel>
     );
   } else if (!visible.length) {
-    body = <EmptyRides t={t} filter={filter} />;
+    body = <EmptyRides t={t} filter={filter} postHref={postHref} />;
   } else {
     body = (
       <RideList
@@ -336,8 +337,6 @@ export default function RecentRides({ feed }) {
     <Box>
       <SectionHeader
         id="rs-recent-title"
-        eyebrow={S.eyebrow}
-        eyebrowIcon={Clock}
         title={S.title}
         trailing={
           <Box

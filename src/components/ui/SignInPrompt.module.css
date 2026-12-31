@@ -1,0 +1,109 @@
+.prompt {
+  --surface: #fff;
+  --ink: #12233a;
+  --muted: #485976;
+  --accent: #155dcc;
+  --on-accent: white;
+  --line: #12233a1c;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+  text-align: left;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.prompt[data-dark="true"] {
+  --surface: #131e30;
+  --ink: #f5f9ff;
+  --muted: #b7c7dc;
+  --accent: #52ccfa;
+  --on-accent: #102238;
+  --line: #ffffff24;
+}
+
+.card {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 14px 42px -22px #10264952;
+}
+
+.art {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  background: #b4e6fc;
+}
+
+.content {
+  padding: clamp(18px, 6cqi, 32px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(23px, 4cqi, 32px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.body, .signup {
+  color: var(--muted);
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.primary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-top: 24px;
+  border-radius: 100px;
+  color: var(--on-accent);
+  background: var(--accent);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.signup, .content > a:not(.primary) {
+  text-align: center;
+  font-size: 14px;
+}
+
+.content > a:not(.primary) {
+  display: block;
+  margin-top: 12px;
+}
+
+.signup a, .content > a:not(.primary) {
+  color: var(--accent);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.primary:hover { filter: brightness(0.93); }
+.signup a:hover, .content > a:not(.primary):hover { text-decoration: underline; }
+.prompt a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+@container (min-width: 640px) {
+  .card { grid-template-columns: 46% 1fr; }
+  .art { aspect-ratio: auto; min-height: 360px; }
+  .content { align-self: center; padding: clamp(26px, 4.6cqi, 42px); }
+  .brand { margin-bottom: 26px; }
+}

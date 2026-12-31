@@ -8,8 +8,8 @@ import IconButton from "@mui/material/IconButton";
 import InputBase from "@mui/material/InputBase";
 import Skeleton from "@mui/material/Skeleton";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { MagnifierIcon as Magnifier } from "@solar-icons/react/line-duotone/magnifier";
-import { CloseIcon as Close } from "@solar-icons/react/linear/close";
+import { SearchIcon } from "@components/ui/navigationIcons";
+import { ControlClose } from "@components/ui/interfaceIcons";
 import RideThemeBridge, { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import Panel from "@features/rides/components/landing/primitives/Panel";
 import StateBlock from "@features/rides/components/landing/primitives/StateBlock";
@@ -139,9 +139,9 @@ function LandingContent() {
             <Box aria-live="polite" sx={{ mt: 0.5, fontSize: 14.5, color: c.textSecondary }}>{status === "ready" ? s.directory.count(results.length) : s.directory.loading}</Box>
           </Box>
           <Box sx={{ width: { xs: "100%", md: 420 }, display: "flex", alignItems: "center", gap: 1.25, minHeight: 52, px: 1.75, borderRadius: `${t.radius.pill}px`, backgroundColor: c.surface, border: `1px solid ${c.borderStrong}`, transition: "border-color 160ms ease, box-shadow 160ms ease", "&:focus-within": { borderColor: c.action, boxShadow: `0 0 0 3px ${c.actionSoft}` } }}>
-            <Magnifier size={22} color={c.accentText} aria-hidden />
+            <SearchIcon size={22} color={c.accentText} aria-hidden />
             <InputBase value={query} onChange={(e) => setQuery(e.target.value.slice(0, 80))} placeholder={s.directory.searchPlaceholder} inputProps={{ "aria-label": s.directory.searchLabel, type: "search", enterKeyHint: "search" }} sx={{ flex: 1, fontSize: 15.5, fontWeight: 600, color: c.text, "& input::placeholder": { color: c.textMuted, opacity: 1 }, "& input::-webkit-search-cancel-button": { display: "none" } }} />
-            {query ? <IconButton onClick={() => setQuery("")} aria-label={s.directory.clear} sx={{ width: 36, height: 36, color: c.textMuted }}><Close size={18} aria-hidden /></IconButton> : null}
+            {query ? <IconButton onClick={() => setQuery("")} aria-label={s.directory.clear} sx={{ width: 36, height: 36, color: c.textMuted }}><ControlClose size={18} aria-hidden /></IconButton> : null}
           </Box>
         </Box>
         <Box sx={{ mb: 3 }}>

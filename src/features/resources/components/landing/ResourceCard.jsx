@@ -4,9 +4,7 @@ import { forwardRef } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import { AnimatePresence, m } from "framer-motion";
-import { ArrowRightUpIcon as ArrowRightUp } from "@solar-icons/react/linear/arrow-right-up";
-import { CopyIcon as Copy } from "@solar-icons/react/bold-duotone/copy";
-import { CopyCheckIcon as CopyCheck } from "@solar-icons/react/bold-duotone/copy-check";
+import { ControlArrowUpRight, ControlCopy, ControlCopyCheck } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { RESOURCE_STRINGS } from "../../constants/resourceStrings";
 import { categoryColor, categoryIcon, typeIcon } from "./resourceIcons";
@@ -60,11 +58,11 @@ const ResourceCard = forwardRef(function ResourceCard({ item, copied, onCopy, hi
       {/* Category band, like the coloured top of an index card. */}
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1, px: 2, py: 1.1, backgroundColor: color, color: dark ? "#0B1220" : "#fff" }}>
         <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, fontSize: 12.5, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>
-          <CatIcon size={17} aria-hidden />
+          <CatIcon size={18} aria-hidden />
           {RESOURCE_STRINGS.categories[item.category] || item.category}
         </Box>
         <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 0.9, py: 0.25, borderRadius: "6px", backgroundColor: dark ? "rgba(11,18,32,0.14)" : "rgba(0,0,0,0.2)", fontSize: 12, fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase" }}>
-          <TypeIcon size={15} aria-hidden />
+          <TypeIcon size={16} aria-hidden />
           {RESOURCE_STRINGS.types[item.type] || item.type}
         </Box>
       </Box>
@@ -89,14 +87,14 @@ const ResourceCard = forwardRef(function ResourceCard({ item, copied, onCopy, hi
           </Box>
           {!preview && item.url ? (
             <Box sx={{ display: "flex", gap: 0.5 }}>
-              <Button size="small" onClick={onCopy} startIcon={copied ? <CopyCheck size={17} aria-hidden /> : <Copy size={17} aria-hidden />} sx={{ minHeight: 40, color: copied ? c.success : c.textSecondary }}>
+              <Button size="small" onClick={onCopy} startIcon={copied ? <ControlCopyCheck size={18} aria-hidden /> : <ControlCopy size={18} aria-hidden />} sx={{ minHeight: 40, color: copied ? c.success : c.textSecondary }}>
                 <AnimatePresence mode="wait" initial={false}>
                   <m.span key={copied ? "y" : "n"} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.14 }}>
                     {copied ? s.copied : s.copy}
                   </m.span>
                 </AnimatePresence>
               </Button>
-              <Button component="a" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={s.openLabel(item.title)} size="small" variant="contained" endIcon={<ArrowRightUp size={16} aria-hidden />} sx={{ minHeight: 40, px: 1.75, borderRadius: `${t.radius.pill}px` }}>
+              <Button component="a" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={s.openLabel(item.title)} size="small" variant="contained" endIcon={<ControlArrowUpRight size={16} aria-hidden />} sx={{ minHeight: 40, px: 1.75, borderRadius: `${t.radius.pill}px` }}>
                 {s.open}
               </Button>
             </Box>

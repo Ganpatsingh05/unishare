@@ -4,10 +4,23 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { 
-  Mail, Lock, Eye, EyeOff, ArrowRight, User, GraduationCap, 
-  CheckCircle2, AlertCircle, Loader2, ChevronLeft, X, Check, Calendar, Home, ArrowLeft
-} from "lucide-react";
+import {
+  ActionArrowRight,
+  ArtGraduationCap,
+  ControlCalendar,
+  ControlCheck,
+  ControlCheckCircle,
+  ControlChevronDown,
+  ControlClose,
+  ControlEye,
+  ControlEyeOff,
+  ControlLoader,
+  ControlLock,
+  ControlMail,
+  ControlRadio,
+  ControlUser,
+  ControlWarningCircle,
+} from "@components/ui/interfaceIcons";
 import { startGoogleLogin, loginWithEmail, registerWithEmail, fetchCurrentUser } from '@lib/api/api';
 import { useUI, useAuth } from '@contexts/UniShareContext';
 import SiteHeader from '@components/layout/header/SiteHeader';
@@ -288,7 +301,7 @@ const MobileLoginPage = () => {
               ? activeView === 'login' ? 'text-cyan-400' : 'text-yellow-400'
               : darkMode ? 'text-gray-500' : 'text-gray-400'
           }`}>
-            <Icon className="w-5 h-5" strokeWidth={1.5} />
+            <Icon className="w-5 h-5" />
           </div>
           
           {/* Input */}
@@ -316,7 +329,7 @@ const MobileLoginPage = () => {
                 darkMode ? 'text-gray-400 active:text-gray-300' : 'text-gray-500 active:text-gray-700'
               }`}
             >
-              {showPasswordState ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+              {showPasswordState ? <ControlEyeOff className="w-5 h-5" /> : <ControlEye className="w-5 h-5" />}
             </button>
           )}
           
@@ -325,7 +338,7 @@ const MobileLoginPage = () => {
             <div className={`flex items-center justify-center w-10 h-14 ${
               activeView === 'login' ? 'text-cyan-400' : 'text-yellow-400'
             }`}>
-              <Check className="w-4 h-4" />
+              <ControlCheck className="w-4 h-4" />
             </div>
           )}
         </div>
@@ -431,7 +444,7 @@ const MobileLoginPage = () => {
                 ? 'bg-red-500/10 border border-red-500/30' 
                 : 'bg-red-50 border border-red-200'
             }`}>
-              <AlertCircle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${darkMode ? 'text-red-400' : 'text-red-500'}`} />
+              <ControlWarningCircle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${darkMode ? 'text-red-400' : 'text-red-500'}`} />
               <p className={`text-sm ${darkMode ? 'text-red-400' : 'text-red-600'}`}>{error}</p>
             </div>
           )}
@@ -441,7 +454,7 @@ const MobileLoginPage = () => {
                 ? 'bg-green-500/10 border border-green-500/30' 
                 : 'bg-green-50 border border-green-200'
             }`}>
-              <CheckCircle2 className={`w-5 h-5 flex-shrink-0 mt-0.5 ${darkMode ? 'text-green-400' : 'text-green-500'}`} />
+              <ControlCheckCircle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${darkMode ? 'text-green-400' : 'text-green-500'}`} />
               <p className={`text-sm ${darkMode ? 'text-green-400' : 'text-green-600'}`}>{success}</p>
             </div>
           )}
@@ -463,7 +476,7 @@ const MobileLoginPage = () => {
                   }`}
                 >
                   {isLoading ? (
-                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <ControlLoader className="w-5 h-5 animate-spin" />
                   ) : (
                     <>
                       <svg viewBox="0 0 24 24" className="w-5 h-5">
@@ -487,7 +500,7 @@ const MobileLoginPage = () => {
                 {/* Login Form */}
                 <form onSubmit={handleLoginSubmit} className="space-y-4">
                   <PremiumInput
-                    icon={Mail}
+                    icon={ControlMail}
                     type="email"
                     name="loginEmail"
                     value={loginData.email}
@@ -497,7 +510,7 @@ const MobileLoginPage = () => {
                   />
                   
                   <PremiumInput
-                    icon={Lock}
+                    icon={ControlLock}
                     name="loginPassword"
                     value={loginData.password}
                     onChange={(e) => setLoginData(prev => ({ ...prev, password: e.target.value }))}
@@ -528,11 +541,11 @@ const MobileLoginPage = () => {
                     className="w-full h-14 rounded-2xl font-bold text-white transition-all duration-300 active:scale-[0.98] disabled:opacity-70 bg-gradient-to-r from-cyan-500 via-blue-500 to-cyan-600 shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2"
                   >
                     {isLoginLoading ? (
-                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <ControlLoader className="w-5 h-5 animate-spin" />
                     ) : (
                       <>
                         Sign In
-                        <ArrowRight className="w-5 h-5" />
+                        <ActionArrowRight className="w-5 h-5" />
                       </>
                     )}
                   </button>
@@ -545,7 +558,7 @@ const MobileLoginPage = () => {
               <form onSubmit={handleRegisterStep1} className="space-y-4">
                 <div className="grid grid-cols-2 gap-3">
                   <PremiumInput
-                    icon={User}
+                    icon={ControlUser}
                     name="firstName"
                     value={registerData.firstName}
                     onChange={(e) => setRegisterData(prev => ({ ...prev, firstName: e.target.value }))}
@@ -553,7 +566,7 @@ const MobileLoginPage = () => {
                     required
                   />
                   <PremiumInput
-                    icon={User}
+                    icon={ControlUser}
                     name="lastName"
                     value={registerData.lastName}
                     onChange={(e) => setRegisterData(prev => ({ ...prev, lastName: e.target.value }))}
@@ -563,7 +576,7 @@ const MobileLoginPage = () => {
                 </div>
                 
                 <PremiumInput
-                  icon={Mail}
+                  icon={ControlMail}
                   type="email"
                   name="registerEmail"
                   value={registerData.email}
@@ -574,7 +587,7 @@ const MobileLoginPage = () => {
                 
                 {/* University Field */}
                 <PremiumInput
-                  icon={GraduationCap}
+                  icon={ArtGraduationCap}
                   name="university"
                   value={registerData.university}
                   onChange={(e) => setRegisterData(prev => ({ ...prev, university: e.target.value }))}
@@ -603,7 +616,7 @@ const MobileLoginPage = () => {
                           ? 'text-yellow-500'
                           : darkMode ? 'text-gray-500' : 'text-gray-400'
                       }`}>
-                        <Calendar className="w-5 h-5" strokeWidth={1.5} />
+                        <ControlCalendar className="w-5 h-5" />
                       </div>
                       <span className={`flex-1 text-left text-sm ${
                         registerData.yearOfStudy 
@@ -615,9 +628,7 @@ const MobileLoginPage = () => {
                       <div className={`pr-3 transition-transform duration-300 ${
                         yearDropdownOpen ? 'rotate-180' : ''
                       } ${darkMode ? 'text-gray-500' : 'text-gray-400'}`}>
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                        </svg>
+                        <ControlChevronDown size={16} aria-hidden />
                       </div>
                     </button>
                     
@@ -652,7 +663,7 @@ const MobileLoginPage = () => {
                                 : darkMode ? 'border-gray-600' : 'border-gray-300'
                             }`}>
                               {registerData.yearOfStudy === year && (
-                                <Check className="w-3 h-3 text-white" />
+                                <ControlCheck className="w-3 h-3 text-white" />
                               )}
                             </span>
                             {year}
@@ -755,7 +766,7 @@ const MobileLoginPage = () => {
                     className="w-full h-14 rounded-2xl font-bold text-white transition-all duration-300 active:scale-[0.98] bg-gradient-to-r from-yellow-500 via-orange-500 to-yellow-600 shadow-lg shadow-yellow-500/25 flex items-center justify-center gap-2"
                   >
                     Continue
-                    <ArrowRight className="w-5 h-5" />
+                    <ActionArrowRight className="w-5 h-5" />
                   </button>
                 </div>
               </form>
@@ -765,7 +776,7 @@ const MobileLoginPage = () => {
             {activeView === 'register-step2' && (
               <form onSubmit={handleRegisterSubmit} className="space-y-4">
                 <PremiumInput
-                  icon={Lock}
+                  icon={ControlLock}
                   name="registerPassword"
                   value={registerData.password}
                   onChange={(e) => setRegisterData(prev => ({ ...prev, password: e.target.value }))}
@@ -814,7 +825,7 @@ const MobileLoginPage = () => {
                               : darkMode ? 'bg-gray-800 text-gray-500' : 'bg-gray-100 text-gray-400'
                           }`}
                         >
-                          {req.test ? '✓' : '○'} {req.label}
+                          {req.test ? <ControlCheck className="inline" aria-hidden /> : <ControlRadio className="inline" aria-hidden />} {req.label}
                         </span>
                       ))}
                     </div>
@@ -822,7 +833,7 @@ const MobileLoginPage = () => {
                 )}
                 
                 <PremiumInput
-                  icon={Lock}
+                  icon={ControlLock}
                   name="confirmPassword"
                   value={registerData.confirmPassword}
                   onChange={(e) => setRegisterData(prev => ({ ...prev, confirmPassword: e.target.value }))}
@@ -843,12 +854,12 @@ const MobileLoginPage = () => {
                   }`}>
                     {registerData.password === registerData.confirmPassword ? (
                       <>
-                        <CheckCircle2 className="w-4 h-4" />
+                        <ControlCheckCircle className="w-4 h-4" />
                         Passwords match
                       </>
                     ) : (
                       <>
-                        <X className="w-4 h-4" />
+                        <ControlClose className="w-4 h-4" />
                         Passwords don't match
                       </>
                     )}
@@ -867,7 +878,7 @@ const MobileLoginPage = () => {
                       ? 'bg-gradient-to-br from-yellow-500 to-orange-500 border-transparent' 
                       : darkMode ? 'border-gray-600' : 'border-gray-300'
                   }`}>
-                    {registerData.agreeToTerms && <Check className="w-4 h-4 text-white" />}
+                    {registerData.agreeToTerms && <ControlCheck className="w-4 h-4 text-white" />}
                   </div>
                   <p className={`text-sm ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
                     I agree to UniShare's{' '}
@@ -887,11 +898,11 @@ const MobileLoginPage = () => {
                   className="w-full h-14 rounded-2xl font-bold text-white transition-all duration-300 active:scale-[0.98] disabled:opacity-70 bg-gradient-to-r from-yellow-500 via-orange-500 to-yellow-600 shadow-lg shadow-yellow-500/25 flex items-center justify-center gap-2"
                 >
                   {isRegisterLoading ? (
-                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <ControlLoader className="w-5 h-5 animate-spin" />
                   ) : (
                     <>
                       Create Account
-                      <ArrowRight className="w-5 h-5" />
+                      <ActionArrowRight className="w-5 h-5" />
                     </>
                   )}
                 </button>

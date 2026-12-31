@@ -9,10 +9,8 @@ import Dialog from "@mui/material/Dialog";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import TextField from "@mui/material/TextField";
 import { m } from "framer-motion";
-import { LockKeyhole as LockPassword } from "lucide-react";
-import { TriangleAlert as DangerTriangle } from "lucide-react";
-import { Trash2 as TrashBin } from "lucide-react";
-import { CircleCheck as CheckCircle } from "lucide-react";
+import { ControlAlertTriangle, ControlCheckCircle, ControlLockKeyhole } from "@components/ui/interfaceIcons";
+import { DeleteIcon } from "@components/ui/actionIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { PROFILE_STRINGS } from "../constants/profileStrings";
 import { changePassword, deleteAccount } from "../services/account.service";
@@ -76,7 +74,7 @@ export function PasswordDialog({ open, hasPassword, onClose, onDone }) {
     <Dialog open={open} onClose={busy ? undefined : onClose} container={typeof document === "undefined" ? undefined : document.body} aria-labelledby="pw-title" fullWidth maxWidth="xs" slotProps={{ paper: { sx: { borderRadius: `${t.radius.xl}px`, backgroundImage: "none" } } }}>
       <Box component="form" noValidate onSubmit={submit} sx={{ p: 3, display: "flex", flexDirection: "column", gap: 2 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
-          <Box aria-hidden sx={{ display: "grid", placeItems: "center", width: 42, height: 42, borderRadius: "13px", backgroundColor: c.actionSoft, color: c.accentText }}><LockPassword size={24} /></Box>
+          <Box aria-hidden sx={{ display: "grid", placeItems: "center", width: 42, height: 42, borderRadius: "13px", backgroundColor: c.actionSoft, color: c.accentText }}><ControlLockKeyhole size={24} /></Box>
           <Box component="h2" id="pw-title" sx={{ m: 0, fontSize: 20, fontWeight: 800 }}>{hasPassword ? p.titleChange : p.titleSet}</Box>
         </Box>
         {hasPassword ? <TextField type={show ? "text" : "password"} label={p.current} value={current} onChange={(e) => setCurrent(e.target.value)} autoComplete="current-password" fullWidth sx={field} /> : null}
@@ -94,7 +92,7 @@ export function PasswordDialog({ open, hasPassword, onClose, onDone }) {
         <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 0.5 }}>
           {Object.entries(p.rules).map(([k, text]) => (
             <Box component="li" key={k} sx={{ display: "flex", alignItems: "center", gap: 0.75, fontSize: 13, fontWeight: 650, color: rules[k] ? c.success : c.textMuted }}>
-              <CheckCircle size={16} aria-hidden style={{ opacity: rules[k] ? 1 : 0.4 }} />
+              <ControlCheckCircle size={16} aria-hidden style={{ opacity: rules[k] ? 1 : 0.4 }} />
               {text}
             </Box>
           ))}
@@ -146,7 +144,7 @@ export function DeleteDialog({ open, hasPassword, onClose, onDeleted }) {
     <Dialog open={open} onClose={busy ? undefined : onClose} container={typeof document === "undefined" ? undefined : document.body} aria-labelledby="del-title" fullWidth maxWidth="xs" slotProps={{ paper: { sx: { borderRadius: `${t.radius.xl}px`, backgroundImage: "none" } } }}>
       <Box component="form" noValidate onSubmit={submit} sx={{ p: 3, display: "flex", flexDirection: "column", gap: 2 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
-          <Box aria-hidden sx={{ display: "grid", placeItems: "center", width: 42, height: 42, borderRadius: "13px", backgroundColor: c.dangerSoft, color: c.danger }}><DangerTriangle size={24} /></Box>
+          <Box aria-hidden sx={{ display: "grid", placeItems: "center", width: 42, height: 42, borderRadius: "13px", backgroundColor: c.dangerSoft, color: c.danger }}><ControlAlertTriangle size={24} /></Box>
           <Box component="h2" id="del-title" sx={{ m: 0, fontSize: 20, fontWeight: 800 }}>{d.title}</Box>
         </Box>
         <Box>
@@ -164,7 +162,7 @@ export function DeleteDialog({ open, hasPassword, onClose, onDeleted }) {
         {error ? <Box role="alert" sx={{ fontSize: 13.5, fontWeight: 700, color: c.danger }}>{error}</Box> : null}
         <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 1, flexWrap: "wrap" }}>
           <Button onClick={onClose} disabled={busy} variant="outlined" autoFocus sx={{ minHeight: 44, borderRadius: `${t.radius.pill}px` }}>{d.keep}</Button>
-          <Button type="submit" variant="contained" color="error" disabled={!ok || busy} startIcon={<TrashBin size={18} aria-hidden />} sx={{ minHeight: 44, px: 2.5, borderRadius: `${t.radius.pill}px` }}>{busy ? d.deleting : d.confirm}</Button>
+          <Button type="submit" variant="contained" color="error" disabled={!ok || busy} startIcon={<DeleteIcon size={18} aria-hidden />} sx={{ minHeight: 44, px: 2.5, borderRadius: `${t.radius.pill}px` }}>{busy ? d.deleting : d.confirm}</Button>
         </Box>
       </Box>
     </Dialog>

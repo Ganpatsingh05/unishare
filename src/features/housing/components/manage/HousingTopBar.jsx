@@ -3,7 +3,8 @@
 import Link from "next/link";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import { ArrowLeft, HouseLine } from "@phosphor-icons/react";
+import { ControlArrowLeft } from "@components/ui/interfaceIcons";
+import { HousingIcon as HouseLine } from "@components/ui/featureIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import { HOUSING_STRINGS } from "../../constants/housingStrings";
 
@@ -18,7 +19,7 @@ export function ManageLink({ sx }) {
       component={Link}
       href={MANAGE_HREF}
       variant="outlined"
-      startIcon={<HouseLine size={17} weight="duotone" aria-hidden />}
+      startIcon={<HouseLine size={18} aria-hidden />}
       sx={[{ minHeight: 40, px: 1.75, borderRadius: `${t.radius.pill}px`, borderColor: c.border, color: c.text, backgroundColor: c.surface, fontWeight: 700, "&:hover": { borderColor: c.action, backgroundColor: c.surface } }, ...(Array.isArray(sx) ? sx : [sx])]}
     >
       {HOUSING_STRINGS.manageLink}
@@ -31,7 +32,7 @@ export default function HousingTopBar({ backHref, backLabel, sx }) {
   const t = useRideTokens();
   return (
     <Box sx={[{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1.5, mb: 1 }, ...(Array.isArray(sx) ? sx : [sx])]}>
-      <Button component={Link} href={backHref} variant="text" startIcon={<ArrowLeft size={16} aria-hidden />} sx={{ minHeight: 40, px: 1, ml: -1, color: t.color.textSecondary }}>
+      <Button component={Link} href={backHref} variant="text" startIcon={<ControlArrowLeft size={16} aria-hidden />} sx={{ minHeight: 40, px: 1, ml: -1, color: t.color.textSecondary }}>
         {backLabel}
       </Button>
       <ManageLink />

@@ -5,7 +5,13 @@ import Button from "@mui/material/Button";
 import Steps from "antd/es/steps";
 import Tag from "antd/es/tag";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { Check, CheckCircle, MapPin, X, XCircle } from "@phosphor-icons/react";
+import {
+  ActionCheck,
+  ActionClose,
+  ControlCheckCircle,
+  ControlMapPin,
+  ControlXCircle,
+} from "@components/ui/interfaceIcons";
 import PersonAvatar from "../primitives/PersonAvatar";
 import { useRideTokens } from "../../../theme/RideThemeBridge";
 import { RIDE_STRINGS } from "../../../constants/rideStrings";
@@ -128,7 +134,7 @@ function Separator() {
 function DecisionLayer({ decision, name, t, reduce }) {
   const accepted = decision === "confirm";
   const soft = accepted ? t.color.successSoft : t.color.dangerSoft;
-  const Icon = accepted ? CheckCircle : XCircle;
+  const Icon = accepted ? ControlCheckCircle : ControlXCircle;
   return (
     <m.div
       initial={reduce ? false : { opacity: 0 }}
@@ -160,7 +166,7 @@ function DecisionLayer({ decision, name, t, reduce }) {
           transition={t.motion.springSnappy}
           style={{ display: "inline-flex", flexShrink: 0 }}
         >
-          <Icon size={24} weight="fill" aria-hidden />
+          <Icon size={24} aria-hidden />
         </m.span>
         <Box component="span" sx={{ minWidth: 0, wordBreak: "break-word" }}>
           {accepted ? S.accepted(name) : S.declined(name)}
@@ -281,7 +287,7 @@ export default function RequestRow({ request, onDecide, decision = null, inRide 
                   flexBasis: { xs: "100%", sm: "auto" },
                 }}
               >
-                <MapPin size={14} weight="regular" aria-hidden style={{ flexShrink: 0 }} />
+                <ControlMapPin size={14} aria-hidden style={{ flexShrink: 0 }} />
                 <Box component="span" sx={oneLine} title={request.pickup}>
                   {S.pickup}: {request.pickup}
                 </Box>
@@ -359,7 +365,7 @@ export default function RequestRow({ request, onDecide, decision = null, inRide 
                 disabled={busy}
                 onClick={() => onDecide(request, "decline")}
                 aria-label={RIDE_STRINGS.manage.declineLabel(name)}
-                startIcon={<X size={18} weight="regular" aria-hidden />}
+                startIcon={<ActionClose size={18} aria-hidden />}
               >
                 {S.decline}
               </Button>
@@ -372,7 +378,7 @@ export default function RequestRow({ request, onDecide, decision = null, inRide 
                 disabled={busy}
                 onClick={() => onDecide(request, "confirm")}
                 aria-label={RIDE_STRINGS.manage.acceptLabel(name)}
-                startIcon={<Check size={18} weight="regular" aria-hidden />}
+                startIcon={<ActionCheck size={18} aria-hidden />}
               >
                 {S.accept}
               </Button>

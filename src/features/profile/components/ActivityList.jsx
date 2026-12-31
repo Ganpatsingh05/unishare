@@ -5,12 +5,12 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Skeleton from "@mui/material/Skeleton";
 import { m, useReducedMotion } from "framer-motion";
-import { ChevronRight as AltArrowRight } from "lucide-react";
+import { ControlChevronRight } from "@components/ui/interfaceIcons";
 import { useRideTokens } from "@features/rides/theme/RideThemeBridge";
 import Panel from "@features/rides/components/landing/primitives/Panel";
 import { PROFILE_STRINGS } from "../constants/profileStrings";
 import { ageText } from "../utils/profileModel";
-import { STAMP_INK } from "./FootprintStamps";
+import { featureByKey } from "@components/layout/header/navConfig";
 
 const s = PROFILE_STRINGS.activity;
 
@@ -39,7 +39,7 @@ export default function ActivityList({ items, status }) {
   return (
     <Box component="ol" sx={{ listStyle: "none", m: 0, p: 0, position: "relative", "&::before": { content: '""', position: "absolute", left: 21, top: 12, bottom: 12, width: 2, borderRadius: 1, backgroundColor: c.border } }}>
       {items.map((item, i) => {
-        const meta = STAMP_INK[item.source];
+        const meta = featureByKey[item.source];
         const Icon = meta.icon;
         const ink = meta.ink[dark ? 1 : 0];
         const title = Array.isArray(item.title) ? s.ride(item.title[0] || "?", item.title[1] || "?") : item.title || "—";
@@ -56,7 +56,7 @@ export default function ActivityList({ items, status }) {
                   {item.createdAt ? ` · ${ageText(item.createdAt, s.when)}` : ""}
                 </Box>
               </Box>
-              <AltArrowRight size={18} color={c.textMuted} aria-hidden />
+              <ControlChevronRight size={18} color={c.textMuted} aria-hidden />
             </Box>
           </Box>
         );
